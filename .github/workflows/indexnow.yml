@@ -1,0 +1,39 @@
+name: IndexNow
+
+# Tells IndexNow search engines (Bing, Yandex, etc.) about every URL in the live sitemap.
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      HOST: www.paycheckscalculator.org
+      KEY: 8ac7d3d579de286b04538bfe3bdc7a3b55d3aad6777b2fb4
+    steps:
+      - name: Submit sitemap URLs
+        run: |
+          set -euo pipefail
+
+          curl -fsS --retry 3 "https://$HOST/sitemap.xml" \
+            | grep -oE '<loc>[^<]+</loc>' \
+            | sed -E 's#</?loc>##g' > urls.txt
+          echo "Submitting $(wc -l < urls.txt) URLs"
+
+          jq -Rn --arg host "$HOST" --arg key "$KEY" \
+            '{host: $host, key: $key, keyLocation: "https://\($host)/\($key).txt", urlList: [inputs]}' \
+            < urls.txt > payload.json
+
+          status=$(curl -sS --retry 3 -o response.txt -w '%{http_code}' \
+            -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' \
+            -d @payload.json)
+
+          echo "IndexNow responded with HTTP $status"
+          cat response.txt
+          [[ "$status" == 2* ]]
