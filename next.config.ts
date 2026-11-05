@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // AnySites runs the standalone server (see Dockerfile).
+  output: "standalone",
   async redirects() {
     return [
       // Thin, orphaned supplemental-pay page superseded by the full bonus page.

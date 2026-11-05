@@ -1,0 +1,8 @@
+.git
+.next
+.vercel
+.vinext
+.wrangler
+.env*
+dist
+node_modules
