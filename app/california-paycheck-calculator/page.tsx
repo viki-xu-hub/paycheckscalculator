@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PaycheckCalculator from "../components/PaycheckCalculator";
 import { SiteFooter, SiteHeader } from "../components/SiteChrome";
+import { StateSituationLinks } from "../components/StateSituationPages";
 import { pct, salesTaxLocations } from "../lib/salesTax";
 
 const californiaSalesTax = salesTaxLocations.filter(l => l.stateAbbr === "CA");
@@ -160,6 +161,8 @@ export default function California() {
           </p>
         </div>
       </section>
+
+      <StateSituationLinks code="CA" />
 
       {/* H2: What This California Paycheck Calculator Includes */}
       <section className="seo-section text-left">

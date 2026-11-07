@@ -3,6 +3,7 @@
 // pages; every state listed here is rendered by app/components/StateSituationPages.tsx.
 
 import { PAY_PERIODS, stateWithholding2026, type SupportedState } from "./payroll";
+import { CALIFORNIA_SITUATIONS, NEW_YORK_SITUATIONS } from "./stateSituationsCaNy";
 
 export type SituationKind = "bonus" | "dependents" | "child-support";
 
@@ -13,7 +14,21 @@ export type Source = { label: string; url: string };
 export type SupportFee =
   | { kind: "monthly"; amount: number; label: string }
   | { kind: "percentOfSupport"; rate: number; label: string }
-  | { kind: "perDeduction"; first: number; after: number; label: string };
+  | { kind: "perDeduction"; first: number; after: number; label: string }
+  | { kind: "perPayment"; amount: number; label: string };
+
+// State-written section rendered on one page only, so sibling states do not
+// share prose. Figures are computed from the payroll engine in the config file.
+export type ExtraSection = {
+  kicker: string;
+  heading: string;
+  placement: "afterRule" | "afterExamples";
+  intro?: string;
+  paragraphs?: string[];
+  table?: { caption: string; head: string[]; rows: string[][] };
+  bullets?: string[];
+  note?: string;
+};
 
 export type SituationState = {
   code: SupportedState;
@@ -22,7 +37,19 @@ export type SituationState = {
   pillarPath: string;
   noIncomeTax: boolean;
   lastModified: string;
+  // Calculator starting values, so the first result matches the worked examples on the page.
+  calcDefaults?: { retirementPercent: number; preTaxPerPaycheck: number };
+  // Payroll premium charged on top of income tax (California SDI, New York PFL).
+  premium?: { label: string; short: string; rate: number; rateText: string; note: string; disposableWhy: string };
+  // A resident-only local tax the calculators can switch on (New York City).
+  localVariant?: { code: SupportedState; name: string; supplementalRate: number; outsideLabel: string; insideLabel: string };
   bonus: {
+    title?: string;
+    description?: string;
+    localRow?: [string, string, string];
+    keepMoreList?: string[];
+    readingNote?: string;
+    extras?: ExtraSection[];
     supplementalRate: number | null;
     rateLabel: string;
     headline: string;
@@ -37,6 +64,14 @@ export type SituationState = {
     perDependent: number | null; // annual amount each state allowance/exemption removes from wages
     personalLabel: string;
     defaultPersonal: number;
+    // Dependents calculator starts on married filing jointly, which can need a different default.
+    calcDefaultPersonal?: number;
+    examplePersonal?: number;
+    exampleNote?: string;
+    personalStep?: string;
+    valueLabel?: string;
+    calcNote?: string;
+    extras?: ExtraSection[];
     headline: string;
     stateRule: string[];
     updateNote: string;
@@ -47,6 +82,13 @@ export type SituationState = {
     statute: string;
     guidelineStatute: string;
     fee: SupportFee | null;
+    description?: string;
+    flatShare?: number;
+    limitName?: string;
+    limitParagraph?: string;
+    disposableCaption?: string;
+    localDisposableRow?: [string, string, string];
+    extras?: ExtraSection[];
     headline: string;
     guideline: string[];
     withholding: string[];
@@ -421,6 +463,8 @@ export const SITUATION_STATES: SituationState[] = [
       ],
     },
   },
+  CALIFORNIA_SITUATIONS,
+  NEW_YORK_SITUATIONS,
 ];
 
 export const situationStateByCode = Object.fromEntries(SITUATION_STATES.map(s => [s.code, s])) as Record<string, SituationState>;

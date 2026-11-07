@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PaycheckCalculator from "../components/PaycheckCalculator";
 import { SiteFooter, SiteHeader } from "../components/SiteChrome";
+import { StateSituationLinks } from "../components/StateSituationPages";
 
 export const metadata: Metadata = {
   title: "New York Paycheck Calculator 2026 – NY Salary & Net Pay",
@@ -157,6 +158,8 @@ export default function NewYork() {
           </p>
         </div>
       </section>
+
+      <StateSituationLinks code="NY" />
 
       {/* H2: What This New York Paycheck Calculator Includes */}
       <section className="seo-section text-left">

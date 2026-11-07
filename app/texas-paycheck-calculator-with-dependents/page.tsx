@@ -342,6 +342,14 @@ export default function TexasPaycheckCalculatorWithDependents() {
             <b>Florida Paycheck Calculator With Dependents</b>
             <span>Same situation, Florida rules →</span>
           </a>
+          <a href="/california-paycheck-calculator-with-dependents">
+            <b>California Paycheck Calculator With Dependents</b>
+            <span>Same situation, California rules →</span>
+          </a>
+          <a href="/new-york-paycheck-calculator-with-dependents">
+            <b>New York Paycheck Calculator With Dependents</b>
+            <span>Same situation, New York rules →</span>
+          </a>
         </div>
       </section>
 

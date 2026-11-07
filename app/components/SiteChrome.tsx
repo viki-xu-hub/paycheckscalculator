@@ -77,6 +77,8 @@ export function SiteHeader() {
               <a href="/illinois-paycheck-calculator-with-bonus">Illinois With Bonus</a>
               <a href="/ohio-paycheck-calculator-with-bonus">Ohio With Bonus</a>
               <a href="/florida-paycheck-calculator-with-bonus">Florida With Bonus</a>
+              <a href="/california-paycheck-calculator-with-bonus">California With Bonus</a>
+              <a href="/new-york-paycheck-calculator-with-bonus">New York With Bonus</a>
             </div>
             <div>
               <div className="nav-group-label">Biweekly by State</div>

@@ -9,6 +9,7 @@ import {
   dependentCreditLimit,
   OTHER_DEPENDENT_CREDIT,
   QUALIFYING_CHILD_CREDIT,
+  stateBonusPremium,
   stateBonusWithholding,
   supportWithholding,
   withStateBonusTax,
@@ -21,13 +22,16 @@ type Method = "flat" | "aggregate";
 
 export function StateBonusCalculator({ stateCode }: { stateCode: string }) {
   const config = situationStateByCode[stateCode];
-  const state = config.code;
+  const [localResident, setLocalResident] = useState(false);
+  const local = localResident ? config.localVariant : undefined;
+  const state = local?.code ?? config.code;
+  const supplementalRate = config.bonus.supplementalRate === null ? null : config.bonus.supplementalRate + (local?.supplementalRate ?? 0);
   const [salary, setSalary] = useState(75000);
   const [bonus, setBonus] = useState(5000);
   const [frequency, setFrequency] = useState<PayFrequency>("biweekly");
   const [status, setStatus] = useState<FilingStatus>("single");
-  const [retirement, setRetirement] = useState(5);
-  const [preTax, setPreTax] = useState(150);
+  const [retirement, setRetirement] = useState(config.calcDefaults?.retirementPercent ?? 5);
+  const [preTax, setPreTax] = useState(config.calcDefaults?.preTaxPerPaycheck ?? 150);
   const [allowances, setAllowances] = useState(config.dependents.defaultPersonal);
   const [method, setMethod] = useState<Method>("flat");
 
@@ -48,15 +52,18 @@ export function StateBonusCalculator({ stateCode }: { stateCode: string }) {
   );
 
   const annualPreTax = regular.preTaxAnnual;
-  const stateInput = { state, supplementalRate: config.bonus.supplementalRate, bonus, regularAnnualWages: salary, annualPreTax, frequency, status, stateAllowances: allowances };
+  const stateInput = { state, supplementalRate, bonus, regularAnnualWages: salary, annualPreTax, frequency, status, stateAllowances: allowances };
+  const premium = stateBonusPremium({ state, bonus, regularAnnualWages: salary, status, stateAllowances: allowances });
 
   const flat = withStateBonusTax(
     bonusFlatMethod({ bonus, regularAnnualWages: salary }),
     stateBonusWithholding({ ...stateInput, method: "flat" }),
+    premium,
   );
   const aggregate = withStateBonusTax(
     bonusAggregateMethod({ bonus, regularAnnualWages: salary, annualPreTax, frequency, status }),
     stateBonusWithholding({ ...stateInput, method: "aggregate" }),
+    premium,
   );
 
   const active = method === "flat" ? flat : aggregate;
@@ -97,6 +104,8 @@ export function StateBonusCalculator({ stateCode }: { stateCode: string }) {
 
         <StatusSelect status={status} setStatus={setStatus} />
 
+        <LocalToggle config={config} localResident={localResident} setLocalResident={setLocalResident} />
+
         {config.dependents.formName && (
           <NumberField
             label={`${config.dependents.formName} ${config.dependents.unit} (total)`}
@@ -117,7 +126,7 @@ export function StateBonusCalculator({ stateCode }: { stateCode: string }) {
           <span className="step">2</span>
           <div>
             <h2>Bonus take-home pay</h2>
-            <p>{method === "flat" ? `22% federal + ${config.bonus.rateLabel}.` : "Withheld by annualizing the combined paycheck."}</p>
+            <p>{method === "flat" ? `22% federal + ${config.bonus.rateLabel}${local ? ` + ${(local.supplementalRate * 100).toFixed(2)}% ${local.name}` : ""}.` : "Withheld by annualizing the combined paycheck."}</p>
           </div>
         </div>
 
@@ -143,7 +152,8 @@ export function StateBonusCalculator({ stateCode }: { stateCode: string }) {
           <div><span>Federal income tax withheld</span><b>−{money.format(active.federal)}</b></div>
           <div><span>Social Security</span><b>−{money.format(active.socialSecurity)}</b></div>
           <div><span>Medicare</span><b>−{money.format(active.medicare)}</b></div>
-          <div><span>{config.name} state income tax</span><b>{active.stateIncomeTax > 0 ? `−${money.format(active.stateIncomeTax)}` : "$0"}</b></div>
+          <div><span>{local ? `${config.name} State + ${local.name} income tax` : `${config.name} state income tax`}</span><b>{active.stateIncomeTax > 0 ? `−${money.format(active.stateIncomeTax)}` : "$0"}</b></div>
+          {config.premium && <div><span>{config.premium.label}</span><b>−{money.format(active.statePremium)}</b></div>}
           <div><span>Bonus take-home</span><b>{wholeMoney.format(active.net)}</b></div>
         </div>
 
@@ -174,16 +184,18 @@ export function StateBonusCalculator({ stateCode }: { stateCode: string }) {
 
 export function StateDependentsCalculator({ stateCode }: { stateCode: string }) {
   const config = situationStateByCode[stateCode];
-  const state = config.code;
+  const [localResident, setLocalResident] = useState(false);
+  const local = localResident ? config.localVariant : undefined;
+  const state = local?.code ?? config.code;
   const hasStateForm = config.dependents.formName !== null;
   const [salary, setSalary] = useState(75000);
   const [frequency, setFrequency] = useState<PayFrequency>("biweekly");
   const [status, setStatus] = useState<FilingStatus>("married");
   const [children, setChildren] = useState(1);
   const [otherDependents, setOtherDependents] = useState(0);
-  const [personal, setPersonal] = useState(config.dependents.defaultPersonal);
-  const [retirement, setRetirement] = useState(5);
-  const [preTax, setPreTax] = useState(150);
+  const [personal, setPersonal] = useState(config.dependents.calcDefaultPersonal ?? config.dependents.defaultPersonal);
+  const [retirement, setRetirement] = useState(config.calcDefaults?.retirementPercent ?? 5);
+  const [preTax, setPreTax] = useState(config.calcDefaults?.preTaxPerPaycheck ?? 150);
 
   const periods = PAY_PERIODS[frequency];
   const dependentCount = Math.max(0, Math.floor(children)) + Math.max(0, Math.floor(otherDependents));
@@ -229,6 +241,8 @@ export function StateDependentsCalculator({ stateCode }: { stateCode: string }) 
         <FrequencyPicker frequency={frequency} setFrequency={setFrequency} />
         <StatusSelect status={status} setStatus={setStatus} />
 
+        <LocalToggle config={config} localResident={localResident} setLocalResident={setLocalResident} />
+
         {hasStateForm && (
           <NumberField label={config.dependents.personalLabel} value={personal} setValue={setPersonal} currency={false} />
         )}
@@ -273,12 +287,13 @@ export function StateDependentsCalculator({ stateCode }: { stateCode: string }) 
           <div><span>Medicare</span><b>−{money.format(base.medicare / periods)}</b></div>
           {hasStateForm ? (
             <>
-              <div><span>{config.name} tax before dependents</span><b>−{money.format(base.stateIncomeTax / periods)}</b></div>
+              <div><span>{local ? `${config.name} State + ${local.name} tax` : `${config.name} tax`} before dependents</span><b>−{money.format(base.stateIncomeTax / periods)}</b></div>
               <div><span>{config.dependents.formName} dependent savings</span><b>+{money.format(stateSaved / periods)}</b></div>
             </>
           ) : (
             <div><span>{config.name} state income tax</span><b>$0</b></div>
           )}
+          {config.premium && <div><span>{config.premium.label}</span><b>−{money.format(base.statePayrollPremiums / periods)}</b></div>}
           <div><span>Pre-tax deductions</span><b>−{money.format(base.preTaxAnnual / periods)}</b></div>
         </div>
 
@@ -290,7 +305,9 @@ export function StateDependentsCalculator({ stateCode }: { stateCode: string }) 
               : `Step 3 counts ${wholeMoney.format(QUALIFYING_CHILD_CREDIT)} per qualifying child under 17 and ${wholeMoney.format(OTHER_DEPENDENT_CREDIT)} per other dependent, spread across your ${periods} paychecks.`}
             {federalAfterCredit === 0 && credit > 0 && " Federal withholding cannot go below zero, so part of the credit is claimed on your tax return instead."}
             {hasStateForm &&
-              ` Each ${config.dependents.formName} dependent removes ${wholeMoney.format(config.dependents.perDependent ?? 0)} from ${config.name}-taxable wages.`}
+              (config.dependents.calcNote
+                ? ` ${config.dependents.calcNote}`
+                : ` Each ${config.dependents.formName} dependent removes ${wholeMoney.format(config.dependents.perDependent ?? 0)} from ${config.name}-taxable wages.`)}
           </p>
         </div>
       </section>
@@ -302,8 +319,12 @@ export function StateDependentsCalculator({ stateCode }: { stateCode: string }) 
 
 export function StateChildSupportCalculator({ stateCode }: { stateCode: string }) {
   const config = situationStateByCode[stateCode];
-  const state = config.code;
+  const [localResident, setLocalResident] = useState(false);
+  const local = localResident ? config.localVariant : undefined;
+  const state = local?.code ?? config.code;
   const fee = config.childSupport.fee;
+  const flatShare = config.childSupport.flatShare;
+  const limitName = config.childSupport.limitName ?? "federal";
   const [salary, setSalary] = useState(75000);
   const [frequency, setFrequency] = useState<PayFrequency>("biweekly");
   const [status, setStatus] = useState<FilingStatus>("single");
@@ -327,7 +348,7 @@ export function StateChildSupportCalculator({ stateCode }: { stateCode: string }
   const processingPerPaycheck = fee?.kind === "percentOfSupport" ? supportPerPaycheck * fee.rate : 0;
   const orderedPerPaycheck = supportPerPaycheck + processingPerPaycheck;
 
-  const limit = supportWithholding({ disposablePerPaycheck, orderedPerPaycheck, supportsOtherFamily, arrearsOverTwelveWeeks });
+  const limit = supportWithholding({ disposablePerPaycheck, orderedPerPaycheck, supportsOtherFamily, arrearsOverTwelveWeeks, flatShare });
 
   const payorFeePerPaycheck =
     limit.applied <= 0 || !fee
@@ -336,7 +357,9 @@ export function StateChildSupportCalculator({ stateCode }: { stateCode: string }
         ? fee.amount * 12 / periods
         : fee.kind === "perDeduction"
           ? fee.after
-          : 0;
+          : fee.kind === "perPayment"
+            ? fee.amount
+            : 0;
 
   const netBefore = paycheck.netAnnual / periods;
   const netAfter = Math.max(0, netBefore - limit.applied - payorFeePerPaycheck);
@@ -362,6 +385,10 @@ export function StateChildSupportCalculator({ stateCode }: { stateCode: string }
         <FrequencyPicker frequency={frequency} setFrequency={setFrequency} />
         <StatusSelect status={status} setStatus={setStatus} />
 
+        <LocalToggle config={config} localResident={localResident} setLocalResident={setLocalResident} />
+
+        {flatShare === undefined && (
+        <>
         <div className="field">
           <span>Do you support another spouse or child?</span>
           <div className="frequency-grid">
@@ -385,6 +412,8 @@ export function StateChildSupportCalculator({ stateCode }: { stateCode: string }
             </button>
           </div>
         </div>
+        </>
+        )}
       </section>
 
       <section className="results" aria-live="polite">
@@ -408,7 +437,7 @@ export function StateChildSupportCalculator({ stateCode }: { stateCode: string }
             <b>{money.format(disposablePerPaycheck)}</b>
           </div>
           <div>
-            <span>Federal limit ({(limit.share * 100).toFixed(0)}%)</span>
+            <span>{limitName[0].toUpperCase() + limitName.slice(1)} limit ({(limit.share * 100).toFixed(0)}%)</span>
             <b>{money.format(limit.ceiling)}</b>
           </div>
         </div>
@@ -417,10 +446,11 @@ export function StateChildSupportCalculator({ stateCode }: { stateCode: string }
           <div><span>Gross pay</span><b>{money.format(salary / periods)}</b></div>
           <div><span>Federal income tax</span><b>−{money.format(paycheck.federal / periods)}</b></div>
           <div><span>Social Security + Medicare</span><b>−{money.format((paycheck.socialSecurity + paycheck.medicare) / periods)}</b></div>
-          <div><span>{config.name} income tax</span><b>{paycheck.stateIncomeTax > 0 ? `−${money.format(paycheck.stateIncomeTax / periods)}` : "$0"}</b></div>
+          <div><span>{local ? `${config.name} State + ${local.name} income tax` : `${config.name} income tax`}</span><b>{paycheck.stateIncomeTax > 0 ? `−${money.format(paycheck.stateIncomeTax / periods)}` : "$0"}</b></div>
+          {config.premium && <div><span>{config.premium.label}</span><b>−{money.format(paycheck.statePayrollPremiums / periods)}</b></div>}
           <div><span>Support ordered</span><b>−{money.format(supportPerPaycheck)}</b></div>
           {fee?.kind === "percentOfSupport" && <div><span>{fee.label}</span><b>−{money.format(processingPerPaycheck)}</b></div>}
-          {limit.limited && <div><span>Reduced to federal limit</span><b>+{money.format(limit.ordered - limit.applied)}</b></div>}
+          {limit.limited && <div><span>Reduced to {limitName} limit</span><b>+{money.format(limit.ordered - limit.applied)}</b></div>}
           {fee && fee.kind !== "percentOfSupport" && <div><span>{fee.label}</span><b>−{money.format(payorFeePerPaycheck)}</b></div>}
           <div><span>Take-home pay</span><b>{money.format(netAfter)}</b></div>
         </div>
@@ -430,9 +460,10 @@ export function StateChildSupportCalculator({ stateCode }: { stateCode: string }
           <p>
             {limit.limited
               ? `Your order is more than ${(limit.share * 100).toFixed(0)}% of disposable earnings, so payroll can withhold only ${money.format(limit.applied)} per paycheck; the rest accrues as past-due support.`
-              : `The order is within the federal limit of ${(limit.share * 100).toFixed(0)}% of disposable earnings, so the full amount is withheld.`}
+              : `The order is within the ${limitName} limit of ${(limit.share * 100).toFixed(0)}% of disposable earnings, so the full amount is withheld.`}
             {fee?.kind === "perDeduction" && ` The first deduction may carry a $${fee.first} fee instead of $${fee.after}.`}
             {fee?.kind === "monthly" && ` The fee is shown spread across paychecks; employers usually take it once a month.`}
+            {fee?.kind === "perPayment" && ` The employer may also deduct $${fee.amount.toFixed(2)} from your pay for each support payment.`}
           </p>
         </div>
       </section>
@@ -441,6 +472,34 @@ export function StateChildSupportCalculator({ stateCode }: { stateCode: string }
 }
 
 /* ---------------------------------------------------------------- Inputs */
+
+function LocalToggle({
+  config,
+  localResident,
+  setLocalResident,
+}: {
+  config: (typeof situationStateByCode)[string];
+  localResident: boolean;
+  setLocalResident: (value: boolean) => void;
+}) {
+  const variant = config.localVariant;
+  if (!variant) return null;
+  return (
+    <div className="field">
+      <span>Where do you live?</span>
+      <div className="frequency-grid">
+        <button type="button" className={!localResident ? "active" : ""} onClick={() => setLocalResident(false)}>
+          {variant.outsideLabel}
+          <small>State tax only</small>
+        </button>
+        <button type="button" className={localResident ? "active" : ""} onClick={() => setLocalResident(true)}>
+          {variant.insideLabel}
+          <small>Adds city income tax</small>
+        </button>
+      </div>
+    </div>
+  );
+}
 
 function FrequencyPicker({ frequency, setFrequency }: { frequency: PayFrequency; setFrequency: (value: PayFrequency) => void }) {
   return (

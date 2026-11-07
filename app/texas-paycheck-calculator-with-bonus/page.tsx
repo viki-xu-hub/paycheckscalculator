@@ -351,6 +351,14 @@ export default function TexasPaycheckCalculatorWithBonus() {
             <b>Florida Paycheck Calculator With Bonus</b>
             <span>Same situation, Florida rules →</span>
           </a>
+          <a href="/california-paycheck-calculator-with-bonus">
+            <b>California Paycheck Calculator With Bonus</b>
+            <span>Same situation, California rules →</span>
+          </a>
+          <a href="/new-york-paycheck-calculator-with-bonus">
+            <b>New York Paycheck Calculator With Bonus</b>
+            <span>Same situation, New York rules →</span>
+          </a>
         </div>
       </section>
 

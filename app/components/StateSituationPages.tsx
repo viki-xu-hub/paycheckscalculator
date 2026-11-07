@@ -19,6 +19,7 @@ import {
   SITUATION_STATES,
   situationPath,
   situationStateByCode,
+  type ExtraSection,
   type Faq,
   type SituationKind,
   type SituationState,
@@ -58,8 +59,8 @@ function copyFor(state: SituationState, kind: SituationKind) {
   if (kind === "bonus") {
     const stateTax = state.noIncomeTax ? "no state tax" : `${((state.bonus.supplementalRate ?? 0) * 100).toFixed(2).replace(/0$/, "")}% ${name} tax`;
     return {
-      title: `${name} Paycheck Calculator With Bonus — 2026 Take-Home Pay`,
-      description: `${sentence}: see 2026 bonus take-home pay after 22% federal, ${stateTax} and FICA under both withholding methods.`,
+      title: state.bonus.title ?? `${name} Paycheck Calculator With Bonus — 2026 Take-Home Pay`,
+      description: state.bonus.description ?? `${sentence}: see 2026 bonus take-home pay after 22% federal, ${stateTax} and FICA under both withholding methods.`,
       about: `Supplemental wage withholding on bonuses for ${name} employees`,
       eyebrow: `${name.toUpperCase()} · SUPPLEMENTAL WAGE WITHHOLDING`,
       h1: `${name} Paycheck Calculator With Bonus: What You Actually Take Home`,
@@ -79,10 +80,18 @@ function copyFor(state: SituationState, kind: SituationKind) {
   }
   const fee = state.childSupport.fee;
   const feeShort =
-    fee?.kind === "monthly" ? `the $${fee.amount} monthly payor fee` : fee?.kind === "percentOfSupport" ? `the ${fee.rate * 100}% processing charge` : fee ? `the $${fee.first}/$${fee.after} payor fee` : "state rules";
+    fee?.kind === "monthly"
+      ? `the $${fee.amount} monthly payor fee`
+      : fee?.kind === "percentOfSupport"
+        ? `the ${fee.rate * 100}% processing charge`
+        : fee?.kind === "perDeduction"
+          ? `the $${fee.first}/$${fee.after} payor fee`
+          : fee?.kind === "perPayment"
+            ? `the $${fee.amount.toFixed(2)} payment fee`
+            : "state rules";
   return {
     title: `${name} Paycheck Calculator With Child Support — 2026`,
-    description: `${sentence}: estimate 2026 take-home pay after support withholding, the federal 50–65% limit and ${feeShort}.`,
+    description: state.childSupport.description ?? `${sentence}: estimate 2026 take-home pay after support withholding, the federal 50–65% limit and ${feeShort}.`,
     about: `Child support income withholding for ${name} employees`,
     eyebrow: `${name.toUpperCase()} · CHILD SUPPORT WITHHOLDING`,
     h1: `${name} Paycheck Calculator With Child Support`,
@@ -361,6 +370,27 @@ function Prose({ kicker, heading, intro, paragraphs, children }: { kicker: strin
 
 const listStyle = { color: "#667a8a", lineHeight: 1.9, fontSize: 14, paddingLeft: 20, marginTop: 14 } as const;
 
+// Hand-written, state-only sections from the config. Absent for states without them.
+function Extras({ sections, placement }: { sections?: ExtraSection[]; placement: ExtraSection["placement"] }) {
+  return (
+    <>
+      {sections?.filter(section => section.placement === placement).map(section => (
+        <Prose key={section.heading} kicker={section.kicker} heading={section.heading} intro={section.intro} paragraphs={section.paragraphs}>
+          {section.table && <DataTable caption={section.table.caption} head={section.table.head} rows={section.table.rows} />}
+          {section.bullets && (
+            <ul style={listStyle}>
+              {section.bullets.map(item => (
+                <li key={item.slice(0, 48)}>{item}</li>
+              ))}
+            </ul>
+          )}
+          {section.note && <p className="calc-note" style={{ marginTop: 16 }}>{section.note}</p>}
+        </Prose>
+      ))}
+    </>
+  );
+}
+
 /* ------------------------------------------------------------------ Bonus */
 
 export function StateBonusPage({ code }: { code: string }) {
@@ -369,11 +399,12 @@ export function StateBonusPage({ code }: { code: string }) {
   const regular = calculatePaycheck({ grossAnnual: EXAMPLE_SALARY, frequency: "biweekly", status: "single", state: state.code, stateAllowances: state.dependents.defaultPersonal });
   const examples = [1000, 2500, 5000, 10000, 25000].map(bonus => bonusExample(code, bonus));
   const rate = state.bonus.supplementalRate ?? 0;
-  const flatTotal = Number((22 + 7.65 + rate * 100).toFixed(2));
+  const flatTotal = Number((22 + 7.65 + rate * 100 + (state.premium?.rate ?? 0) * 100).toFixed(2));
   const localRow =
-    state.code === "OH"
+    state.bonus.localRow ??
+    (state.code === "OH"
       ? ["Ohio city / school district tax", "Varies by city (e.g. 2.5% Columbus)", "Applies to bonuses"]
-      : [`${state.name} local income tax`, "None", "No city or county income tax"];
+      : [`${state.name} local income tax`, "None", "No city or county income tax"]);
 
   return (
     <Shell
@@ -405,19 +436,22 @@ export function StateBonusPage({ code }: { code: string }) {
         ]}
       />
 
+      <Extras sections={state.bonus.extras} placement="afterRule" />
+
       <Prose kicker="2026 RATES" heading={`${state.name} Bonus Withholding Rates for 2026`}>
         <p style={{ marginTop: 14 }}>
           Every line that can come out of a {state.name} bonus, with the rate the {keyword} applies. Rates are for
           withholding; your final tax is set on your return.
         </p>
         <DataTable
-          caption={`Separate-check total for a ${state.name} bonus under $1 million: about ${flatTotal}%${state.code === "OH" ? " before city tax" : ""}.`}
+          caption={`Separate-check total for a ${state.name} bonus under $1 million: about ${flatTotal}%${state.code === "OH" || state.localVariant ? " before city tax" : ""}.`}
           head={["Withholding line", "2026 rate", "Notes"]}
           rows={[
             ["Federal income tax", "22% flat", "37% above $1 million of supplemental wages"],
             ["Social Security", "6.2%", "Stops at the $184,500 wage base"],
             ["Medicare", "1.45%", "+0.9% on wages above $200,000"],
             [`${state.name} income tax`, state.noIncomeTax ? "0%" : `${(rate * 100).toFixed(2).replace(/0$/, "")}%`, state.noIncomeTax ? "No personal income tax" : state.bonus.rateLabel],
+            ...(state.premium ? [[state.premium.label, state.premium.rateText, state.premium.note]] : []),
             localRow,
           ]}
         />
@@ -431,7 +465,7 @@ export function StateBonusPage({ code }: { code: string }) {
           The regular bi-weekly paycheck at this salary is about {fmt2.format(regular.netAnnual / 26)} after tax.
         </p>
         <DataTable
-          caption={`Estimates use 2026 federal withholding, a 22% flat federal rate, 7.65% FICA${state.noIncomeTax ? "" : `, and ${state.bonus.rateLabel}`}.`}
+          caption={`Estimates use 2026 federal withholding, a 22% flat federal rate, 7.65% FICA${state.noIncomeTax ? "" : `, and ${state.bonus.rateLabel}`}${state.premium ? `, plus ${state.premium.label}` : ""}.`}
           head={["Bonus", `${state.name} tax (flat)`, "Take-home (separate check)", "Take-home (aggregate)", "Aggregate withholding"]}
           rows={examples.map(row => [
             fmt.format(row.bonus),
@@ -442,17 +476,26 @@ export function StateBonusPage({ code }: { code: string }) {
           ])}
         />
         <p className="calc-note" style={{ marginTop: 20 }}>
-          <strong>Reading the table:</strong> the aggregate method holds back more up front, not more tax overall. Any
+          <strong>Reading the table:</strong>{" "}
+          {state.bonus.readingNote ?? "the aggregate method holds back more up front, not more tax overall."} Any
           excess withholding comes back when you file your federal{state.noIncomeTax ? " return" : ` and ${state.name} returns`}.
         </p>
       </section>
 
+      <Extras sections={state.bonus.extras} placement="afterExamples" />
+
       <Prose kicker="KEEP MORE" heading={`How to Keep More of a ${state.name} Bonus`} paragraphs={[state.bonus.keepMore]}>
         <ul style={listStyle}>
-          <li>Ask HR whether your 401(k) election applies to bonuses, and whether a separate bonus deferral rate is allowed.</li>
-          <li>Time HSA or dependent-care FSA contributions so pre-tax room is available in the bonus pay period.</li>
-          <li>Check the bonus line on your pay stub: a federal amount well above 22% means the aggregate method was used.</li>
-          <li>Do not adjust your W-4 for a one-time bonus; any over-withholding is settled when you file.</li>
+          {(
+            state.bonus.keepMoreList ?? [
+              "Ask HR whether your 401(k) election applies to bonuses, and whether a separate bonus deferral rate is allowed.",
+              "Time HSA or dependent-care FSA contributions so pre-tax room is available in the bonus pay period.",
+              "Check the bonus line on your pay stub: a federal amount well above 22% means the aggregate method was used.",
+              "Do not adjust your W-4 for a one-time bonus; any over-withholding is settled when you file.",
+            ]
+          ).map(item => (
+            <li key={item.slice(0, 48)}>{item}</li>
+          ))}
         </ul>
       </Prose>
 
@@ -522,6 +565,8 @@ export function StateDependentsPage({ code }: { code: string }) {
         ]}
       />
 
+      <Extras sections={state.dependents.extras} placement="afterRule" />
+
       <Prose kicker="2026 NUMBERS" heading={`2026 Dependent Amounts for ${state.name} Paychecks`}>
         <p style={{ marginTop: 14 }}>
           The figures this calculator applies for each dependent, and what they are worth on a bi-weekly paycheck.
@@ -534,7 +579,7 @@ export function StateDependentsPage({ code }: { code: string }) {
             ["Federal credit, other dependent", "$500", fmt2.format(500 / 26)],
             ["Federal income limit to claim", "$200,000 / $400,000 MFJ", "—"],
             form
-              ? [`${form} ${state.dependents.unit.slice(0, -1)} per dependent`, `${fmt.format(state.dependents.perDependent ?? 0)} of wages`, `${fmt2.format(oneChildState / 26)} less ${state.name} tax`]
+              ? [`${form} ${state.dependents.unit.slice(0, -1)} per dependent`, state.dependents.valueLabel ?? `${fmt.format(state.dependents.perDependent ?? 0)} of wages`, `${fmt2.format(oneChildState / 26)} less ${state.name} tax`]
               : [`${state.name} state allowance`, "None", "No state income tax"],
             ["Social Security and Medicare", "No change", "$0.00"],
           ]}
@@ -546,7 +591,7 @@ export function StateDependentsPage({ code }: { code: string }) {
         <h2>{state.name} Paycheck Calculator With Dependents: Worked Examples</h2>
         <p className="seo-section-intro">
           {fmt.format(EXAMPLE_SALARY)} salary, married filing jointly, bi-weekly pay, no pre-tax deductions
-          {form ? `, two ${form} personal ${state.dependents.unit} plus one per child` : ""}.
+          {state.dependents.exampleNote ?? (form ? `, two ${form} personal ${state.dependents.unit} plus one per child` : "")}.
         </p>
         <DataTable
           caption="Estimates use 2026 federal and state withholding formulas. Credits stop once federal withholding reaches zero."
@@ -563,6 +608,8 @@ export function StateDependentsPage({ code }: { code: string }) {
           so additional Step 3 credits cannot lower it further. The rest of the credit is claimed on your tax return.
         </p>
       </section>
+
+      <Extras sections={state.dependents.extras} placement="afterExamples" />
 
       <Prose kicker="KEEP IT CURRENT" heading={`When to Update Your W-4${form ? ` and ${form}` : ""} in ${state.name}`} paragraphs={[state.dependents.updateNote]}>
         <ul style={listStyle}>
@@ -587,7 +634,7 @@ export function StateDependentsPage({ code }: { code: string }) {
           <li>Enter your annual gross salary.</li>
           <li>Enter qualifying children under 17 and any other dependents from Step 3 of your W-4.</li>
           <li>Pick your pay frequency and federal filing status.</li>
-          {form && <li>Enter the {form} {state.dependents.unit} you claim for yourself and your spouse; the calculator adds one per dependent.</li>}
+          {form && <li>{state.dependents.personalStep ?? `Enter the ${form} ${state.dependents.unit} you claim for yourself and your spouse; the calculator adds one per dependent.`}</li>}
           <li>Read the net pay and the amount dependents add to each paycheck.</li>
         </ol>
         <p className="calc-note" style={{ marginTop: 16 }}>
@@ -610,6 +657,8 @@ export function StateChildSupportPage({ code }: { code: string }) {
   const midPaycheck = calculatePaycheck({ grossAnnual: EXAMPLE_SALARY, frequency: "biweekly", status: "single", state: state.code, stateAllowances: state.dependents.defaultPersonal });
   const supportPerCheck = (EXAMPLE_SUPPORT_MONTHLY * 12) / 26;
   const feePerCheck = mid.withheld - supportPerCheck;
+  const limitPercent = Math.round((state.childSupport.flatShare ?? 0.6) * 100);
+  const limitName = state.childSupport.limitName ?? "federal";
 
   return (
     <Shell
@@ -618,7 +667,7 @@ export function StateChildSupportPage({ code }: { code: string }) {
       faqs={state.childSupport.faqs}
       sources={state.childSupport.sources}
       calculator={<StateChildSupportCalculator stateCode={state.code} />}
-      trust={["Federal CCPA limits", fee ? fee.label : `${state.name} withholding rules`, "No sign-up required"]}
+      trust={[state.childSupport.flatShare ? `${limitPercent}% ${limitName} limit` : state.childSupport.limitName ? `${limitName} 50–65% limits` : "Federal CCPA limits", fee ? fee.label : `${state.name} withholding rules`, "No sign-up required"]}
       intro={
         <>
           <p>
@@ -626,12 +675,14 @@ export function StateChildSupportPage({ code }: { code: string }) {
           </p>
           <p>
             Enter your pay and the monthly amounts in your order to see what is withheld each paycheck, whether the
-            federal limit caps it, and what you take home.
+            {` ${limitName}`} limit caps it, and what you take home.
           </p>
         </>
       }
     >
       <Prose kicker={`${state.name.toUpperCase()} SUPPORT GUIDELINES`} heading={`How ${state.name} Child Support Is Calculated`} paragraphs={state.childSupport.guideline} />
+
+      <Extras sections={state.childSupport.extras} placement="afterRule" />
 
       <Prose
         kicker="PAYROLL WITHHOLDING"
@@ -639,7 +690,7 @@ export function StateChildSupportPage({ code }: { code: string }) {
         intro="Support is withheld after taxes. Federal income tax, Social Security, Medicare, and any state and local income tax are figured on your full gross pay; the support deduction comes out of what is left."
         paragraphs={[
           ...state.childSupport.withholding,
-          "The federal Consumer Credit Protection Act caps the total at 50% of disposable earnings if you support another spouse or child, or 60% if you do not, with 5 more percentage points allowed when support is more than 12 weeks in arrears.",
+          state.childSupport.limitParagraph ?? "The federal Consumer Credit Protection Act caps the total at 50% of disposable earnings if you support another spouse or child, or 60% if you do not, with 5 more percentage points allowed when support is more than 12 weeks in arrears.",
         ]}
       />
 
@@ -653,10 +704,11 @@ export function StateChildSupportPage({ code }: { code: string }) {
           <li>
             Subtract taxes required by law — federal {fmt2.format(midPaycheck.federal / 26)}, Social Security and
             Medicare {fmt2.format((midPaycheck.socialSecurity + midPaycheck.medicare) / 26)}
-            {state.noIncomeTax ? "" : `, ${state.name} ${fmt2.format(midPaycheck.stateIncomeTax / 26)}`} — to get
+            {state.noIncomeTax ? "" : `, ${state.name} ${fmt2.format(midPaycheck.stateIncomeTax / 26)}`}
+            {state.premium ? `, ${state.premium.short} ${fmt2.format(midPaycheck.statePayrollPremiums / 26)}` : ""} — to get
             disposable earnings of {fmt2.format(mid.disposable)}.
           </li>
-          <li>Apply the federal limit: 60% of disposable earnings is {fmt2.format(mid.limit)}.</li>
+          <li>Apply the {limitName} limit: {limitPercent}% of disposable earnings is {fmt2.format(mid.limit)}.</li>
           <li>
             Convert the order to this pay schedule: {fmt.format(EXAMPLE_SUPPORT_MONTHLY)} × 12 ÷ 26 ={" "}
             {fmt2.format(supportPerCheck)}
@@ -669,16 +721,17 @@ export function StateChildSupportPage({ code }: { code: string }) {
       <Prose kicker="DISPOSABLE EARNINGS" heading={`What Counts as Disposable Earnings in ${state.name}`}>
         <p style={{ marginTop: 14 }}>
           Disposable earnings are gross pay minus deductions required by law. Voluntary deductions stay in the base, so
-          a large 401(k) contribution does not lower the federal limit.
+          a large 401(k) contribution does not lower the {limitName} limit.
         </p>
         <DataTable
-          caption="Based on the federal Consumer Credit Protection Act definition used by Illinois, Ohio, and Florida payroll."
+          caption={state.childSupport.disposableCaption ?? "Based on the federal Consumer Credit Protection Act definition used by Illinois, Ohio, and Florida payroll."}
           head={["Deduction", "Subtracted?", "Why"]}
           rows={[
             ["Federal income tax", "Yes", "Required by law"],
             ["Social Security and Medicare", "Yes", "Required by law"],
             [`${state.name} income tax`, state.noIncomeTax ? "n/a" : "Yes", state.noIncomeTax ? "No state income tax" : "Required by law"],
-            ["Local income tax", state.code === "OH" ? "Yes" : "n/a", state.code === "OH" ? "Ohio city and school district taxes" : "No local income tax"],
+            ...(state.premium ? [[state.premium.label, "Yes", state.premium.disposableWhy]] : []),
+            state.childSupport.localDisposableRow ?? ["Local income tax", state.code === "OH" ? "Yes" : "n/a", state.code === "OH" ? "Ohio city and school district taxes" : "No local income tax"],
             ["401(k) contributions", "No", "Voluntary"],
             ["Health insurance premiums", "No", "Voluntary, unless ordered"],
           ]}
@@ -694,10 +747,12 @@ export function StateChildSupportPage({ code }: { code: string }) {
         </p>
         <DataTable
           caption="Disposable earnings are pay after federal and state income tax, Social Security, and Medicare."
-          head={["Annual pay", "Disposable / check", "60% limit / check", "Withheld / check", "Take-home / check"]}
+          head={["Annual pay", "Disposable / check", `${limitPercent}% limit / check`, "Withheld / check", "Take-home / check"]}
           rows={rows.map(row => [fmt.format(row.salary), fmt2.format(row.disposable), fmt2.format(row.limit), fmt2.format(row.withheld), fmt2.format(row.takeHome)])}
         />
       </section>
+
+      <Extras sections={state.childSupport.extras} placement="afterExamples" />
 
       <Prose kicker="CHANGES" heading={`Changing Jobs or Pay With a ${state.name} Support Order`}>
         <p style={{ marginTop: 14 }}>
@@ -719,7 +774,8 @@ export function StateChildSupportPage({ code }: { code: string }) {
 /* ------------------------------------------- Hub block for the pillar pages */
 
 export function StateSituationLinks({ code }: { code: string }) {
-  const state = situationStateByCode[code];
+  // New York City uses New York State's situation pages, which include a NYC setting.
+  const state = situationStateByCode[code === "NYC" ? "NY" : code];
   if (!state) return null;
   const blurb: Record<SituationKind, string> = {
     bonus: state.noIncomeTax ? "Flat 22% federal rate vs the aggregate method →" : `22% federal plus the ${state.bonus.rateLabel} →`,

@@ -371,6 +371,14 @@ export default function TexasPaycheckCalculatorWithChildSupport() {
             <b>Florida Paycheck Calculator With Child Support</b>
             <span>Same situation, Florida rules →</span>
           </a>
+          <a href="/california-paycheck-calculator-with-child-support">
+            <b>California Paycheck Calculator With Child Support</b>
+            <span>Same situation, California rules →</span>
+          </a>
+          <a href="/new-york-paycheck-calculator-with-child-support">
+            <b>New York Paycheck Calculator With Child Support</b>
+            <span>Same situation, New York rules →</span>
+          </a>
         </div>
       </section>
 

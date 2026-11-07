@@ -73,7 +73,7 @@ for (const state of SITUATION_STATES) {
         ];
       });
       legend = [[COLORS.net, "Take-home"], [COLORS.federal, "Federal withholding"], [COLORS.fica, "Social Security + Medicare"]];
-      if (!state.noIncomeTax) legend.push([COLORS.state, `${state.name} income tax`]);
+      if (!state.noIncomeTax) legend.push([COLORS.state, state.premium ? `${state.name} tax + ${state.premium.short}` : `${state.name} income tax`]);
     }
 
     if (data.kind === "dependents") {
@@ -107,11 +107,13 @@ for (const state of SITUATION_STATES) {
           `<rect x="${x}" y="${(base + chartH - hD).toFixed(1)}" width="62" height="${hD.toFixed(1)}" rx="6" fill="${COLORS.disposable}"/>`,
           `<rect x="${x + 68}" y="${(base + chartH - hS).toFixed(1)}" width="62" height="${hS.toFixed(1)}" rx="6" fill="${COLORS.support}"/>`,
           `<line x1="${x - 4}" x2="${x + 134}" y1="${(base + chartH - hL).toFixed(1)}" y2="${(base + chartH - hL).toFixed(1)}" stroke="#122a3d" stroke-dasharray="5 4" stroke-width="1.5"/>`,
-          `<text x="${x + 99}" y="${(base + chartH - hS - 8).toFixed(1)}" text-anchor="middle" font-family="${FONT}" font-size="13" font-weight="700" fill="#122a3d">${money(row.withheld)}</text>`,
+          // A halo keeps the amount readable when the dashed limit line runs through it.
+          // Limited to the newer states so the published Illinois, Ohio and Florida charts stay as they are.
+          `<text x="${x + 99}" y="${(base + chartH - hS - 8).toFixed(1)}" text-anchor="middle" font-family="${FONT}" font-size="13" font-weight="700" fill="#122a3d"${state.premium && Math.abs(hL - hS - 12) < 12 ? ' paint-order="stroke" stroke="#f6f9fc" stroke-width="4"' : ""}>${money(row.withheld)}</text>`,
           `<text x="${x + 65}" y="${base + chartH + 22}" text-anchor="middle" font-family="${FONT}" font-size="14" fill="#3d5466">${esc(row.label)}</text>`,
         ];
       });
-      legend = [[COLORS.disposable, "Disposable earnings / check"], [COLORS.support, "Support withheld / check"], ["#122a3d", "60% federal limit (dashed)"]];
+      legend = [[COLORS.disposable, "Disposable earnings / check"], [COLORS.support, "Support withheld / check"], ["#122a3d", data.limitLegend]];
     }
 
     writeFileSync(join(OUT, data.file), frame(data.title, data.alt, data.heading, data.sub, body, legend));

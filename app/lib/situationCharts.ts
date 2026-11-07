@@ -7,6 +7,7 @@ import {
   bonusAggregateMethod,
   bonusFlatMethod,
   dependentCreditAnnual,
+  stateBonusPremium,
   stateBonusWithholding,
   supportWithholding,
   withStateBonusTax,
@@ -31,10 +32,12 @@ export function bonusExample(code: string, bonus: number) {
     status: "single" as const,
     stateAllowances: state.dependents.defaultPersonal,
   };
-  const flat = withStateBonusTax(bonusFlatMethod({ bonus, regularAnnualWages: EXAMPLE_SALARY }), stateBonusWithholding({ ...shared, method: "flat" }));
+  const premium = stateBonusPremium(shared);
+  const flat = withStateBonusTax(bonusFlatMethod({ bonus, regularAnnualWages: EXAMPLE_SALARY }), stateBonusWithholding({ ...shared, method: "flat" }), premium);
   const aggregate = withStateBonusTax(
     bonusAggregateMethod({ bonus, regularAnnualWages: EXAMPLE_SALARY, frequency: "biweekly", status: "single" }),
     stateBonusWithholding({ ...shared, method: "aggregate" }),
+    premium,
   );
   return { bonus, flat, aggregate };
 }
@@ -42,7 +45,7 @@ export function bonusExample(code: string, bonus: number) {
 // $75,000, married filing jointly, bi-weekly, two personal state allowances plus one per child.
 export function dependentsExamples(code: string) {
   const state = situationStateByCode[code];
-  const personal = state.dependents.formName ? 2 : 0;
+  const personal = state.dependents.examplePersonal ?? (state.dependents.formName ? 2 : 0);
   const run = (allowances: number) =>
     calculatePaycheck({ grossAnnual: EXAMPLE_SALARY, frequency: "biweekly", status: "married", state: state.code, stateAllowances: allowances });
   const base = run(personal);
@@ -67,8 +70,8 @@ export function supportExamples(code: string) {
       Math.max(0, salary - paycheck.federal - paycheck.socialSecurity - paycheck.medicare - paycheck.stateIncomeTax - paycheck.statePayrollPremiums) / periods;
     const support = (EXAMPLE_SUPPORT_MONTHLY * 12) / periods;
     const ordered = support * (fee?.kind === "percentOfSupport" ? 1 + fee.rate : 1);
-    const limit = supportWithholding({ disposablePerPaycheck: disposable, orderedPerPaycheck: ordered, supportsOtherFamily: false, arrearsOverTwelveWeeks: false });
-    const payorFee = fee?.kind === "monthly" ? (fee.amount * 12) / periods : fee?.kind === "perDeduction" ? fee.after : 0;
+    const limit = supportWithholding({ disposablePerPaycheck: disposable, orderedPerPaycheck: ordered, supportsOtherFamily: false, arrearsOverTwelveWeeks: false, flatShare: state.childSupport.flatShare });
+    const payorFee = fee?.kind === "monthly" ? (fee.amount * 12) / periods : fee?.kind === "perDeduction" ? fee.after : fee?.kind === "perPayment" ? fee.amount : 0;
     const withheld = limit.applied + payorFee;
     return { salary, disposable, limit: limit.ceiling, withheld, takeHome: paycheck.netAnnual / periods - withheld };
   });
@@ -90,7 +93,7 @@ export function situationChartData(code: string, kind: SituationKind) {
       net: b.net,
       federal: b.federal,
       fica: b.socialSecurity + b.medicare,
-      state: b.stateIncomeTax,
+      state: b.stateIncomeTax + b.statePremium,
     });
     return {
       kind: "bonus" as const,
@@ -119,13 +122,16 @@ export function situationChartData(code: string, kind: SituationKind) {
 
   const rows = supportExamples(code);
   const mid = rows[2];
+  const limitPercent = Math.round((state.childSupport.flatShare ?? 0.6) * 100);
+  const limitName = state.childSupport.limitName ?? "federal";
   return {
     kind: "child-support" as const,
     file,
     rows: rows.map(r => ({ label: `${usd(r.salary)}/yr`, disposable: r.disposable, withheld: r.withheld, limit: r.limit })),
     title: `${state.name} child support withholding vs disposable earnings`,
     heading: `${state.name} paycheck with an $800/month support order`,
-    sub: "Single filer · bi-weekly · support current · federal 60% limit",
-    alt: `${keyword} example: an $800 monthly order withholds ${usd(mid.withheld)} from each bi-weekly check on a $75,000 salary, well under the ${usd(mid.limit)} federal limit, leaving ${usd(mid.takeHome)} take-home.`,
+    limitLegend: `${limitPercent}% ${limitName} limit (dashed)`,
+    sub: `Single filer · bi-weekly · support current · ${limitName} ${limitPercent}% limit`,
+    alt: `${keyword} example: an $800 monthly order withholds ${usd(mid.withheld)} from each bi-weekly check on a $75,000 salary, well under the ${usd(mid.limit)} ${limitName} limit, leaving ${usd(mid.takeHome)} take-home.`,
   };
 }
