@@ -21,10 +21,10 @@ export function SiteHeader() {
               <a href="/hourly-paycheck-calculator">Hourly Pay</a>
               <div className="nav-panel-divider" />
               <div className="nav-group-label">By Frequency</div>
-              <a href="/biweekly-paycheck-calculator">Biweekly Pay</a>
-              <a href="/weekly-paycheck-calculator">Weekly Pay</a>
-              <a href="/semimonthly-paycheck-calculator">Semimonthly Pay</a>
-              <a href="/monthly-paycheck-calculator">Monthly Pay</a>
+              <a href="/biweekly-paycheck-calculator">Biweekly Paycheck</a>
+              <a href="/weekly-paycheck-calculator">Weekly Paycheck</a>
+              <a href="/semimonthly-paycheck-calculator">Semimonthly Paycheck</a>
+              <a href="/monthly-paycheck-calculator">Monthly Paycheck</a>
             </div>
             <div>
               <div className="nav-group-label">State Income Tax</div>

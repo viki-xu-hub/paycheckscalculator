@@ -71,7 +71,7 @@ export default function Home() {
       </div>
         <PaycheckCalculator />
         <div className="hero-more">
-          <p>Whether you are paid weekly, biweekly, semi-monthly, or monthly, our calculator helps you understand how much money you will actually receive in your paycheck.</p>
+          <p>Whether you are paid weekly, biweekly, semi-monthly, or monthly, our calculator helps you understand how much money you will actually receive in your paycheck. Paid every two weeks? The <a className="text-link" href="/biweekly-paycheck-calculator">biweekly paycheck calculator</a> shows take-home on each of your 26 checks and ranks all 50 states.</p>
           <p>Estimate your net pay by accounting for common deductions including federal income tax, state taxes, Social Security, Medicare, and other payroll deductions.</p>
         </div>
         <div className="trust-row">

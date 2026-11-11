@@ -10,6 +10,7 @@ import { locations, locationBySlug } from "../../lib/locations";
 import biweeklyEditorial from "../../data/biweekly-editorial.json";
 import { biweeklyPageLookup, payHref, statePagesForLocation } from "../../lib/biweeklyPay";
 import { biweeklySiblingStates } from "../../lib/seo/internalLinks";
+import { medianRankFor } from "../../lib/biweeklyCalculator";
 
 const SITE = "https://www.paycheckscalculator.org";
 const OG_IMAGE = [{ url: "/og.png", width: 1200, height: 630, alt: "Paycheck Calculator 2026" }];
@@ -68,6 +69,8 @@ export default async function BiweeklyStateCalculatorPage(
 
   const canonical = `${SITE}/biweekly/${loc.slug}`;
   const noTax = loc.noTax === true;
+  const medianRank = medianRankFor(loc.short);
+  const ordinal = (n: number) => `${n}${[11, 12, 13].includes(n % 100) ? "th" : ({ 1: "st", 2: "nd", 3: "rd" } as Record<number, string>)[n % 10] ?? "th"}`;
   const stateSections = editorialFor(loc.slug);
   const stateSlug = loc.slug.replace(/-paycheck-calculator$/, "");
   const situationSlug = SITUATION_HUB_STATES.some(item => item.slug === stateSlug) ? stateSlug : null;
@@ -301,6 +304,15 @@ export default async function BiweeklyStateCalculatorPage(
             Your net biweekly paycheck in {loc.name} depends on your annual salary, W-4
             filing status, {noTax ? "" : `${loc.name} state withholding elections, `}retirement
             contributions, health insurance deductions, and any additional withholding.
+          </p>
+          <p>
+            On the median full-time salary of {fmt.format(medianRank.median)} a year, a {loc.name} biweekly check keeps{" "}
+            ${medianRank.net.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} after tax,{" "}
+            {medianRank.tied > 1
+              ? `tied for ${medianRank.rank === 1 ? "the highest" : ordinal(medianRank.rank)} take-home of the ${medianRank.total} locations we calculate`
+              : `the ${ordinal(medianRank.rank)} highest take-home of the ${medianRank.total} locations we calculate`}
+            . The <a className="text-link" href="/biweekly-paycheck-calculator">biweekly paycheck calculator</a> ranks every state side
+            by side.
           </p>
           {situationSlug && (
             <p>
