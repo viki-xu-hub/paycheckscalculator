@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { SiteFooter, SiteHeader } from "../components/SiteChrome";
+import TaxComputationCalculator from "../components/TaxComputationCalculator";
 import WorksheetCluster from "../components/WorksheetCluster";
 import { capitalGains, money, money2, ordinaryTax, statusByKey, taxComputationRows } from "../lib/qualifiedDividends";
 
 const YEAR = String(capitalGains.year);
 const PATH = "/tax-computation-worksheet";
 const CANONICAL = `https://www.paycheckscalculator.org${PATH}`;
-const TITLE = `${YEAR} Tax Computation Worksheet (Form 1040)`;
-const DESCRIPTION = `The ${YEAR} Tax Computation Worksheet for taxable income of $100,000 or more: multiplication and subtraction amounts for all filing statuses, with an example.`;
+const TITLE = `${YEAR} Tax Computation Worksheet (Form 1040) & Calculator`;
+const DESCRIPTION = `${YEAR} Tax Computation Worksheet calculator: enter taxable income to get your Form 1040 line 16 tax, plus Sections A–D, ${YEAR} tax brackets and a worked example.`;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -29,6 +30,10 @@ const SECTIONS = [
 ];
 
 const pct = (r: number) => `${Math.round(r * 100)}%`;
+
+const BRACKET_COLUMNS = [statusByKey.single, statusByKey.married, statusByKey.separate, statusByKey.head];
+const bracketRange = (brackets: [number, number, number][], i: number) =>
+  i + 1 < brackets.length ? `${money(brackets[i][0])} – ${money(brackets[i + 1][0])}` : `Over ${money(brackets[i][0])}`;
 
 // Worked example: a single filer with $150,000 of taxable income.
 const EX_INCOME = 150000;
@@ -64,6 +69,14 @@ const faqs = [
     a: `Yes, to the cent. It is the bracket schedule in a different format. The Tax Table, by contrast, works in $50 income steps and taxes the midpoint, so for incomes under $100,000 the table and an exact bracket calculation can differ by a few dollars.`,
   },
   {
+    q: `What are the ${YEAR} federal tax brackets?`,
+    a: `Seven rates: 10%, 12%, 22%, 24%, 32%, 35% and 37%. For single filers the 12% bracket starts at ${money(single.brackets[1][0])}, the 24% bracket at ${money(single.brackets[3][0])} and the 37% bracket at ${money(single.brackets[6][0])}. Joint filers' thresholds are double up to the 35% bracket, which starts at ${money(married.brackets[5][0])}.`,
+  },
+  {
+    q: "How do I calculate my tax with the Tax Computation Worksheet?",
+    a: `Find the section for your filing status and the row your taxable income falls in. Multiply taxable income by the rate in column (b), then subtract the column (d) amount. A single filer with ${money(EX_INCOME)} pays ${money(EX_INCOME)} × ${exRow.rate.toFixed(2)} − ${money2(exRow.subtraction)} = ${money2(exTax)}. The calculator above does the same lookup.`,
+  },
+  {
     q: "Do I use this worksheet if I have qualified dividends?",
     a: `Indirectly. You first run the Qualified Dividends and Capital Gain Tax Worksheet. Its lines 22 and 24 tell you to figure tax on certain amounts, and for any amount of $100,000 or more you use this worksheet to do it.`,
   },
@@ -79,7 +92,17 @@ export default function TaxComputationWorksheetPage() {
     mainEntityOfPage: { "@type": "WebPage", "@id": CANONICAL },
     author: { "@type": "Organization", name: "Paycheck Calculator Editorial Team" },
     publisher: { "@type": "Organization", name: "Paycheck Atlas" },
-    dateModified: "2026-11-07",
+    dateModified: "2026-11-13",
+  };
+  const appSchema = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: `${YEAR} Tax Computation Worksheet Calculator`,
+    url: CANONICAL,
+    applicationCategory: "FinanceApplication",
+    operatingSystem: "Any",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    description: DESCRIPTION,
   };
   const faqSchema = {
     "@context": "https://schema.org",
@@ -99,6 +122,7 @@ export default function TaxComputationWorksheetPage() {
   return (
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <SiteHeader />
@@ -108,14 +132,22 @@ export default function TaxComputationWorksheetPage() {
         <h1>{YEAR} Tax Computation Worksheet</h1>
         <div className="hero-intro">
           <p>
-            The Tax Computation Worksheet is how Form 1040 figures tax on taxable income of $100,000 or more. Find your
-            filing status and income row, multiply by the rate, subtract the amount shown, and the result is your tax.
-            All four sections for {YEAR} are below.
+            The Tax Computation Worksheet is how Form 1040 figures tax on taxable income of $100,000 or more: multiply
+            by your bracket rate, subtract a fixed amount, and the result is your tax. Enter your filing status and
+            taxable income below and the calculator picks the right row, or falls back to the Tax Table under $100,000.
+          </p>
+        </div>
+        <TaxComputationCalculator />
+        <div className="hero-more">
+          <p>
+            Rates come from {capitalGains.source.label}. All four sections of the {YEAR} worksheet, the full bracket
+            table and a worked example follow, so you can check the result against the paper form.
           </p>
         </div>
         <div className="trust-row">
           <span>{capitalGains.source.label}</span>
           <span>Sections A–D</span>
+          <span>Free calculator</span>
           <span>Matches the {YEAR} rate schedules</span>
         </div>
       </section>
@@ -150,6 +182,44 @@ export default function TaxComputationWorksheetPage() {
             1040 instructions applies. The test is applied to whatever amount you are taxing, so on the{" "}
             <a className="text-link" href="/qualified-dividends-and-capital-gain-tax-worksheet">Qualified Dividends and
             Capital Gain Tax Worksheet</a> line 22 might use the Tax Table while line 24 uses this worksheet.
+          </p>
+        </section>
+      </article>
+
+      <article className="long-seo" id="tax-brackets">
+        <p className="kicker">{YEAR} RATES</p>
+        <h2>{YEAR} Federal Income Tax Brackets by Filing Status</h2>
+        <section>
+          <p>
+            The worksheet is these brackets in another format. Each range is taxable income, after the standard or
+            itemized deduction, and each rate applies only to the income inside its range.
+          </p>
+          <div className="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Rate</th>
+                  <th>Single</th>
+                  <th>Married filing jointly</th>
+                  <th>Married filing separately</th>
+                  <th>Head of household</th>
+                </tr>
+              </thead>
+              <tbody>
+                {single.brackets.map(([, rate], i) => (
+                  <tr key={rate}>
+                    <td><strong>{pct(rate)}</strong></td>
+                    {BRACKET_COLUMNS.map(s => <td key={s.key}>{bracketRange(s.brackets, i)}</td>)}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p>
+            To get from adjusted gross income to taxable income, subtract the {YEAR} standard deduction:{" "}
+            {money(single.standardDeduction)} single or married filing separately, {money(married.standardDeduction)}{" "}
+            married filing jointly and {money(statusByKey.head.standardDeduction)} head of household. A single filer
+            needs AGI of about {money(100000 + single.standardDeduction)} before the worksheet applies at all.
           </p>
         </section>
       </article>

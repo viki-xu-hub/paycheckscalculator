@@ -121,3 +121,33 @@ export function taxComputationRows(status: CapitalGainsStatus): TaxComputationRo
     }))
     .filter(r => r.to === null || r.to > 100000);
 }
+
+export type TaxTableRow = { from: number; to: number; tax: number };
+
+/**
+ * The Form 1040 Tax Table row for an amount under $100,000: rows are $10 wide
+ * from $5 to $25, $25 wide up to $3,000 and $50 wide up to $100,000, and each
+ * row's tax is the rate schedule applied to the row's midpoint, rounded to the
+ * dollar. Returns null at $100,000 or more, where the Tax Computation Worksheet applies.
+ */
+export function taxTableRow(amount: number, status: CapitalGainsStatus): TaxTableRow | null {
+  const income = Math.max(0, amount);
+  if (income >= 100000) return null;
+  let from: number;
+  let width: number;
+  if (income < 5) { from = 0; width = 5; }
+  else if (income < 25) { from = 5 + Math.floor((income - 5) / 10) * 10; width = 10; }
+  else if (income < 3000) { from = Math.floor(income / 25) * 25; width = 25; }
+  else { from = Math.floor(income / 50) * 50; width = 50; }
+  const to = from + width;
+  const tax = from === 0 ? 0 : Math.round(ordinaryTax((from + to) / 2, status));
+  return { from, to, tax };
+}
+
+/** Sections A–D of the Tax Computation Worksheet, by filing status. */
+export const WORKSHEET_SECTION: Record<FilingStatusKey, string> = {
+  single: "A",
+  married: "B",
+  separate: "C",
+  head: "D",
+};

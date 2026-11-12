@@ -11,7 +11,7 @@ export const WORKSHEET_CLUSTER = [
   {
     href: "/tax-computation-worksheet",
     title: `${YEAR} Tax Computation Worksheet`,
-    blurb: "Tax on $100,000 or more, every filing status →",
+    blurb: "Calculator and Sections A–D for every filing status →",
   },
   {
     href: "/form-1040-line-16",
