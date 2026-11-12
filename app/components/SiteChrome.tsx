@@ -53,6 +53,9 @@ export function SiteHeader() {
               <a href="/qualified-dividends-and-capital-gain-tax-worksheet">Qualified Dividends</a>
               <a href="/tax-computation-worksheet">Tax Computation Worksheet</a>
               <a href="/estimated-tax-worksheet">Estimated Tax Worksheet</a>
+              <a href="/capital-gains-tax-rate-2026">Capital Gains Tax Rates</a>
+              <a href="/standard-deduction-2026">Standard Deduction 2026</a>
+              <a href="/tax-table-2026">2026 Tax Table</a>
             </div>
           </div>
         </div>

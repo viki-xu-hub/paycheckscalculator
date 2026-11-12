@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="380" viewBox="0 0 880 380" role="img" aria-labelledby="t d">
+  <title id="t">How a $20,000 long-term capital gain is taxed in 2026 for a single filer with $40,000 of other taxable income</title>
+  <desc id="d">Wages fill the brackets first. $9,450 of the gain fits under the $49,450 0% limit and the remaining $10,550 is taxed at 15%, for $1,582.50 of tax.</desc>
+  <style>.h{font:700 17px Arial,Helvetica,sans-serif;fill:#1c2333}.s{font:13px Arial,Helvetica,sans-serif;fill:#5f6b7a}.cap{font:700 13px Arial,Helvetica,sans-serif;fill:#1c2333}.m{font:12px Arial,Helvetica,sans-serif;fill:#5f6b7a}.w{font:700 13px Arial,Helvetica,sans-serif;fill:#fff}.v{font:700 13px Arial,Helvetica,sans-serif;fill:#1c2333}</style>
+  <rect width="880" height="380" fill="#f7f8fa" rx="12"/>
+  <text x="440" y="36" text-anchor="middle" class="h">Capital gains tax rate 2026: a $20,000 gain, single filer</text>
+  <text x="440" y="59" text-anchor="middle" class="s">The gain sits on top of your other taxable income; only the part under the limit is taxed at 0%</text>
+  <text x="90" y="108" class="cap">Wages, after the standard deduction</text>
+  <rect x="90" y="118" width="400" height="46" fill="#9aa7b4" rx="4"/>
+  <text x="290" y="146" text-anchor="middle" class="w">$40,000 taxed at ordinary rates</text>
+  <text x="478" y="238" text-anchor="end" class="cap">Long-term gain, stacked on top →</text>
+  <rect x="490" y="210" width="94.5" height="46" fill="#1f9d6b" rx="4"/>
+  <text x="537.25" y="232" text-anchor="middle" class="w">$9,450</text>
+  <text x="537.25" y="248" text-anchor="middle" class="w" style="font-weight:400;font-size:11.5px">at 0%</text>
+  <rect x="584.5" y="210" width="105.5" height="46" fill="#3d5af1" rx="4"/>
+  <text x="637.25" y="232" text-anchor="middle" class="w">$10,550</text>
+  <text x="637.25" y="248" text-anchor="middle" class="w" style="font-weight:400;font-size:11.5px">at 15%</text>
+  <line x1="584.5" y1="96" x2="584.5" y2="276" stroke="#c9741a" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="584.5" y="292" text-anchor="middle" class="cap" style="fill:#c9741a">0% limit $49,450</text>
+  <line x1="90" y1="300" x2="790" y2="300" stroke="#c9d3dd"/>
+  <text x="90" y="316" text-anchor="middle" class="m">$0</text>
+  <text x="190" y="316" text-anchor="middle" class="m">$10k</text>
+  <text x="290" y="316" text-anchor="middle" class="m">$20k</text>
+  <text x="390" y="316" text-anchor="middle" class="m">$30k</text>
+  <text x="490" y="316" text-anchor="middle" class="m">$40k</text>
+  <text x="590" y="316" text-anchor="middle" class="m">$50k</text>
+  <text x="690" y="316" text-anchor="middle" class="m">$60k</text>
+  <text x="790" y="316" text-anchor="middle" class="m">$70k</text>
+  <text x="440" y="352" text-anchor="middle" class="v">Tax on the gain: $1,582.50 (7.9%) · held one year or less: $3,360.00</text>
+</svg>

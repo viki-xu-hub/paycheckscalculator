@@ -179,7 +179,8 @@ export default function TaxComputationWorksheetPage() {
           </p>
           <p>
             Use it when the amount being taxed is <strong>$100,000 or more</strong>. Below that, the Tax Table in the
-            1040 instructions applies. The test is applied to whatever amount you are taxing, so on the{" "}
+            1040 instructions applies (see the <a className="text-link" href="/tax-table-2026">{YEAR} Tax Table</a>).
+            The test is applied to whatever amount you are taxing, so on the{" "}
             <a className="text-link" href="/qualified-dividends-and-capital-gain-tax-worksheet">Qualified Dividends and
             Capital Gain Tax Worksheet</a> line 22 might use the Tax Table while line 24 uses this worksheet.
           </p>
@@ -216,7 +217,8 @@ export default function TaxComputationWorksheetPage() {
             </table>
           </div>
           <p>
-            To get from adjusted gross income to taxable income, subtract the {YEAR} standard deduction:{" "}
+            To get from adjusted gross income to taxable income, subtract the{" "}
+            <a className="text-link" href="/standard-deduction-2026">{YEAR} standard deduction</a>:{" "}
             {money(single.standardDeduction)} single or married filing separately, {money(married.standardDeduction)}{" "}
             married filing jointly and {money(statusByKey.head.standardDeduction)} head of household. A single filer
             needs AGI of about {money(100000 + single.standardDeduction)} before the worksheet applies at all.

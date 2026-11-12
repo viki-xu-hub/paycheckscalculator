@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="380" viewBox="0 0 880 380" role="img" aria-labelledby="t d">
+  <title id="t">How to read the 2026 Tax Table: taxable income of $53,900 for a single filer</title>
+  <desc id="d">Find the row that is at least $53,900 but less than $53,950, then read across to the single column: $6,576 of tax.</desc>
+  <style>.h{font:700 17px Arial,Helvetica,sans-serif;fill:#1c2333}.s{font:13px Arial,Helvetica,sans-serif;fill:#5f6b7a}.cap{font:700 13px Arial,Helvetica,sans-serif;fill:#1c2333}.m{font:12px Arial,Helvetica,sans-serif;fill:#5f6b7a}.w{font:700 13px Arial,Helvetica,sans-serif;fill:#fff}.v{font:700 13px Arial,Helvetica,sans-serif;fill:#1c2333}</style>
+  <rect width="880" height="380" fill="#f7f8fa" rx="12"/>
+  <text x="440" y="36" text-anchor="middle" class="h">Tax table 2026: finding your row</text>
+  <text x="440" y="59" text-anchor="middle" class="s">Each row covers $50 of taxable income; read across to your filing status</text>
+  <rect x="80" y="86" width="720" height="34" fill="#e4e9f0" rx="4"/>
+  <text x="100" y="108" class="cap">At least</text>
+  <text x="200" y="108" class="cap">But less than</text>
+  <text x="300" y="108" class="cap">Single</text>
+  <text x="420" y="108" class="cap">Married jointly</text>
+  <text x="550" y="108" class="cap">Married separately</text>
+  <text x="670" y="108" class="cap">Head of household</text>
+  <rect x="292" y="120" width="120" height="180" fill="#3d5af1" fill-opacity="0.08"/>
+  
+  <text x="100" y="143" class="m">$53,800</text><text x="200" y="143" class="m">$53,850</text><text x="300" y="143" class="m">$6,554</text><text x="420" y="143" class="m">$5,963</text><text x="550" y="143" class="m">$6,554</text><text x="670" y="143" class="m">$6,105</text>
+  <line x1="80" y1="156" x2="800" y2="156" stroke="#d8dee6"/>
+  
+  <text x="100" y="179" class="m">$53,850</text><text x="200" y="179" class="m">$53,900</text><text x="300" y="179" class="m">$6,565</text><text x="420" y="179" class="m">$5,969</text><text x="550" y="179" class="m">$6,565</text><text x="670" y="179" class="m">$6,111</text>
+  <line x1="80" y1="192" x2="800" y2="192" stroke="#d8dee6"/>
+  <rect x="80" y="192" width="720" height="36" fill="#3d5af1" fill-opacity="0.16"/>
+  <text x="100" y="215" class="m">$53,900</text><text x="200" y="215" class="m">$53,950</text><text x="300" y="215" class="v" style="fill:#3d5af1">$6,576</text><text x="420" y="215" class="m">$5,975</text><text x="550" y="215" class="m">$6,576</text><text x="670" y="215" class="m">$6,117</text>
+  <line x1="80" y1="228" x2="800" y2="228" stroke="#d8dee6"/>
+  
+  <text x="100" y="251" class="m">$53,950</text><text x="200" y="251" class="m">$54,000</text><text x="300" y="251" class="m">$6,587</text><text x="420" y="251" class="m">$5,981</text><text x="550" y="251" class="m">$6,587</text><text x="670" y="251" class="m">$6,123</text>
+  <line x1="80" y1="264" x2="800" y2="264" stroke="#d8dee6"/>
+  
+  <text x="100" y="287" class="m">$54,000</text><text x="200" y="287" class="m">$54,050</text><text x="300" y="287" class="m">$6,598</text><text x="420" y="287" class="m">$5,987</text><text x="550" y="287" class="m">$6,598</text><text x="670" y="287" class="m">$6,129</text>
+  <line x1="80" y1="300" x2="800" y2="300" stroke="#d8dee6"/>
+  <text x="440" y="340" text-anchor="middle" class="v">Taxable income $53,900 → row $53,900–$53,950 → single column → $6,576 of tax</text>
+</svg>

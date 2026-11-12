@@ -330,7 +330,9 @@ export default function QualifiedDividendsPage() {
           <p style={{ marginTop: 20, color: "#667a8a", lineHeight: 1.7, fontSize: 14 }}>
             On top of these, a 3.8% net investment income tax can apply above {money2(single.niitThreshold)} of
             modified AGI for single filers and {money2(statusByKey.married.niitThreshold)} for joint filers. That
-            surtax is figured separately on Form 8960 and is not part of this worksheet.
+            surtax is figured separately on Form 8960 and is not part of this worksheet. Short-term rates, the 25% and
+            28% special rates and state taxes are on the{" "}
+            <a className="text-link" href="/capital-gains-tax-rate-2026">{YEAR} capital gains tax rate</a> page.
           </p>
         </section>
       </article>

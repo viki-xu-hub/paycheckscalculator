@@ -275,13 +275,16 @@ export default function Home() {
       {/* Tax return worksheets */}
       <section className="seo-section">
         <p className="kicker">TAX RETURN WORKSHEETS</p>
-        <h2>2026 Form 1040 Tax Worksheets</h2>
+        <h2>2026 Form 1040 Tax Worksheets and Tables</h2>
         <div className="tool-links">
           <a href="/qualified-dividends-and-capital-gain-tax-worksheet"><b>Qualified Dividends and Capital Gain Tax Worksheet</b><span>All 25 lines, calculator and printable PDF →</span></a>
           <a href="/tax-computation-worksheet"><b>2026 Tax Computation Worksheet</b><span>Calculator for tax on $100,000 or more →</span></a>
           <a href="/estimated-tax-worksheet"><b>2026 Estimated Tax Worksheet</b><span>Form 1040-ES quarterly payments →</span></a>
           <a href="/form-1040-line-16"><b>Form 1040 Line 16</b><span>Which method figures your tax →</span></a>
           <a href="/publication-505"><b>IRS Publication 505 (2026)</b><span>Withholding and estimated tax worksheets →</span></a>
+          <a href="/capital-gains-tax-rate-2026"><b>Capital Gains Tax Rate 2026</b><span>0%, 15% and 20% brackets with a calculator →</span></a>
+          <a href="/standard-deduction-2026"><b>Standard Deduction 2026</b><span>Every filing status, 65+ and dependents →</span></a>
+          <a href="/tax-table-2026"><b>2026 Tax Table</b><span>Look up tax on income under $100,000 →</span></a>
         </div>
       </section>
 

@@ -168,10 +168,31 @@ const POSTS = [
   },
   {
     href: "/tax-computation-worksheet",
-    title: "2026 Tax Computation Worksheet (Form 1040)",
+    title: "2026 Tax Computation Worksheet (Form 1040) & Calculator",
     blurb:
-      "Tax on $100,000 or more: the multiplication and subtraction amounts for every filing status, Sections A through D, with a worked example.",
+      "Calculator for tax on $100,000 or more, plus the multiplication and subtraction amounts for every filing status, Sections A through D, and the 2026 brackets.",
     meta: "Form 1040 · Tax Brackets · 2026",
+  },
+  {
+    href: "/capital-gains-tax-rate-2026",
+    title: "Capital Gains Tax Rate 2026: Brackets, Calculator & State Taxes",
+    blurb:
+      "The 2026 0%, 15% and 20% long-term capital gains brackets for every filing status, short-term rates, the 3.8% surtax and state taxes, with a calculator.",
+    meta: "Capital Gains · Tax Rates · 2026",
+  },
+  {
+    href: "/standard-deduction-2026",
+    title: "Standard Deduction 2026: Amounts by Filing Status, 65+ & Dependents",
+    blurb:
+      "2026 standard deduction for every filing status, the extra amount for 65+ and blind filers, the $6,000 senior deduction and the dependent rule.",
+    meta: "Standard Deduction · Form 1040 · 2026",
+  },
+  {
+    href: "/tax-table-2026",
+    title: "Tax Table 2026: Federal Income Tax by Income and Filing Status",
+    blurb:
+      "Look up your 2026 federal income tax for any taxable income under $100,000, with an excerpt of the table and how to read it.",
+    meta: "Tax Table · Form 1040 · 2026",
   },
   {
     href: "/form-1040-line-16",

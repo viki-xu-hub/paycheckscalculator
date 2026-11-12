@@ -24,6 +24,21 @@ export const WORKSHEET_CLUSTER = [
     blurb: "Form 1040-ES, line by line, with due dates →",
   },
   {
+    href: "/capital-gains-tax-rate-2026",
+    title: `Capital Gains Tax Rate ${YEAR}`,
+    blurb: "0%, 15% and 20% brackets with a calculator →",
+  },
+  {
+    href: "/standard-deduction-2026",
+    title: `Standard Deduction ${YEAR}`,
+    blurb: "Every filing status, 65+ and dependents →",
+  },
+  {
+    href: "/tax-table-2026",
+    title: `${YEAR} Tax Table`,
+    blurb: "Tax on taxable income under $100,000 →",
+  },
+  {
     href: "/publication-505",
     title: `IRS Publication 505 (${YEAR})`,
     blurb: "Withholding, estimated tax and its worksheets →",
@@ -35,7 +50,7 @@ export default function WorksheetCluster({ current }: { current: string }) {
   return (
     <article className="long-seo">
       <p className="kicker">{YEAR} TAX WORKSHEETS</p>
-      <h3>Related {YEAR} tax worksheets</h3>
+      <h3>Related {YEAR} tax worksheets and rates</h3>
       <section>
         <div className="tool-links">
           {WORKSHEET_CLUSTER.filter(p => p.href !== current).map(p => (
