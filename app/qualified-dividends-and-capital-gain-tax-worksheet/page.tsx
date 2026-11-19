@@ -3,7 +3,8 @@ import QualifiedDividendsWorksheet from "../components/QualifiedDividendsWorkshe
 import PrintWorksheetButton from "../components/PrintWorksheetButton";
 import { SiteFooter, SiteHeader } from "../components/SiteChrome";
 import WorksheetCluster from "../components/WorksheetCluster";
-import { capitalGains, money, money2, runWorksheet, statusByKey } from "../lib/qualifiedDividends";
+import { capitalGains, money, money2, runWorksheet, statusByKey, type CapitalGainsStatus } from "../lib/qualifiedDividends";
+import { capitalGains2025 } from "../lib/taxYears";
 
 const YEAR = String(capitalGains.year);
 const CANONICAL = "https://www.paycheckscalculator.org/qualified-dividends-and-capital-gain-tax-worksheet";
@@ -23,22 +24,27 @@ const married = statusByKey.married;
 const head = statusByKey.head;
 const separate = statusByKey.separate;
 
-// Line wording follows the 2025 Form 1040 instructions (IRS, public domain) with the
-// line 6 and line 13 thresholds swapped for the 2026 figures from Rev. Proc. 2025-32.
-const WORKSHEET_LINES: [number, string][] = [
+// Prior tax year (2025): the return filed between January and April 2026.
+const PRIOR = String(capitalGains2025.year);
+const p = capitalGains2025.statusByKey;
+
+// Line wording follows the 2025 Form 1040 instructions (IRS, public domain). Lines 6 and
+// 13 take the thresholds for the year passed in: Rev. Proc. 2025-32 for 2026,
+// Rev. Proc. 2024-40 for 2025.
+const worksheetLines = (s: Record<string, CapitalGainsStatus>): [number, string][] => [
   [1, "Enter the amount from Form 1040 or 1040-SR, line 15 (taxable income). If you are filing Form 2555, enter the amount from line 3 of the Foreign Earned Income Tax Worksheet."],
   [2, "Enter the amount from Form 1040 or 1040-SR, line 3a (qualified dividends)."],
   [3, "Are you filing Schedule D? Yes: enter the smaller of Schedule D line 15 or line 16; if either is blank or a loss, enter -0-. No: enter the amount from Form 1040 or 1040-SR, line 7a."],
   [4, "Add lines 2 and 3."],
   [5, "Subtract line 4 from line 1. If zero or less, enter -0-."],
-  [6, `Enter ${money(single.zeroRateMax)} if single or married filing separately, ${money(married.zeroRateMax)} if married filing jointly or qualifying surviving spouse, ${money(head.zeroRateMax)} if head of household.`],
+  [6, `Enter ${money(s.single.zeroRateMax)} if single or married filing separately, ${money(s.married.zeroRateMax)} if married filing jointly or qualifying surviving spouse, ${money(s.head.zeroRateMax)} if head of household.`],
   [7, "Enter the smaller of line 1 or line 6."],
   [8, "Enter the smaller of line 5 or line 7."],
   [9, "Subtract line 8 from line 7. This amount is taxed at 0%."],
   [10, "Enter the smaller of line 1 or line 4."],
   [11, "Enter the amount from line 9."],
   [12, "Subtract line 11 from line 10."],
-  [13, `Enter ${money(single.fifteenRateMax)} if single, ${money(separate.fifteenRateMax)} if married filing separately, ${money(married.fifteenRateMax)} if married filing jointly or qualifying surviving spouse, ${money(head.fifteenRateMax)} if head of household.`],
+  [13, `Enter ${money(s.single.fifteenRateMax)} if single, ${money(s.separate.fifteenRateMax)} if married filing separately, ${money(s.married.fifteenRateMax)} if married filing jointly or qualifying surviving spouse, ${money(s.head.fifteenRateMax)} if head of household.`],
   [14, "Enter the smaller of line 1 or line 13."],
   [15, "Add lines 5 and 9."],
   [16, "Subtract line 15 from line 14. If zero or less, enter -0-."],
@@ -52,6 +58,8 @@ const WORKSHEET_LINES: [number, string][] = [
   [24, "Figure the tax on the amount on line 1. Use the Tax Table if line 1 is less than $100,000, or the Tax Computation Worksheet if it is $100,000 or more."],
   [25, "Tax on all taxable income. Enter the smaller of line 23 or line 24, and include it on Form 1040 or 1040-SR, line 16."],
 ];
+const WORKSHEET_LINES = worksheetLines(statusByKey);
+const WORKSHEET_LINES_PRIOR = worksheetLines(p);
 
 // Line-by-line guide: [line, what to enter, where the figure comes from, the usual mistake].
 // Form 1040 line numbers follow the 2025 form, the latest final version.
@@ -121,6 +129,9 @@ const exAgi = EX.wages + EX.qualified + EX.gain;
 const exTaxable = exAgi - married.standardDeduction;
 const ex = runWorksheet(exTaxable, EX.qualified, EX.gain, married);
 const exSaving = ex.l24 - ex.l25;
+// The same couple on their 2025 return, with the 2025 deduction and bands.
+const exPriorTaxable = exAgi - p.married.standardDeduction;
+const exPrior = runWorksheet(exPriorTaxable, EX.qualified, EX.gain, p.married);
 const exampleRows: [number, string, number][] = [
   [1, "Taxable income", ex.l1],
   [2, "Qualified dividends", ex.l2],
@@ -192,7 +203,19 @@ const faqs = [
   },
   {
     q: `Where can I get a printable ${YEAR} Qualified Dividends and Capital Gain Tax Worksheet PDF?`,
-    a: `The IRS prints the worksheet inside the Form 1040 instructions rather than as a separate form, and the ${YEAR} instructions are released around the end of the year. The blank ${YEAR} version on this page uses the same 25 lines with the ${YEAR} thresholds already filled in on lines 6 and 13; use Print or save as PDF to get a one-page copy.`,
+    a: `The IRS prints the worksheet inside the Form 1040 instructions rather than as a separate form, and the ${YEAR} instructions are released around the end of the year. The blank ${YEAR} version on this page uses the same 25 lines with the ${YEAR} thresholds already filled in on lines 6 and 13; use Print or save as PDF to get a one-page copy. A ${PRIOR} copy with the ${PRIOR} thresholds is printable from the same page.`,
+  },
+  {
+    q: `Which year's worksheet do I use for the return I file in ${YEAR}?`,
+    a: `The ${PRIOR} one. A return filed between January and April ${YEAR} reports tax year ${PRIOR} income, so lines 6 and 13 take the ${PRIOR} thresholds. The ${YEAR} worksheet is for ${YEAR} income, which you report in early ${Number(YEAR) + 1}, and for estimated tax payments during ${YEAR}.`,
+  },
+  {
+    q: `What are the ${PRIOR} thresholds on lines 6 and 13?`,
+    a: `Line 6 (the top of the 0% band) is ${money2(p.single.zeroRateMax)} for single or married filing separately, ${money2(p.married.zeroRateMax)} for married filing jointly and ${money2(p.head.zeroRateMax)} for head of household. Line 13 (the top of the 15% band) is ${money2(p.single.fifteenRateMax)} single, ${money2(p.separate.fifteenRateMax)} married filing separately, ${money2(p.married.fifteenRateMax)} married filing jointly and ${money2(p.head.fifteenRateMax)} head of household. They come from ${capitalGains2025.source.label}.`,
+  },
+  {
+    q: `Where is the ${PRIOR} Qualified Dividends and Capital Gain Tax Worksheet in the IRS instructions?`,
+    a: `It sits under line 16 in the ${PRIOR} Instructions for Form 1040, not in a separate form, so there is no stand-alone IRS PDF for it. This page has a printable ${PRIOR} copy with the ${PRIOR} figures on lines 6 and 13, and the calculator above has a ${PRIOR} tax-year option that runs the same 25 lines.`,
   },
 ];
 
@@ -206,7 +229,7 @@ export default function QualifiedDividendsPage() {
     mainEntityOfPage: { "@type": "WebPage", "@id": CANONICAL },
     author: { "@type": "Organization", name: "Paycheck Calculator Editorial Team" },
     publisher: { "@type": "Organization", name: "Paycheck Atlas" },
-    dateModified: "2026-11-07",
+    dateModified: "2026-11-19",
   };
   const appSchema = {
     "@context": "https://schema.org",
@@ -499,6 +522,74 @@ export default function QualifiedDividendsPage() {
               Line wording from the IRS Form 1040 instructions; {YEAR} thresholds from {capitalGains.source.label}. If
               Schedule D shows 28% rate gain or unrecaptured section 1250 gain, use the Schedule D Tax Worksheet instead.
               Source: paycheckscalculator.org/qualified-dividends-and-capital-gain-tax-worksheet
+            </p>
+          </div>
+        </section>
+      </article>
+
+      <article className="long-seo" id="worksheet-2025">
+        <p className="kicker">{PRIOR} TAX YEAR</p>
+        <h2>{PRIOR} Qualified Dividends and Capital Gain Tax Worksheet (PDF)</h2>
+        <section>
+          <p>
+            The return you file between January and April {YEAR} is your <strong>{PRIOR}</strong> return, so it uses
+            the {PRIOR} worksheet. The 25 lines are the same; only the two thresholds on lines 6 and 13 change, along
+            with the standard deduction that sets your taxable income on line 1. Pick <strong>{PRIOR}</strong> as the
+            tax year in the <a className="text-link" href="#calculator">calculator above</a> to run your {PRIOR}{" "}
+            figures.
+          </p>
+          <div className="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Filing status</th><th>Line 6, {PRIOR}</th><th>Line 13, {PRIOR}</th><th>Line 6, {YEAR}</th><th>Line 13, {YEAR}</th></tr>
+              </thead>
+              <tbody>
+                {capitalGains2025.filingStatuses.map(s => (
+                  <tr key={s.key}>
+                    <td>{s.label}</td>
+                    <td>{money(s.zeroRateMax)}</td>
+                    <td>{money(s.fifteenRateMax)}</td>
+                    <td>{money(statusByKey[s.key].zeroRateMax)}</td>
+                    <td>{money(statusByKey[s.key].fifteenRateMax)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p>
+            The {PRIOR} standard deduction is {money(p.single.standardDeduction)} single,{" "}
+            {money(p.married.standardDeduction)} married filing jointly and {money(p.head.standardDeduction)} head of
+            household, after the One Big Beautiful Bill Act raised the original {PRIOR} figures. The couple in the
+            example above would have {money(exPriorTaxable)} of taxable income on their {PRIOR} return: {money(exPrior.l9)}{" "}
+            of their dividends and gain is taxed at 0%, {money(exPrior.l17)} at 15%, and line 25 comes to{" "}
+            {money(exPrior.l25)}.
+          </p>
+          <p>
+            The IRS has no separate PDF for this worksheet: it is printed under line 16 in the{" "}
+            <a className="text-link" href={capitalGains2025.worksheetSource.url} target="_blank" rel="noopener noreferrer">
+              {PRIOR} Instructions for Form 1040
+            </a>
+            . The button below prints a blank one-page {PRIOR} copy of all 25 lines with the {PRIOR} thresholds already
+            filled in on lines 6 and 13; choose Save as PDF in the print dialog to keep it as a file.
+          </p>
+          <PrintWorksheetButton label={`Print the ${PRIOR} worksheet or save as PDF`} />
+          <div className="worksheet-print print-only">
+            <p className="worksheet-print-title">
+              <strong>Qualified Dividends and Capital Gain Tax Worksheet — Form 1040, Line 16 ({PRIOR})</strong>
+            </p>
+            <ol className="worksheet-lines">
+              {WORKSHEET_LINES_PRIOR.map(([line, text]) => (
+                <li key={line}>
+                  <span className="worksheet-line-num">{line}.</span>
+                  <span className="worksheet-line-text">{text}</span>
+                  <span className="worksheet-line-box">{line}. ________</span>
+                </li>
+              ))}
+            </ol>
+            <p className="worksheet-print-note">
+              Line wording from the IRS Form 1040 instructions; {PRIOR} thresholds from {capitalGains2025.source.label}.
+              If Schedule D shows 28% rate gain or unrecaptured section 1250 gain, use the Schedule D Tax Worksheet
+              instead. Source: paycheckscalculator.org/qualified-dividends-and-capital-gain-tax-worksheet
             </p>
           </div>
         </section>

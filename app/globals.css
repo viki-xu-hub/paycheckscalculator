@@ -274,10 +274,14 @@ html.embed-mode .calculator { box-shadow:none; }
 .worksheet-print-title { margin-bottom:6px; }
 .worksheet-print-note { font-size:12px; color:var(--muted); margin-top:12px; }
 @media (max-width:600px){ .worksheet-lines li { grid-template-columns:24px 1fr; } .worksheet-line-box { grid-column:2; } }
+.print-only { display:none; }
 @media print {
-  html.print-worksheet body > *:not(main), html.print-worksheet main > *:not(#printable-worksheet),
-  html.print-worksheet #printable-worksheet > *:not(section), html.print-worksheet #printable-worksheet section > *:not(.worksheet-print) { display:none !important; }
-  html.print-worksheet #printable-worksheet, html.print-worksheet #printable-worksheet section { margin:0; padding:0; border:0; box-shadow:none; max-width:none; }
+  html.print-worksheet body > *:not(main), html.print-worksheet main > *:not(.print-target),
+  html.print-worksheet .print-target > *:not(section), html.print-worksheet .print-target section > *:not(.worksheet-print) { display:none !important; }
+  html.print-worksheet .print-target, html.print-worksheet .print-target section { margin:0; padding:0; border:0; box-shadow:none; max-width:none; }
+  html.print-worksheet .print-target .print-only { display:block !important; }
+  html.print-worksheet .print-target .worksheet-print table { font-size:10.5px; }
+  html.print-worksheet .print-target .worksheet-print h3 { font-size:13px; margin:10px 0 4px; }
   html.print-worksheet .worksheet-lines li { padding:3px 0; font-size:10.5px; break-inside:avoid; }
   html.print-worksheet .worksheet-line-box, html.print-worksheet .worksheet-print-note { color:#000; }
   html.print-worksheet .worksheet-print-note { font-size:9.5px; }

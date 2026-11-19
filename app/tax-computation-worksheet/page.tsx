@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { SiteFooter, SiteHeader } from "../components/SiteChrome";
 import TaxComputationCalculator from "../components/TaxComputationCalculator";
 import WorksheetCluster from "../components/WorksheetCluster";
-import { capitalGains, money, money2, ordinaryTax, statusByKey, taxComputationRows } from "../lib/qualifiedDividends";
+import PrintWorksheetButton from "../components/PrintWorksheetButton";
+import { capitalGains, money, money2, ordinaryTax, statusByKey, taxComputationRows, type CapitalGainsStatus } from "../lib/qualifiedDividends";
+import { capitalGains2025 } from "../lib/taxYears";
 
 const YEAR = String(capitalGains.year);
 const PATH = "/tax-computation-worksheet";
@@ -21,19 +23,79 @@ export const metadata: Metadata = {
 const single = statusByKey.single;
 const married = statusByKey.married;
 
+// Prior tax year (2025): the return filed between January and April 2026.
+const PRIOR = String(capitalGains2025.year);
+const p = capitalGains2025.statusByKey;
+
 // The four sections of the worksheet as printed in the 1040 instructions.
-const SECTIONS = [
-  { letter: "A", status: statusByKey.single, label: "Single" },
-  { letter: "B", status: statusByKey.married, label: "Married filing jointly or qualifying surviving spouse" },
-  { letter: "C", status: statusByKey.separate, label: "Married filing separately" },
-  { letter: "D", status: statusByKey.head, label: "Head of household" },
+const sectionsFor = (s: Record<string, CapitalGainsStatus>) => [
+  { letter: "A", status: s.single, label: "Single" },
+  { letter: "B", status: s.married, label: "Married filing jointly or qualifying surviving spouse" },
+  { letter: "C", status: s.separate, label: "Married filing separately" },
+  { letter: "D", status: s.head, label: "Head of household" },
 ];
+const SECTIONS = sectionsFor(statusByKey);
+const SECTIONS_PRIOR = sectionsFor(p);
 
 const pct = (r: number) => `${Math.round(r * 100)}%`;
 
 const BRACKET_COLUMNS = [statusByKey.single, statusByKey.married, statusByKey.separate, statusByKey.head];
 const bracketRange = (brackets: [number, number, number][], i: number) =>
   i + 1 < brackets.length ? `${money(brackets[i][0])} – ${money(brackets[i + 1][0])}` : `Over ${money(brackets[i][0])}`;
+
+const rowLabel = (r: { from: number; to: number | null }) =>
+  r.to === null
+    ? `Over ${money(r.from)}`
+    : `${r.from === 100000 ? "At least" : "Over"} ${money(r.from)} but not over ${money(r.to)}`;
+
+/** One section's rows, as columns (a), (b) and (d) of the printed worksheet. */
+function SectionTable({ status }: { status: CapitalGainsStatus }) {
+  return (
+    <div className="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Taxable income (a)</th>
+            <th>Multiplication amount (b)</th>
+            <th>Subtraction amount (d)</th>
+            <th>Tax</th>
+          </tr>
+        </thead>
+        <tbody>
+          {taxComputationRows(status).map(r => (
+            <tr key={r.from}>
+              <td>{rowLabel(r)}</td>
+              <td>× {r.rate.toFixed(2)} ({pct(r.rate)})</td>
+              <td>{money2(r.subtraction)}</td>
+              <td>(a) × (b) − {money2(r.subtraction)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+/** All four sections of one year, laid out for printing. */
+function PrintableSections({ year, sections, source }: { year: string; sections: ReturnType<typeof sectionsFor>; source: string }) {
+  return (
+    <>
+      <p className="worksheet-print-title">
+        <strong>{year} Tax Computation Worksheet — Form 1040, Line 16 (taxable income of $100,000 or more)</strong>
+      </p>
+      {sections.map(({ letter, status, label }) => (
+        <div key={letter}>
+          <h3>Section {letter}: {label}</h3>
+          <SectionTable status={status} />
+        </div>
+      ))}
+      <p className="worksheet-print-note">
+        Rates and bracket floors from {source}; subtraction amounts derived from them. Under $100,000 use the Tax Table
+        in the Form 1040 instructions. Source: paycheckscalculator.org/tax-computation-worksheet
+      </p>
+    </>
+  );
+}
 
 // Worked example: a single filer with $150,000 of taxable income.
 const EX_INCOME = 150000;
@@ -46,6 +108,10 @@ const exCheck = ordinaryTax(EX_INCOME, single);
 const EX2_INCOME = 250000;
 const ex2Row = taxComputationRows(married).find(r => EX2_INCOME > r.from - 1 && (r.to === null || EX2_INCOME <= r.to))!;
 const ex2Tax = EX2_INCOME * ex2Row.rate - ex2Row.subtraction;
+
+// The same $150,000 single filer on a 2025 return.
+const exPriorRow = taxComputationRows(p.single).find(r => EX_INCOME > r.from - 1 && (r.to === null || EX_INCOME <= r.to))!;
+const exPriorTax = EX_INCOME * exPriorRow.rate - exPriorRow.subtraction;
 
 const faqs = [
   {
@@ -80,6 +146,18 @@ const faqs = [
     q: "Do I use this worksheet if I have qualified dividends?",
     a: `Indirectly. You first run the Qualified Dividends and Capital Gain Tax Worksheet. Its lines 22 and 24 tell you to figure tax on certain amounts, and for any amount of $100,000 or more you use this worksheet to do it.`,
   },
+  {
+    q: `Which year's Tax Computation Worksheet do I use for the return I file in ${YEAR}?`,
+    a: `The ${PRIOR} one. A return filed between January and April ${YEAR} reports ${PRIOR} income, so it uses the ${PRIOR} rate schedules. The ${YEAR} worksheet applies to ${YEAR} income, reported in early ${Number(YEAR) + 1}, and to estimating ${YEAR} tax during the year.`,
+  },
+  {
+    q: `What are the ${PRIOR} Tax Computation Worksheet amounts for a single filer?`,
+    a: `For ${PRIOR}, Section A starts at $100,000 in the 22% bracket with a subtraction of ${money2(taxComputationRows(p.single)[0].subtraction)}, and the 24% row (over ${money(taxComputationRows(p.single)[1].from)}) subtracts ${money2(taxComputationRows(p.single)[1].subtraction)}. A single filer with ${money(EX_INCOME)} of ${PRIOR} taxable income owes ${money(EX_INCOME)} × ${exPriorRow.rate.toFixed(2)} − ${money2(exPriorRow.subtraction)} = ${money2(exPriorTax)}.`,
+  },
+  {
+    q: "Is there a Tax Computation Worksheet PDF?",
+    a: `Not as a separate IRS form. The worksheet is printed in the Form 1040 instructions next to the Tax Table. This page has printable ${PRIOR} and ${YEAR} versions with all four sections; use Print or save as PDF to keep a copy.`,
+  },
 ];
 
 export default function TaxComputationWorksheetPage() {
@@ -92,7 +170,7 @@ export default function TaxComputationWorksheetPage() {
     mainEntityOfPage: { "@type": "WebPage", "@id": CANONICAL },
     author: { "@type": "Organization", name: "Paycheck Calculator Editorial Team" },
     publisher: { "@type": "Organization", name: "Paycheck Atlas" },
-    dateModified: "2026-11-13",
+    dateModified: "2026-11-19",
   };
   const appSchema = {
     "@context": "https://schema.org",
@@ -231,32 +309,7 @@ export default function TaxComputationWorksheetPage() {
           <p className="kicker">SECTION {letter}</p>
           <h2>Section {letter}: {label}</h2>
           <section>
-            <div className="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Taxable income (a)</th>
-                    <th>Multiplication amount (b)</th>
-                    <th>Subtraction amount (d)</th>
-                    <th>Tax</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {taxComputationRows(status).map(r => (
-                    <tr key={r.from}>
-                      <td>
-                        {r.to === null
-                          ? `Over ${money(r.from)}`
-                          : `${r.from === 100000 ? "At least" : "Over"} ${money(r.from)} but not over ${money(r.to)}`}
-                      </td>
-                      <td>× {r.rate.toFixed(2)} ({pct(r.rate)})</td>
-                      <td>{money2(r.subtraction)}</td>
-                      <td>(a) × (b) − {money2(r.subtraction)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <SectionTable status={status} />
           </section>
         </article>
       ))}
@@ -286,6 +339,47 @@ export default function TaxComputationWorksheetPage() {
             jointly with {money(EX2_INCOME)} of taxable income uses Section B: {money(EX2_INCOME)} ×{" "}
             {ex2Row.rate.toFixed(2)} − {money2(ex2Row.subtraction)} = {money2(ex2Tax)}.
           </p>
+        </section>
+      </article>
+
+      <article className="long-seo" id="printable-worksheet">
+        <p className="kicker">PRINTABLE {YEAR} WORKSHEET</p>
+        <h2>Printable {YEAR} Tax Computation Worksheet (PDF)</h2>
+        <section>
+          <p>
+            Sections A through D for {YEAR} on one sheet, for working a return by hand. Use the button to print it or
+            choose Save as PDF in the print dialog.
+          </p>
+          <PrintWorksheetButton label={`Print the ${YEAR} worksheet or save as PDF`} />
+          <div className="worksheet-print print-only">
+            <PrintableSections year={YEAR} sections={SECTIONS} source={capitalGains.source.label} />
+          </div>
+        </section>
+      </article>
+
+      <article className="long-seo" id="worksheet-2025">
+        <p className="kicker">{PRIOR} TAX YEAR</p>
+        <h2>{PRIOR} Tax Computation Worksheet (PDF)</h2>
+        <section>
+          <p>
+            The return you file between January and April {YEAR} is your <strong>{PRIOR}</strong> return, so it uses
+            the {PRIOR} rate schedules. The worksheet works the same way; the bracket floors and subtraction amounts
+            are lower. A single filer with {money(EX_INCOME)} of {PRIOR} taxable income owes {money(EX_INCOME)} ×{" "}
+            {exPriorRow.rate.toFixed(2)} − {money2(exPriorRow.subtraction)} = <strong>{money2(exPriorTax)}</strong>,
+            against {money2(exTax)} for {YEAR}.
+          </p>
+          <p>
+            The IRS prints it next to the Tax Table in the{" "}
+            <a className="text-link" href={capitalGains2025.worksheetSource.url} target="_blank" rel="noopener noreferrer">
+              {PRIOR} Instructions for Form 1040
+            </a>{" "}
+            rather than as a separate form. All four {PRIOR} sections are below, and the button prints them as one
+            sheet.
+          </p>
+          <PrintWorksheetButton label={`Print the ${PRIOR} worksheet or save as PDF`} />
+          <div className="worksheet-print">
+            <PrintableSections year={PRIOR} sections={SECTIONS_PRIOR} source={capitalGains2025.source.label} />
+          </div>
         </section>
       </article>
 

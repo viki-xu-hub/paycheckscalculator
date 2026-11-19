@@ -3,28 +3,31 @@
 import { withEmbed } from "./EmbedFrame";
 import { useId, useMemo, useState } from "react";
 import {
-  capitalGains,
   money2,
   niit,
   ordinaryTax,
   runWorksheet,
-  statusByKey,
   type FilingStatusKey,
 } from "../lib/qualifiedDividends";
+import { TAX_YEARS } from "../lib/taxYears";
 
 const pct = (n: number) => `${n}%`;
 
 function QualifiedDividendsWorksheet() {
+  const [year, setYear] = useState(TAX_YEARS[0].year);
   const [statusKey, setStatusKey] = useState<FilingStatusKey>("single");
   const [taxableIncome, setTaxableIncome] = useState(150000);
   const [qualifiedDividends, setQualifiedDividends] = useState(20000);
   const [netCapitalGain, setNetCapitalGain] = useState(10000);
   const [showLines, setShowLines] = useState(false);
   const statusId = useId();
+  const yearId = useId();
 
-  const status = statusByKey[statusKey];
+  const yearData = TAX_YEARS.find(y => y.year === year) ?? TAX_YEARS[0];
+  const status = yearData.statusByKey[statusKey];
 
   const r = useMemo(() => {
+    const status = (TAX_YEARS.find(y => y.year === year) ?? TAX_YEARS[0]).statusByKey[statusKey];
     const w = runWorksheet(taxableIncome, qualifiedDividends, netCapitalGain, status);
     const straight = ordinaryTax(Math.max(0, taxableIncome), status);
     // Modified AGI is not on the worksheet; taxable income understates it, so this is
@@ -39,7 +42,7 @@ function QualifiedDividendsWorksheet() {
       mayOweNiit,
       capped: w.l23 > w.l24,
     };
-  }, [taxableIncome, qualifiedDividends, netCapitalGain, status]);
+  }, [taxableIncome, qualifiedDividends, netCapitalGain, year, statusKey]);
 
   const { w } = r;
   const total = w.l9 + w.l17 + w.l20;
@@ -84,10 +87,21 @@ function QualifiedDividendsWorksheet() {
           </div>
         </div>
 
+        <label className="field" htmlFor={yearId}>
+          <span>Tax year</span>
+          <select id={yearId} value={year} onChange={e => setYear(Number(e.target.value))}>
+            {TAX_YEARS.map(y => (
+              <option key={y.year} value={y.year}>
+                {y.year === 2025 ? "2025 (return filed in 2026)" : `${y.year}`}
+              </option>
+            ))}
+          </select>
+        </label>
+
         <label className="field" htmlFor={statusId}>
           <span>Filing status</span>
           <select id={statusId} value={statusKey} onChange={e => setStatusKey(e.target.value as FilingStatusKey)}>
-            {capitalGains.filingStatuses.map(s => (
+            {yearData.filingStatuses.map(s => (
               <option key={s.key} value={s.key}>{s.label}</option>
             ))}
           </select>
@@ -118,7 +132,7 @@ function QualifiedDividendsWorksheet() {
           <span className="step">2</span>
           <div>
             <p className="panel-title">Tax from the worksheet</p>
-            <p>{capitalGains.year} rates · {status.label}</p>
+            <p>{yearData.year} rates · {status.label}</p>
           </div>
         </div>
 

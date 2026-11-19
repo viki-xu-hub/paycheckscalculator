@@ -1,0 +1,27 @@
+{
+ "year": 2025,
+ "source": {
+  "label": "IRS Revenue Procedure 2024-40",
+  "url": "https://www.irs.gov/pub/irs-drop/rp-24-40.pdf",
+  "sections": "§3.01 tax rate tables, §3.03 maximum capital gains rate; standard deduction as raised for 2025 by the One Big Beautiful Bill Act"
+ },
+ "worksheetSource": {
+  "label": "2025 Instructions for Form 1040 — Qualified Dividends and Capital Gain Tax Worksheet",
+  "url": "https://www.irs.gov/instructions/i1040gi"
+ },
+ "filingStatuses": [
+  {"key": "single", "label": "Single", "standardDeduction": 15750, "zeroRateMax": 48350, "fifteenRateMax": 533400,
+   "brackets": [[0,0.10,0],[11925,0.12,1192.50],[48475,0.22,5578.50],[103350,0.24,17651],[197300,0.32,40199],[250525,0.35,57231],[626350,0.37,188769.75]],
+   "niitThreshold": 200000},
+  {"key": "married", "label": "Married filing jointly", "standardDeduction": 31500, "zeroRateMax": 96700, "fifteenRateMax": 600050,
+   "brackets": [[0,0.10,0],[23850,0.12,2385],[96950,0.22,11157],[206700,0.24,35302],[394600,0.32,80398],[501050,0.35,114462],[751600,0.37,202154.50]],
+   "niitThreshold": 250000},
+  {"key": "head", "label": "Head of household", "standardDeduction": 23625, "zeroRateMax": 64750, "fifteenRateMax": 566700,
+   "brackets": [[0,0.10,0],[17000,0.12,1700],[64850,0.22,7442],[103350,0.24,15912],[197300,0.32,38460],[250500,0.35,55484],[626350,0.37,187031.50]],
+   "niitThreshold": 200000},
+  {"key": "separate", "label": "Married filing separately", "standardDeduction": 15750, "zeroRateMax": 48350, "fifteenRateMax": 300000,
+   "brackets": [[0,0.10,0],[11925,0.12,1192.50],[48475,0.22,5578.50],[103350,0.24,17651],[197300,0.32,40199],[250525,0.35,57231],[375800,0.37,101077.25]],
+   "niitThreshold": 125000}
+ ],
+ "niitRate": 3.8
+}
