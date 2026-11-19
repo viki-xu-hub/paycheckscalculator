@@ -225,6 +225,11 @@ export default function BiweeklyPaycheck() {
             Because the schedule follows the week rather than the month, most months get two checks and two months a year get three.
             The <a href="/biweekly-pay">biweekly pay chart</a> lists every 2026 and 2027 payday and which months pay three times.
           </p>
+          <p>
+            For how this compares with being paid on fixed dates, see{" "}
+            <a href="/blog/semimonthly-vs-biweekly">semimonthly vs biweekly pay</a>; for 27-paycheck years and the other schedules,
+            see <a href="/blog/how-many-pay-periods-in-a-year">how many pay periods are in a year</a>.
+          </p>
         </section>
       </article>
 
