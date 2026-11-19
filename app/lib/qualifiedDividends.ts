@@ -151,3 +151,56 @@ export const WORKSHEET_SECTION: Record<FilingStatusKey, string> = {
   separate: "C",
   head: "D",
 };
+
+export type GainTaxResult = {
+  /** Taxable income with the gain included (ordinary income + gain − standard deduction). */
+  taxableIncome: number;
+  /** Federal income tax with the gain included. */
+  totalTax: number;
+  /** Federal income tax on the same return without the gain. */
+  taxWithoutGain: number;
+  /** Extra federal income tax caused by the gain: totalTax − taxWithoutGain. */
+  taxOnGain: number;
+  /** For a long-term gain: how much of it lands in each preferential band. Zeros for short-term. */
+  atZero: number;
+  atFifteen: number;
+  atTwenty: number;
+  /** 3.8% net investment income tax, treating ordinary income + gain as modified AGI. */
+  niit: number;
+};
+
+/**
+ * Tax on one capital gain as the difference between the return with the gain and
+ * the return without it, taking the standard deduction. A long-term gain runs
+ * through the Qualified Dividends and Capital Gain Tax Worksheet; a short-term
+ * gain is ordinary income. Modified AGI for the NIIT is approximated as
+ * ordinary income + gain, which holds for wage earners with no other adjustments.
+ */
+export function taxOnCapitalGain(
+  ordinaryIncome: number,
+  gain: number,
+  longTerm: boolean,
+  status: CapitalGainsStatus,
+): GainTaxResult {
+  const income = Math.max(0, ordinaryIncome);
+  const g = Math.max(0, gain);
+  const taxableIncome = Math.max(0, income + g - status.standardDeduction);
+  const taxWithoutGain = ordinaryTax(Math.max(0, income - status.standardDeduction), status);
+  let totalTax: number;
+  let atZero = 0, atFifteen = 0, atTwenty = 0;
+  if (longTerm) {
+    const w = runWorksheet(taxableIncome, 0, g, status);
+    totalTax = w.l25;
+    atZero = w.l9; atFifteen = w.l17; atTwenty = w.l20;
+  } else {
+    totalTax = ordinaryTax(taxableIncome, status);
+  }
+  return {
+    taxableIncome,
+    totalTax,
+    taxWithoutGain,
+    taxOnGain: Math.max(0, totalTax - taxWithoutGain),
+    atZero, atFifteen, atTwenty,
+    niit: niit(g, income + g, status),
+  };
+}

@@ -252,6 +252,11 @@ export default function CapitalGainsTaxRatePage() {
             same {money(EX_LT)} would be a short-term gain taxed at ordinary rates: {money2(exShort.gainTax)}, or{" "}
             {money2(exShort.gainTax - ex.gainTax)} more.
           </p>
+          <p>
+            Starting from a salary rather than taxable income? The{" "}
+            <a className="text-link" href="/how-much-tax-on-capital-gains">how much tax on capital gains</a> calculator
+            applies the standard deduction for you and gives the dollar cost of one sale, surtax included.
+          </p>
         </section>
       </article>
 

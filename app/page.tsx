@@ -277,6 +277,7 @@ export default function Home() {
         <p className="kicker">TAX RETURN WORKSHEETS</p>
         <h2>2026 Form 1040 Tax Worksheets and Tables</h2>
         <div className="tool-links">
+          <a href="/how-much-tax-on-capital-gains"><b>How Much Tax on Capital Gains</b><span>Tax on a sale in dollars, 2026 rates →</span></a>
           <a href="/qualified-dividends-and-capital-gain-tax-worksheet"><b>Qualified Dividends and Capital Gain Tax Worksheet</b><span>All 25 lines, calculator and printable PDF →</span></a>
           <a href="/tax-computation-worksheet"><b>2026 Tax Computation Worksheet</b><span>Calculator for tax on $100,000 or more →</span></a>
           <a href="/estimated-tax-worksheet"><b>2026 Estimated Tax Worksheet</b><span>Form 1040-ES quarterly payments →</span></a>

@@ -35,6 +35,7 @@ const CORE_INDEXABLE_PATHS = [
   "/hsa-calculator",
   "/can-i-claim-my-girlfriend-as-a-dependent",
   "/qualified-dividends-and-capital-gain-tax-worksheet",
+  "/how-much-tax-on-capital-gains",
   "/tax-computation-worksheet",
   "/form-1040-line-16",
   "/estimated-tax-worksheet",

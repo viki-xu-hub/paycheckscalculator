@@ -160,6 +160,13 @@ const POSTS = [
     meta: "FSA · Child Care · Pre-Tax Benefits",
   },
   {
+    href: "/how-much-tax-on-capital-gains",
+    title: "How Much Tax on Capital Gains? 2026 Calculator and Rates",
+    blurb:
+      "See the federal tax on a stock, crypto or property sale in dollars. Short- and long-term gains, the 0%, 15% and 20% bands and the 3.8% surtax.",
+    meta: "Capital Gains · Investing · Interactive",
+  },
+  {
     href: "/qualified-dividends-and-capital-gain-tax-worksheet",
     title: "Qualified Dividends and Capital Gain Tax Worksheet 2026",
     blurb:

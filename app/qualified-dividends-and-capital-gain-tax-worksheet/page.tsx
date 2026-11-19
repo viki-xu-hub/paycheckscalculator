@@ -322,6 +322,11 @@ export default function QualifiedDividendsPage() {
             the wages have already filled the 0% band — while a filer with no wages and $40,000 of dividends pays
             nothing at all.
           </p>
+          <p>
+            If you only want the dollar cost of one sale rather than the full return, the{" "}
+            <a className="text-link" href="/how-much-tax-on-capital-gains">capital gains tax calculator</a> works it out
+            from your income and the gain.
+          </p>
         </section>
       </article>
 
@@ -681,6 +686,7 @@ export default function QualifiedDividendsPage() {
         <h3>More tax tools and guides</h3>
         <section>
           <div className="tool-links">
+            <a href="/how-much-tax-on-capital-gains"><b>How Much Tax on Capital Gains</b><span>The dollar cost of one sale →</span></a>
             <a href="/"><b>Paycheck Calculator</b><span>Take-home pay after tax →</span></a>
             <a href="/tax-write-off"><b>What Is a Tax Write-Off?</b><span>Deductions vs credits →</span></a>
             <a href="/hsa-calculator"><b>HSA Calculator</b><span>{YEAR} limits and savings →</span></a>
