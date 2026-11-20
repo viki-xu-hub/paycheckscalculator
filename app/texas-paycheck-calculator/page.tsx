@@ -399,6 +399,10 @@ export default function Texas() {
             <b>Illinois Paycheck Calculator</b>
             <span>Flat tax with exemptions →</span>
           </a>
+          <a href="/arkansas-paycheck-calculator">
+            <b>Arkansas Paycheck Calculator</b>
+            <span>Neighbouring state, 3.7% top rate for 2026 →</span>
+          </a>
           <a href="/">
             <b>Paycheck Calculator</b>
             <span>National paycheck calculator →</span>

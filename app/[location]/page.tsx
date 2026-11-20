@@ -3,7 +3,7 @@ import { locations,locationBySlug } from "../lib/locations";
 import PaycheckCalculator from "../components/PaycheckCalculator";
 import {SiteFooter,SiteHeader} from "../components/SiteChrome";
 import { StateSituationLinks } from "../components/StateSituationPages";
-import type {SupportedState} from "../lib/payroll";
+import {calculatePaycheck,money,type SupportedState} from "../lib/payroll";
 import FrequencyPageTemplate from "../components/FrequencyPageTemplate";
 import type { FrequencyData } from "../lib/seo/types";
 import frequenciesRaw from "../data/frequencies.json";
@@ -42,6 +42,9 @@ const ALT_PHRASING: Record<string, string> = {
 // "{Place} Paycheck Calculator" has to survive as one unbroken phrase — it is the head term
 // on every one of these pages — so the salary and abbreviation variants go after the dash.
 function stateTitle(short: string, fullName: string) {
+  // Arkansas: "arkansas paycheck calculator" (~4,400/mo) is the target; the old "Salary" tail
+  // pulled the page toward "salary calculator arkansas" (~390/mo) instead.
+  if (short === "AR") return "Arkansas Paycheck Calculator 2026 – AR Take-Home Pay After Tax";
   const abbrevFirst = ABBREVIATION_FIRST.has(short);
   const lead = abbrevFirst ? short : fullName;
   const tail = abbrevFirst ? fullName : short;
@@ -133,12 +136,14 @@ export default async function LocationPage({params}:{params:Promise<{location:st
       <PaycheckCalculator defaultState={p.short as SupportedState} navigateOnStateChange/>
       <div className="hero-more">
         {!ed&&(noTax?<p>{p.name} does not impose a state income tax on wages. However, your paycheck is still affected by federal tax withholding, FICA taxes, and any employee benefit deductions you select.</p>:<p>{p.name} imposes {taxInfo.type} on wages. Your actual take-home pay depends on your income level, filing status, allowances, and payroll deductions. Our calculator applies published 2026 withholding methods to provide a transparent estimate.</p>)}
-        <p>Enter your salary information above to estimate your {p.name} paycheck based on your pay frequency, deductions, and payroll factors. The same tool doubles as a {p.name} salary calculator for annual pay, a {p.name} pay calculator for hourly wages, and a {p.name} payroll estimator for any pay schedule.</p>
+        {p.short==="AR"?<p>Enter your pay above and the Arkansas paycheck calculator returns gross pay, every withholding line and net pay for a weekly, biweekly, semimonthly or monthly check.</p>:<p>Enter your salary information above to estimate your {p.name} paycheck based on your pay frequency, deductions, and payroll factors. The same tool doubles as a {p.name} salary calculator for annual pay, a {p.name} pay calculator for hourly wages, and a {p.name} payroll estimator for any pay schedule.</p>}
       </div>
       <div className="trust-row"><span>2026 IRS Method</span><span>Source-Backed Calculations</span><span>Free to Use</span></div>
     </section>
 
+    {p.short==="AR"&&<ArkansasToc/>}
     <StateSituationLinks code={p.short}/>
+    {p.short==="AR"&&<ArkansasGuide/>}
 
     {/* What's Included */}
     <article className="long-seo">
@@ -160,8 +165,8 @@ export default async function LocationPage({params}:{params:Promise<{location:st
       </section>
     </article>
 
-    {/* Salary / pay / payroll / income calculator synonyms */}
-    <article className="long-seo">
+    {/* Salary / pay / payroll / income calculator synonyms — Arkansas gets a short sub-section inside ArkansasGuide instead */}
+    {p.short!=="AR"&&<article className="long-seo">
       <p className="kicker">{p.short} SALARY &amp; PAY CALCULATOR</p>
       <h2>{p.fullName} Salary Calculator, Pay Calculator, and Payroll Estimator</h2>
       <section>
@@ -174,10 +179,10 @@ export default async function LocationPage({params}:{params:Promise<{location:st
         <p>Word order does not change the tool either. A search for a wage calculator {p.short}, a payroll calculator {p.fullName}, a salary calculator {p.fullName}, an income calculator {p.short}, or a paycheck estimator {p.fullName} lands on this same page and the same 2026 figures — the name people reach for usually depends on whether they are thinking in hourly wages, annual salary, or what an employer&apos;s payroll system reports.</p>
         <p>Used as a <strong>{p.short} tax calculator</strong> — or a {p.fullName} tax calculator, the same thing — it separates the {noTax?`federal tax and FICA lines so you can see exactly what leaves a ${p.name} paycheck even without a state income tax`:`${p.name} state income tax line from federal tax and FICA, so you can see exactly how much ${p.name} withholding costs you each pay period`}. Keep in mind that paycheck withholding follows the 2026 payroll method your employer applies, which can land slightly above or below the tax you finally owe on an annual return.</p>
       </section>
-    </article>
+    </article>}
 
     {/* State Tax Section */}
-    <article className="long-seo">
+    <article className="long-seo" id="state-income-tax">
       <p className="kicker">{p.short} TAX INFORMATION</p>
       <h2>{noTax?`Does ${p.name} Have State Income Tax?`:`How Does ${p.name} State Income Tax Work?`}</h2>
       <section>
@@ -244,7 +249,7 @@ export default async function LocationPage({params}:{params:Promise<{location:st
     </>}
 
     {/* State FAQ */}
-    <div className="faq">
+    <div className="faq" id="faq">
       <p className="kicker" style={{textAlign:"center"}}>FREQUENTLY ASKED QUESTIONS</p>
       <h2>{p.name} Paycheck Calculator FAQ</h2>
       {faqs.map((f,i)=><details key={i}><summary>{f.q}<span>+</span></summary><p>{f.a}</p></details>)}
@@ -263,7 +268,7 @@ export default async function LocationPage({params}:{params:Promise<{location:st
     </article>}
 
     {/* Related States */}
-    <article className="long-seo">
+    <article className="long-seo" id="other-states">
       <p className="kicker">EXPLORE OTHER STATES</p>
       <h2>Paycheck Calculators by State</h2>
       <section>
@@ -303,7 +308,7 @@ export default async function LocationPage({params}:{params:Promise<{location:st
 const stateTaxInfo:Record<string,{type:string;detail:string;agency:string}>={
   AL:{type:"graduated income tax (2%–5%)",detail:"Alabama uses graduated individual income-tax brackets. Some municipalities also impose occupational taxes that can affect your paycheck.",agency:"Alabama Department of Revenue"},
   AZ:{type:"a flat income tax (2.5%)",detail:"Arizona uses a flat state income-tax rate. Employees elect a withholding percentage on Form A-4, which may differ from their final annual tax liability.",agency:"Arizona Department of Revenue"},
-  AR:{type:"graduated income tax (2%–4.4%)",detail:"Arkansas uses graduated individual income-tax brackets. The withholding amount depends on your income level and state withholding elections.",agency:"Arkansas Department of Finance and Administration"},
+  AR:{type:"graduated income tax (2%–3.7%)",detail:"Arkansas uses graduated individual income-tax brackets with a top rate of 3.7% for 2026. The withholding amount depends on your income level and the AR4EC credits you claim.",agency:"Arkansas Department of Finance and Administration"},
   CO:{type:"a flat income tax (4.4%)",detail:"Colorado uses a flat individual income-tax rate. Paid family and medical leave (FAMLI) contributions may also appear separately on your paycheck.",agency:"Colorado Department of Revenue"},
   CT:{type:"graduated income tax (3%–6.99%)",detail:"Connecticut uses graduated income-tax brackets. Employees must select a CT-W4 withholding code, and paid-leave contributions may appear as a separate payroll line.",agency:"Connecticut Department of Revenue Services"},
   GA:{type:"a flat income tax (5.39%)",detail:"Georgia uses a flat individual income-tax structure. Payroll results can vary with allowances, deductions, and credits claimed on Form G-4.",agency:"Georgia Department of Revenue"},
@@ -402,7 +407,11 @@ function getRelatedStates(currentShort:string):{slug:string;name:string}[]{
   const priority=["CA","TX","FL","NY","NJ","IL","PA","GA","OH","NC","VA","WA","MA","MI","AZ","CO","MN","WI","MO","IN","TN","MD","OR","SC","AL","CT","LA","KY","OK","IA","KS","AR","NV","UT","NM","NE","HI","ID","RI","NH","ME","MT","ND","VT","DE","MS","AK","SD","WV","WY","DC"];
   const nameMap:Record<string,string>={CA:"California",TX:"Texas",FL:"Florida",NY:"New York",NJ:"New Jersey",IL:"Illinois",PA:"Pennsylvania",GA:"Georgia",OH:"Ohio",NC:"North Carolina",VA:"Virginia",WA:"Washington",MA:"Massachusetts",MI:"Michigan",AZ:"Arizona",CO:"Colorado",MN:"Minnesota",WI:"Wisconsin",MO:"Missouri",IN:"Indiana",TN:"Tennessee",MD:"Maryland",OR:"Oregon",SC:"South Carolina",AL:"Alabama",CT:"Connecticut",LA:"Louisiana",KY:"Kentucky",OK:"Oklahoma",IA:"Iowa",KS:"Kansas",AR:"Arkansas",NV:"Nevada",UT:"Utah",NM:"New Mexico",NE:"Nebraska",HI:"Hawaii",ID:"Idaho",RI:"Rhode Island",NH:"New Hampshire",ME:"Maine",MT:"Montana",ND:"North Dakota",VT:"Vermont",DE:"Delaware",MS:"Mississippi",AK:"Alaska",SD:"South Dakota",WV:"West Virginia",WY:"Wyoming",DC:"District of Columbia"};
   const slugMap:Record<string,string>={CA:"california-paycheck-calculator",TX:"texas-paycheck-calculator",FL:"florida-paycheck-calculator",NY:"new-york-paycheck-calculator",NJ:"new-jersey-paycheck-calculator",IL:"illinois-paycheck-calculator",PA:"pennsylvania-paycheck-calculator",GA:"georgia-paycheck-calculator",OH:"ohio-paycheck-calculator",NC:"north-carolina-paycheck-calculator",VA:"virginia-paycheck-calculator",WA:"washington-paycheck-calculator",MA:"massachusetts-paycheck-calculator",MI:"michigan-paycheck-calculator",AZ:"arizona-paycheck-calculator",CO:"colorado-paycheck-calculator",MN:"minnesota-paycheck-calculator",WI:"wisconsin-paycheck-calculator",MO:"missouri-paycheck-calculator",IN:"indiana-paycheck-calculator",TN:"tennessee-paycheck-calculator",MD:"maryland-paycheck-calculator",OR:"oregon-paycheck-calculator",SC:"south-carolina-paycheck-calculator",AL:"alabama-paycheck-calculator",CT:"connecticut-paycheck-calculator",LA:"louisiana-paycheck-calculator",KY:"kentucky-paycheck-calculator",OK:"oklahoma-paycheck-calculator",IA:"iowa-paycheck-calculator",KS:"kansas-paycheck-calculator",AR:"arkansas-paycheck-calculator",NV:"nevada-paycheck-calculator",UT:"utah-paycheck-calculator",NM:"new-mexico-paycheck-calculator",NE:"nebraska-paycheck-calculator",HI:"hawaii-paycheck-calculator",ID:"idaho-paycheck-calculator",RI:"rhode-island-paycheck-calculator"};
-  return priority.filter(c=>c!==currentShort).slice(0,8).map(c=>({slug:slugMap[c]||`${nameMap[c]?.toLowerCase().replace(/\s/g,"-")}-paycheck-calculator`,name:nameMap[c]||c}));
+  // Border states lead the list where it helps a searcher compare a move or a commute:
+  // Arkansas against its no-income-tax neighbours Tennessee and Texas, and those two back to Arkansas.
+  const neighbours:Record<string,string[]>={AR:["TN","TX","MO","OK","LA","MS"],TN:["AR"]};
+  const ordered=[...(neighbours[currentShort]??[]),...priority.filter(c=>!(neighbours[currentShort]??[]).includes(c))];
+  return ordered.filter(c=>c!==currentShort).slice(0,8).map(c=>({slug:slugMap[c]||`${nameMap[c]?.toLowerCase().replace(/\s/g,"-")}-paycheck-calculator`,name:nameMap[c]||c}));
 }
 
 // ── Reusable components ──────────────────────────────────────
@@ -511,3 +520,93 @@ const stateNotes:Record<string,string>={
  AK:"Alaska has no individual income tax, so a paycheck is reduced only by federal income tax, FICA, and any benefit deductions.",DE:"Delaware withholding annualizes wages, subtracts a standard deduction, applies graduated rates up to 6.6%, then subtracts a $110 credit for each exemption claimed on Form W-4.",DC:"District of Columbia withholding applies a single graduated rate table (4%–10.75%) after subtracting $4,300 for each allowance claimed on Form D-4.",ME:"Maine withholding subtracts $5,300 per W-4ME allowance and a standard deduction that phases out at higher incomes before applying 5.8%, 6.75%, and 7.15% rates.",MS:"Mississippi withholding is a flat 4.0% for 2026 on annualized wages above $10,000 after the standard deduction and the Form 89-350 exemption amount.",MT:"Montana's 2026 withholding formula applies 4.7% and 5.65% brackets directly to gross wages, using the filing status on Form MW-4 instead of allowances.",NH:"New Hampshire has no tax on wages and repealed its interest-and-dividends tax, so only federal taxes and benefit deductions reduce a paycheck.",NM:"New Mexico withholding follows the FYI-104 percentage tables for wages paid in 2026, with rates from 1.5% to 5.9% by federal W-4 filing status.",ND:"North Dakota withholding uses a large zero bracket followed by 1.95% and 2.5% rates for employees with a 2020-or-later Form W-4.",RI:"Rhode Island withholding subtracts $1,000 per RI W-4 exemption (phased out above $290,800 of annual wages) before 3.75%, 4.75%, and 5.99% rates.",SD:"South Dakota has no individual income tax, so only federal income tax, FICA, and benefit deductions come out of a paycheck.",VT:"Vermont withholding subtracts $5,400 per W-4VT allowance and applies 3.35%, 6.6%, 7.6%, and 8.75% rates from the GB-1210 annual table.",WV:"West Virginia withholding subtracts $2,000 per IT-104 exemption and applies the 2026 two-earner percentage table (2.11%–4.58%) unless the one-earner option is elected.",WY:"Wyoming has no individual income tax, so a paycheck is reduced only by federal income tax, FICA, and any benefit deductions.",
  AL:"Alabama uses graduated individual income-tax rules, and some municipalities impose occupational taxes that can affect a paycheck.",AZ:"Arizona uses a state income-tax system with employee withholding elections; the relevant payroll percentage can differ from final annual liability.",AR:"Arkansas uses graduated individual income-tax rules, so one flat planning rate cannot reproduce every bracket and credit.",CA:"California uses graduated income-tax rules and may also withhold employee State Disability Insurance contributions.",CO:"Colorado uses a flat individual income-tax structure, while paid family and medical leave contributions may appear separately on payroll.",CT:"Connecticut uses graduated income-tax rules, and employee paid-leave contributions can appear separately from income-tax withholding.",FL:"Florida does not impose a broad individual state income tax on wages, although federal taxes and benefit deductions still apply.",GA:"Georgia uses a flat individual income-tax structure; payroll results can still vary with allowances, deductions, and credits.",HI:"Hawaii uses graduated individual income-tax brackets and state-specific withholding tables.",ID:"Idaho uses a flat individual income-tax structure, with withholding affected by current state forms and employee elections.",IL:"Illinois uses a flat individual income-tax structure; exemptions and credits can make withholding differ from a simple percentage.",IN:"Indiana uses a flat state income tax and many counties impose an additional county income tax based on residence or work location.",IA:"Iowa uses a flat individual income-tax structure, but taxable wages and withholding elections still affect payroll results.",KS:"Kansas uses graduated individual income-tax rules and state-specific withholding tables.",KY:"Kentucky uses a flat state income tax, while some cities and counties impose occupational or payroll taxes.",LA:"Louisiana uses a flat individual income-tax structure and state-specific withholding rules.",MD:"Maryland combines graduated state income tax with county income tax, making county residence important to paycheck withholding.",MA:"Massachusetts generally uses a flat wage-tax structure, with an additional tax applying to income above a high-income threshold.",MI:"Michigan uses a flat state income tax, and certain cities impose separate city income taxes.",MN:"Minnesota uses graduated withholding brackets and may separately withhold an employee share of the 2026 Paid Leave premium.",MO:"Missouri uses graduated income-tax rules, and Kansas City or St. Louis earnings taxes can affect some workers.",NC:"North Carolina uses a flat individual income-tax structure whose statutory rate has changed through scheduled reductions.",NE:"Nebraska uses graduated individual income-tax rules and state withholding tables.",NV:"Nevada does not impose a broad individual state income tax on wages; other payroll deductions can still apply.",NJ:"New Jersey uses graduated income-tax brackets and may withhold separate employee contributions for state benefit programs.",NY:"New York uses graduated state income-tax rules; New York City and Yonkers may add local withholding.",NYC:"New York City residents may face New York State tax, New York City resident tax, and separate payroll benefit contributions.",OH:"Ohio uses state income-tax rules and many municipalities or school districts impose separate local income taxes.",OK:"Oklahoma uses graduated individual income-tax rules and state-specific withholding tables.",OR:"Oregon uses graduated income-tax rules and may show statewide transit or paid-leave contributions separately.",PA:"Pennsylvania uses a flat state income tax, while municipalities and school districts may impose local earned-income taxes.",SC:"South Carolina uses graduated individual income-tax rules, deductions, and state withholding tables.",TN:"Tennessee does not impose a broad individual income tax on wage income, but federal payroll taxes remain.",TX:"Texas does not impose a broad individual state income tax on wages; federal taxes and employee benefits still reduce take-home pay.",UT:"Utah uses a flat individual income-tax structure, with withholding affected by current state forms and credits.",VA:"Virginia uses graduated individual income-tax brackets and state-specific withholding allowances.",WA:"Washington does not impose a broad individual state income tax on wages, but paid-leave and long-term-care payroll contributions may apply.",WI:"Wisconsin uses graduated individual income-tax brackets and state-specific withholding tables."
 };
+
+// ── Arkansas ─────────────────────────────────────────────────
+// Rebuilt around "arkansas paycheck calculator" (Nov 2026). Rates follow the DFA 2026 withholding
+// formula as amended by H.B. 1001 (top rate 3.9% → 3.7%, retroactive to Jan 1, 2026); the engine in
+// lib/payroll.ts applies the same table, and the worked examples below are computed from it.
+const AR_BRACKETS:[string,string][]=[["$0 – $5,599","0%"],["$5,600 – $11,199","2%"],["$11,200 – $15,999","3%"],["$16,000 – $26,399","3.4%"],["$26,400 and over","3.7%"]];
+const AR_EXAMPLE_SALARIES=[50000,80000];
+
+function ArkansasToc(){
+  const items:[string,string][]=[
+    ["#arkansas-2026-tax-rates","Arkansas 2026 income tax rates and standard deduction"],
+    ["#arkansas-paycheck-examples","Arkansas paycheck examples: $50,000 and $80,000"],
+    ["#arkansas-vs-tennessee-texas","Arkansas paycheck vs Tennessee and Texas"],
+    ["#arkansas-salary-calculator","Using it as a salary calculator for Arkansas"],
+    ["#state-income-tax","How Arkansas state income tax withholding works"],
+    ["#faq","Arkansas paycheck calculator FAQ"],
+  ];
+  return <nav className="long-seo" aria-label="On this page">
+    <p className="kicker">ON THIS PAGE</p>
+    <h2>Inside This Arkansas Paycheck Calculator</h2>
+    <section><ol className="checklist">{items.map(([href,label])=><li key={href}><a className="text-link" href={href}>{label}</a></li>)}</ol></section>
+  </nav>;
+}
+
+function ArkansasGuide(){
+  const rows=AR_EXAMPLE_SALARIES.map(gross=>{
+    const bi=calculatePaycheck({grossAnnual:gross,frequency:"biweekly",status:"single",state:"AR",stateAllowances:0});
+    const mo=calculatePaycheck({grossAnnual:gross,frequency:"monthly",status:"single",state:"AR",stateAllowances:0});
+    const per=(v:number)=>v/bi.periods;
+    return {gross,bi,mo,per};
+  });
+  const [r50,r80]=rows;
+  const whole=(v:number)=>money.format(v).replace(/\.00$/,"");
+  return <>
+    <article className="long-seo" id="arkansas-2026-tax-rates">
+      <p className="kicker">AR 2026 TAX RATES</p>
+      <h2>Arkansas 2026 State Income Tax Rates and Standard Deduction</h2>
+      <section>
+        <p>Arkansas cut its top individual income-tax rate from 3.9% to <strong>3.7% for 2026</strong>, retroactive to January 1, 2026 (H.B. 1001). Payroll withholding follows the Arkansas DFA 2026 withholding formula: annualize your wages, subtract the <strong>$2,470 standard deduction</strong>, round the remainder to the middle of its $100 band (the $50 midpoint), apply the brackets below, then subtract <strong>$29 for each AR4EC credit</strong> you claim. This Arkansas paycheck calculator runs those steps in that order.</p>
+        <div className="table-wrap"><table><thead><tr><th>Annual net taxable wages (after $2,470)</th><th>2026 Arkansas rate</th></tr></thead><tbody>{AR_BRACKETS.map(([band,rate])=><tr key={band}><td>{band}</td><td>{rate}</td></tr>)}</tbody></table></div>
+        <p>Above about $94,700 of net taxable wages the formula phases out the benefit of the lower brackets, so higher earners pay close to 3.7% on most of their pay. The table applies to every filing status, and Arkansas has no city or county income tax, so the state line is the only state or local income tax on an Arkansas paycheck. Source: <a className="text-link" href="https://www.dfa.arkansas.gov/wp-content/uploads/whformula_2026.pdf" rel="nofollow noopener">Arkansas DFA 2026 withholding formula</a>.</p>
+      </section>
+    </article>
+
+    <article className="long-seo" id="arkansas-paycheck-examples">
+      <p className="kicker">AR TAKE-HOME PAY EXAMPLES</p>
+      <h2>Arkansas Paycheck Examples: $50,000 and $80,000 Salaries</h2>
+      <section>
+        <p>Both examples are single filers paid biweekly (26 checks a year), with no AR4EC credits claimed, no 401(k) and no pre-tax benefits. The figures come from the same engine as the Arkansas paycheck calculator above.</p>
+        <div className="table-wrap"><table><thead><tr><th>Per biweekly paycheck</th>{rows.map(r=><th key={r.gross}>{whole(r.gross)} salary</th>)}</tr></thead><tbody>
+          <tr><td>Gross pay</td>{rows.map(r=><td key={r.gross}>{money.format(r.per(r.bi.grossAnnual))}</td>)}</tr>
+          <tr><td>Federal income tax</td>{rows.map(r=><td key={r.gross}>{money.format(r.per(r.bi.federal))}</td>)}</tr>
+          <tr><td>Social Security (6.2%)</td>{rows.map(r=><td key={r.gross}>{money.format(r.per(r.bi.socialSecurity))}</td>)}</tr>
+          <tr><td>Medicare (1.45%)</td>{rows.map(r=><td key={r.gross}>{money.format(r.per(r.bi.medicare))}</td>)}</tr>
+          <tr><td>Arkansas state income tax</td>{rows.map(r=><td key={r.gross}>{money.format(r.per(r.bi.stateIncomeTax))}</td>)}</tr>
+          <tr><td><strong>Take-home pay</strong></td>{rows.map(r=><td key={r.gross}><strong>{money.format(r.per(r.bi.netAnnual))}</strong></td>)}</tr>
+          <tr><td>Monthly take-home (12 checks)</td>{rows.map(r=><td key={r.gross}>{money.format(r.mo.netAnnual/r.mo.periods)}</td>)}</tr>
+          <tr><td>Annual take-home</td>{rows.map(r=><td key={r.gross}>{whole(r.bi.netAnnual)}</td>)}</tr>
+        </tbody></table></div>
+        <h3>$50,000 a year after taxes in Arkansas</h3>
+        <p>A $50,000 salary nets {money.format(r50.per(r50.bi.netAnnual))} per biweekly check, or {whole(r50.bi.netAnnual)} a year. Arkansas withholding is {whole(r50.bi.stateIncomeTax)} a year: $50,000 less the $2,470 deduction leaves $47,530, the midpoint rule rounds that to $47,550, and the 3.7% formula gives {whole(r50.bi.stateIncomeTax)}, an effective state rate of {(r50.bi.stateIncomeTax/r50.gross*100).toFixed(2)}%. One AR4EC credit would cut that by $29 a year.</p>
+        <h3>$80,000 a year after taxes in Arkansas</h3>
+        <p>At $80,000 the check is {money.format(r80.per(r80.bi.grossAnnual))} gross and {money.format(r80.per(r80.bi.netAnnual))} after tax, or {whole(r80.bi.netAnnual)} a year. Arkansas takes {whole(r80.bi.stateIncomeTax)} a year ({money.format(r80.per(r80.bi.stateIncomeTax))} per check), an effective {(r80.bi.stateIncomeTax/r80.gross*100).toFixed(2)}%. Federal income tax rises faster than the Arkansas line between the two salaries, because more of the extra $30,000 lands in the 22% federal bracket while Arkansas stays at 3.7%.</p>
+      </section>
+    </article>
+
+    <article className="long-seo" id="arkansas-vs-tennessee-texas">
+      <p className="kicker">AR VS NEIGHBOURING STATES</p>
+      <h2>Arkansas Paycheck vs Tennessee and Texas</h2>
+      <section>
+        <p>Two of Arkansas&apos;s neighbours tax no wages at all. On the same $50,000 salary, a worker in Memphis or Texarkana, Texas keeps the {whole(r50.bi.stateIncomeTax)} a year that Arkansas withholds, about {money.format(r50.per(r50.bi.stateIncomeTax))} more per biweekly check; at $80,000 the gap is {whole(r80.bi.stateIncomeTax)} a year. Federal tax, Social Security and Medicare are identical in all three states. Where you work and where you live both matter for state tax, so cross-border commuters should check which state their employer withholds for.</p>
+        <div className="tool-links">
+          <a href="/tennessee-paycheck-calculator"><b>Tennessee Paycheck Calculator</b><span>No state income tax on wages →</span></a>
+          <a href="/texas-paycheck-calculator"><b>Texas Paycheck Calculator</b><span>No state income tax →</span></a>
+          <a href="/missouri-paycheck-calculator"><b>Missouri Paycheck Calculator</b><span>Graduated state income tax →</span></a>
+          <a href="/oklahoma-paycheck-calculator"><b>Oklahoma Paycheck Calculator</b><span>New 4.5% top rate for 2026 →</span></a>
+        </div>
+      </section>
+    </article>
+
+    <article className="long-seo" id="arkansas-salary-calculator">
+      <p className="kicker">ANNUAL SALARY</p>
+      <h2>Arkansas Paycheck Calculator for Salary and Hourly Pay</h2>
+      <section>
+        <h3>Using it as a salary calculator Arkansas employers&apos; offers can be checked with</h3>
+        <p>If you think in annual pay, enter the yearly figure and the Arkansas paycheck calculator works as a salary calculator for Arkansas: it splits the year into weekly, biweekly, semimonthly or monthly checks and shows take-home pay on each. For hourly work, use the <a className="text-link" href="/hourly-paycheck-calculator">hourly paycheck calculator</a> with your rate and weekly hours, then pick Arkansas. Either way the Arkansas withholding comes from the same 2026 formula shown above.</p>
+      </section>
+    </article>
+  </>;
+}

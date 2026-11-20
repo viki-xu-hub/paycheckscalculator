@@ -37,8 +37,8 @@
     "slug": "arkansas-paycheck-calculator",
     "abbr": "AR",
     "hasStateTax": true,
-    "taxRate": 4.4,
-    "taxType": "graduated income tax (2%–4.4%)",
+    "taxRate": 3.7,
+    "taxType": "graduated income tax (2%–3.7%)",
     "taxNotes": "Arkansas uses graduated individual income-tax brackets. The withholding amount depends on your income level.",
     "taxAgency": "Arkansas Department of Finance and Administration",
     "region": "south"
