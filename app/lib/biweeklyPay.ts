@@ -9,6 +9,7 @@ import { OES, basisLabel, occupationsNearHourly, occupationsNearSalary, wageFor 
 import { biweeklyPaydays2026, MONTH_NAMES } from "./blogPosts";
 import salaryRaw from "../data/salary.json";
 import hourlyRaw from "../data/hourly-rates.json";
+import { RETIRED_BIWEEKLY_REDIRECTS } from "./biweeklyRedirects";
 
 /** IRS 2026 limits: https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500 */
 export const K401_LIMIT_2026 = 24500;
@@ -58,10 +59,12 @@ const hourlyPage = (rate: number): BiweeklyPage => ({
   parentLabel: `$${rate} an hour after tax in every state`,
 });
 
+// The other launch amounts (45k, 60k, 75k, 80k, 100k, $22, $23, $25, $35) were retired and now 301:
+// see app/lib/biweeklyRedirects.ts.
 export const BIWEEKLY_PAGES: BiweeklyPage[] = [
   ...[45000, 57000, 60000, 70000, 75000, 80000, 100000].map(salaryPage),
   ...[22, 23, 25, 35].map(hourlyPage),
-];
+].filter(p => !(p.slug in RETIRED_BIWEEKLY_REDIRECTS));
 
 export const biweeklyPageForSalary = (amount: number) => BIWEEKLY_PAGES.find(p => p.kind === "salary" && p.annual === amount);
 export const biweeklyPageForRate = (rate: number) => BIWEEKLY_PAGES.find(p => p.rate === rate);
@@ -667,7 +670,7 @@ const statePage = (kind: BiweeklyPage["kind"], amount: number, code: string, tit
 export const BIWEEKLY_STATE_PAGES: BiweeklyStatePage[] = [
   statePage("salary", 75000, "NYC", "NYC", ["NY", "NJ", "CT", "PA"]),
   statePage("hourly", 22, "CA", "CA", ["OR", "WA", "NV", "AZ"]),
-];
+].filter(sp => !(sp.key in RETIRED_BIWEEKLY_REDIRECTS));
 
 export const biweeklyStatePageBy = (slug: string, state: string) => BIWEEKLY_STATE_PAGES.find(sp => sp.page.slug === slug && sp.stateSlug === state);
 export const statePagesForAmount = (slug: string) => BIWEEKLY_STATE_PAGES.filter(sp => sp.page.slug === slug);

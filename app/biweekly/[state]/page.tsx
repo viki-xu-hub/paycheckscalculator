@@ -402,9 +402,9 @@ export default async function BiweeklyStateCalculatorPage(
               <b>Biweekly Pay Chart</b>
               <span>2026–27 pay dates and take-home by salary →</span>
             </a>
-            <a href="/biweekly-pay/25-an-hour">
-              <b>$25 an Hour Biweekly</b>
-              <span>One hourly check worked out by state →</span>
+            <a href="/hourly/25-paycheck-calculator">
+              <b>$25 an Hour Paycheck</b>
+              <span>One hourly wage worked out by state →</span>
             </a>
             {statePages.map(sp => (
               <a key={sp.key} href={`/biweekly-pay/${sp.key}`}>

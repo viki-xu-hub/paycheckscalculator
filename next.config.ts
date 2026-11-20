@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { RETIRED_BIWEEKLY_REDIRECTS } from "./app/lib/biweeklyRedirects";
 
 const nextConfig: NextConfig = {
   // AnySites runs the standalone server (see Dockerfile).
@@ -55,6 +56,13 @@ const nextConfig: NextConfig = {
         destination: "/:slug",
         permanent: true,
       },
+      // Retired /biweekly-pay amount pages (GSC "Discovered – not indexed") → their /hourly or /salary page.
+      // Production builds with `next build`, which honours statusCode, so these are true 301s.
+      ...Object.entries(RETIRED_BIWEEKLY_REDIRECTS).map(([slug, destination]) => ({
+        source: `/biweekly-pay/${slug}`,
+        destination,
+        statusCode: 301 as const,
+      })),
     ];
   },
 };

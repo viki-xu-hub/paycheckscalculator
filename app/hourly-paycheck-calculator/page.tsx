@@ -5,6 +5,8 @@ import { SiteFooter, SiteHeader } from "../components/SiteChrome";
 import type { HourlyData } from "../lib/seo/types";
 import hourlyRaw from "../data/hourly-rates.json";
 
+const HOURLY_BIWEEKLY_PAGES = BIWEEKLY_PAGES.filter(page => page.rate);
+
 const hourlyRates = hourlyRaw as HourlyData[];
 const fmt = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 
@@ -402,9 +404,9 @@ export default function HourlyPaycheck() {
           Your paycheck frequency affects how often you receive income, but your total annual
           earnings remain based on your hourly wage and hours worked. For a two-week schedule, the{" "}
           <a href="/biweekly-pay" style={{ color: "var(--blue)" }}>biweekly pay chart</a> shows each check before and after taxes, the{" "}
-          <a href="/biweekly-paycheck-calculator" style={{ color: "var(--blue)" }}>biweekly paycheck calculator</a> works one out for your pay, and
-          these pages walk through a full check:{" "}
-          {BIWEEKLY_PAGES.filter(page => page.rate).map((page, i, list) => (
+          <a href="/biweekly-paycheck-calculator" style={{ color: "var(--blue)" }}>biweekly paycheck calculator</a> works one out for your pay
+          {HOURLY_BIWEEKLY_PAGES.length > 0 && <>, and these pages walk through a full check:{" "}</>}
+          {HOURLY_BIWEEKLY_PAGES.map((page, i, list) => (
             <span key={page.slug}>
               {i > 0 && (i === list.length - 1 ? " and " : ", ")}
               <a href={`/biweekly-pay/${page.slug}`} style={{ color: "var(--blue)" }}>{page.lower} biweekly</a>

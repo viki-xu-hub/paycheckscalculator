@@ -9,6 +9,7 @@ import {
   BIWEEKLY_UPDATED,
   BIWEEKLY_UPDATED_LABEL,
   SOURCES,
+  biweeklyPageBySlug,
   biweeklyStateDescription,
   biweeklyStateFacts,
   biweeklyStateImages,
@@ -17,6 +18,7 @@ import {
   cents,
   dollars,
   fillTokens,
+  payHref,
   payPeriodRows,
 } from "../../../lib/biweeklyPay";
 
@@ -81,6 +83,8 @@ export default async function BiweeklyStatePayPage({ params }: { params: Promise
   const { f, single, married, head, net } = facts;
   const images = biweeklyStateImages(sp);
   const fill = (text: string) => fillTokens(text, page, f);
+  // The amount page above this one may have been retired to /hourly or /salary (app/lib/biweeklyRedirects.ts).
+  const parentLabel = biweeklyPageBySlug(page.slug) ? `${page.label} Biweekly` : `${page.label} After Tax`;
   const canonical = `${SITE}/biweekly-pay/${sp.key}`;
   const isHourly = page.kind === "hourly";
   const gross = dollars(f.single.gross);
@@ -127,7 +131,7 @@ export default async function BiweeklyStatePayPage({ params }: { params: Promise
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: SITE },
         { "@type": "ListItem", position: 2, name: "Biweekly Pay Chart", item: `${SITE}/biweekly-pay` },
-        { "@type": "ListItem", position: 3, name: `${page.label} Biweekly`, item: `${SITE}/biweekly-pay/${page.slug}` },
+        { "@type": "ListItem", position: 3, name: parentLabel, item: `${SITE}${payHref(page)}` },
         { "@type": "ListItem", position: 4, name: crumbName, item: canonical },
       ],
     },
@@ -145,7 +149,7 @@ export default async function BiweeklyStatePayPage({ params }: { params: Promise
         <span aria-hidden="true">›</span>
         <a href="/biweekly-pay">Biweekly Pay Chart</a>
         <span aria-hidden="true">›</span>
-        <a href={`/biweekly-pay/${page.slug}`}>{page.label} Biweekly</a>
+        <a href={payHref(page)}>{parentLabel}</a>
         <span aria-hidden="true">›</span>
         <span>{loc.name}</span>
       </nav>
@@ -292,7 +296,7 @@ export default async function BiweeklyStatePayPage({ params }: { params: Promise
             </table>
           </div>
           <p className="bw-note">
-            Single filer. Assumes you live and work in the same place. Every location: <a href={`/biweekly-pay/${page.slug}`}>{page.lower} biweekly in all 52</a>.
+            Single filer. Assumes you live and work in the same place. Every location: <a href={payHref(page)}>{biweeklyPageBySlug(page.slug) ? `${page.lower} biweekly in all 52` : page.parentLabel}</a>.
           </p>
         </section>
       </article>
@@ -345,7 +349,7 @@ export default async function BiweeklyStatePayPage({ params }: { params: Promise
         <h2>More on {page.label} in {loc.name}</h2>
         <section>
           <ul className="bw-links">
-            <li><a href={`/biweekly-pay/${page.slug}`}>{page.label} is how much biweekly in every state</a></li>
+            <li><a href={payHref(page)}>{biweeklyPageBySlug(page.slug) ? `${page.label} is how much biweekly in every state` : page.parentLabel}</a></li>
             <li><a href={`/biweekly/${loc.slug}`}>{loc.name} biweekly paycheck calculator</a></li>
             <li><a href={`/${loc.slug}`}>{loc.name} paycheck calculator</a></li>
             {copy.links?.map(link => (

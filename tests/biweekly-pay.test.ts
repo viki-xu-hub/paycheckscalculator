@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import editorialRaw from "../app/data/biweekly-pay-editorial.json";
+import { RETIRED_BIWEEKLY_REDIRECTS } from "../app/lib/biweeklyRedirects";
 import stateEditorialRaw from "../app/data/biweekly-pay-state-editorial.json";
 import hourlyRaw from "../app/data/hourly-rates.json";
 import salaryRaw from "../app/data/salary.json";
@@ -181,23 +182,17 @@ for (const page of BIWEEKLY_PAGES) {
   });
 }
 
-test("every page is in the title test, with no group more than one page bigger", () => {
-  assert.deepEqual(Object.keys(TDK_VARIANT).sort(), BIWEEKLY_PAGES.map(p => p.slug).sort());
-  const count = (v: string) => Object.values(TDK_VARIANT).filter(x => x === v).length;
-  const sizes = ["A", "B", "C"].map(count);
-  assert.ok(Math.max(...sizes) - Math.min(...sizes) <= 1, `${sizes}`);
-  for (const v of ["A", "B", "C"]) {
-    const kinds = Object.entries(TDK_VARIANT).filter(([, x]) => x === v).map(([slug]) => slug.includes("hour"));
-    assert.ok(kinds.includes(true) && kinds.includes(false), `group ${v} should hold salary and hourly pages`);
-  }
+test("every page is in the title test", () => {
+  // Retired pages keep their letter (the map must not move), so only check that every live page has one.
+  for (const page of BIWEEKLY_PAGES) assert.ok(TDK_VARIANT[page.slug], page.slug);
 });
 
 type StateEditorial = { hook: string; sections: { h2: string; p: string[] }[]; faqs: { q: string; a: string }[]; notes: { perCheck: string; compare: string; incomeLabel: string; programLabel: string } };
 const stateEditorial = stateEditorialRaw as Record<string, StateEditorial>;
 
 test("the state pilot stays small and has copy for every page", () => {
-  assert.equal(BIWEEKLY_STATE_PAGES.length, 2);
-  assert.deepEqual(Object.keys(stateEditorial).sort(), BIWEEKLY_STATE_PAGES.map(sp => sp.key).sort());
+  assert.ok(BIWEEKLY_STATE_PAGES.length <= 2);
+  for (const sp of BIWEEKLY_STATE_PAGES) assert.ok(stateEditorial[sp.key], sp.key);
 });
 
 for (const sp of BIWEEKLY_STATE_PAGES) {
@@ -235,19 +230,9 @@ for (const sp of BIWEEKLY_STATE_PAGES) {
 }
 
 test("claims in the state pages still hold", () => {
-  const nycPage = BIWEEKLY_STATE_PAGES.find(sp => sp.key === "75000-a-year/nyc");
   const caPage = BIWEEKLY_STATE_PAGES.find(sp => sp.key === "22-an-hour/california");
-  assert.ok(nycPage && caPage);
-  const nyc = biweeklyStateFacts(nycPage);
+  assert.ok(caPage);
   const ca = biweeklyStateFacts(caPage);
-  assert.equal(nyc.rank, 52);
-  assert.ok(nyc.single.premiums * 26 < 411.91, "75k should be under the NY PFL cap");
-  assert.ok(Math.abs(nyc.single.premiums - (75000 * 0.00432) / 26) < 0.01);
-  const drop = (annual: number, state: "NYC" | "TX" | "CA") => {
-    const run = (retirementPercent: number) => calculatePaycheck({ grossAnnual: annual, frequency: "biweekly", status: "single", state, retirementPercent }).netAnnual / 26;
-    return run(0) - run(5);
-  };
-  assert.ok(drop(75000, "NYC") < drop(75000, "TX"), "a 401(k) should cost less take-home in the city");
   assert.ok(ca.single.premiums > ca.single.stateIncome / 2, "SDI should be over half of income tax");
   assert.ok(Math.abs(ca.single.premiums - (45760 * 0.013) / 26) < 0.01);
   const netIn = (code: string) => ca.f.states.find(s => s.short === code)?.net ?? 0;
@@ -257,27 +242,6 @@ test("claims in the state pages still hold", () => {
   assert.ok(45760 - 5706 < 41452 && 45760 - 5706 > 26264, "$22 should be in the 4.4% row");
   assert.ok(47840 - 5706 > 41452, "$23 should reach the 6.6% row");
   assert.equal(41452 + 5706, 47158);
-});
-
-test("claims in the $60,000 and $80,000 copy still hold", () => {
-  const sixty = facts("60000-a-year").f;
-  const eighty = facts("80000-a-year").f;
-  const net = (x: typeof sixty, code: string) => x.states.find(s => s.short === code)?.net ?? 0;
-  assert.equal(sixty.position.under, 6500);
-  assert.equal(sixty.position.current.rate, 0.12);
-  assert.ok(sixty.single.federal > sixty.single.socialSecurity + sixty.single.medicare);
-  assert.equal(sixty.lowest.short, "NYC");
-  assert.ok(sixty.lowestFive[1].short === "OR" && sixty.lowestFive[2].short === "CT");
-  assert.ok(sixty.head.net - sixty.single.net < sixty.married.net - sixty.single.net);
-  assert.equal(federalWithholding2026(70000, "single") - federalWithholding2026(66500, "single"), 770);
-  assert.equal(eighty.position.over, 13500);
-  assert.equal(eighty.position.current.rate, 0.22);
-  assert.ok(80000 * 0.1 < eighty.position.over, "10% should stay inside the 22% slice");
-  assert.ok(net(eighty, "CA") < net(eighty, "NY"), "California should have fallen behind New York State");
-  assert.ok(Math.abs(net(eighty, "MA") - net(eighty, "NY")) <= 5, "Massachusetts should be about level with New York");
-  assert.equal(eighty.lowest.short, "NYC");
-  assert.ok(80000 < 81000);
-  assert.ok(80000 - 4000 + 5000 === 81000, "the raise room in the copy");
 });
 
 test("the biweekly cluster links to itself in both directions", () => {
@@ -376,32 +340,6 @@ test("claims in the $70,000 copy still hold", () => {
   assert.ok(f.k401[2].taxSaved - f.k401[1].taxSaved < f.k401[1].taxSaved, "the second 5% should save less than the first");
 });
 
-test("claims in the $45,000 copy still hold", () => {
-  const { f } = facts("45000-a-year");
-  assert.equal(f.lowest.short, "OR");
-  assert.equal(f.position.next.rate, 0.22);
-  assert.equal(f.position.nearerLine, "under");
-  assert.ok(f.noTaxGroup.some(s => s.short === "ND"), "North Dakota should withhold $0 here");
-  const washington = f.states.find(s => s.short === "WA");
-  assert.ok(washington && washington.net < f.noTaxNet);
-});
-
-test("claims in the $22 an hour copy still hold", () => {
-  const { f } = facts("22-an-hour");
-  assert.equal(f.lowest.short, "OR");
-  assert.equal(f.position.nearerLine, "under");
-  assert.equal(f.position.current.rate, 0.12);
-});
-
-test("the lowest-take-home location flips near $50,000, as the $45,000 copy says", () => {
-  const lowestAt = (annual: number) =>
-    (["OR", "NYC"] as const)
-      .map(state => ({ state, net: calculatePaycheck({ grossAnnual: annual, frequency: "biweekly", status: "single", state }).netAnnual }))
-      .sort((a, b) => a.net - b.net)[0].state;
-  assert.equal(lowestAt(47000), "OR");
-  assert.equal(lowestAt(53000), "NYC");
-});
-
 test("claims in the $57,000 copy still hold", () => {
   const { f } = facts("57000-a-year");
   const net = (code: string) => f.states.find(s => s.short === code)?.net ?? 0;
@@ -415,56 +353,21 @@ test("claims in the $57,000 copy still hold", () => {
   assert.equal(federalWithholding2026(69000, "single") - federalWithholding2026(57000, "single"), 1690);
 });
 
-test("claims in the $75,000 copy still hold", () => {
-  const { f } = facts("75000-a-year");
-  assert.equal(f.lowest.short, "NYC");
-  assert.equal(f.position.over, 8500);
-  assert.equal(f.position.nearerLine, "over");
-  assert.ok(!f.lowestFive.some(s => s.short === "CA"));
-});
-
-test("claims in the $100,000 copy still hold", () => {
-  const { f } = facts("100000-a-year");
-  assert.equal(f.lowest.short, "NYC");
-  assert.ok(f.lowestFive.some(s => s.short === "CA"), "California should be in the bottom five");
-  assert.ok(!f.lowestFive.some(s => s.short === "MN"), "Minnesota should have left the bottom five");
-  assert.equal(f.position.current.rate, 0.22);
-  assert.equal(f.position.next.rate, 0.24);
-  for (const page of BIWEEKLY_PAGES) assert.ok(biweeklyFacts(page).gapToLowest <= f.gapToLowest, `${page.slug} has a larger gap`);
-});
-
-test("claims in the hourly copy still hold", () => {
-  assert.equal(facts("23-an-hour").f.lowest.short, "OR");
-  const twentyFive = facts("25-an-hour").f;
-  assert.equal(twentyFive.lowest.short, "NYC");
-  assert.ok(twentyFive.noTaxGroup.some(s => s.short === "ND"));
-  const thirtyFive = facts("35-an-hour").f;
-  assert.equal(thirtyFive.lowest.short, "NYC");
-  assert.equal(thirtyFive.position.over, 6300);
-  assert.ok(72 * 35 * 26 < thirtyFive.position.current.startsAt, "a 72-hour check should annualize under the line");
-  const keep = (f: typeof thirtyFive) => (f.hours[3].net - f.hours[2].net) / (f.hours[3].gross - f.hours[2].gross);
-  assert.equal(Math.round(keep(thirtyFive) * 100), 70);
-  assert.equal(Math.round(keep(facts("22-an-hour").f) * 100), 80);
-  const hoh = facts("23-an-hour").f.head.federal;
-  assert.ok(hoh > 2200 / 26 && hoh < (2 * 2200) / 26, "one child should nearly clear withholding and two should clear it");
-});
-
 test("claims in the per-page notes still hold", () => {
   const f = (slug: string) => facts(slug).f;
   const fica = (x: ReturnType<typeof f>) => x.single.socialSecurity + x.single.medicare;
-  assert.ok(f("45000-a-year").single.federal < fica(f("45000-a-year")));
   assert.ok(Math.abs(f("57000-a-year").single.federal - fica(f("57000-a-year"))) < 15, "should be nearly level");
   assert.equal(f("57000-a-year").typical.short, "NJ");
   assert.ok(f("70000-a-year").single.federal > fica(f("70000-a-year")));
-  assert.ok(f("22-an-hour").single.federal < fica(f("22-an-hour")));
-  assert.ok(f("25-an-hour").single.federal > fica(f("25-an-hour")));
-  const atTwentyFour = calculatePaycheck({ grossAnnual: 24 * 2080, frequency: "biweekly", status: "single", state: "TX" });
-  assert.ok(atTwentyFour.federal < atTwentyFour.socialSecurity + atTwentyFour.medicare, "$25 should be the first rate where federal passes payroll tax");
-  const seventyFive = f("75000-a-year");
-  assert.ok(seventyFive.married.net - seventyFive.head.net < seventyFive.head.net - seventyFive.single.net);
-  assert.ok(75000 * 0.1 < seventyFive.position.over, "10% should stay inside the 22% slice");
-  const gain = (x: ReturnType<typeof f>) => x.married.net - x.single.net;
-  for (const page of BIWEEKLY_PAGES) if (page.slug !== "100000-a-year") assert.ok(gain(biweeklyFacts(page)) < gain(f("100000-a-year")), page.slug);
-  assert.ok(92 * 25 * 26 < f("25-an-hour").position.next.startsAt, "the 88-hour row should stay under the line");
   assert.ok(70000 * 0.05 === f("70000-a-year").position.over, "5% should exactly clear the line at $70,000");
+});
+
+test("retired amount pages 301 to their hourly or salary page and leave the site", () => {
+  for (const [slug, destination] of Object.entries(RETIRED_BIWEEKLY_REDIRECTS)) {
+    assert.ok(validHrefs.has(destination), destination);
+    assert.ok(!BIWEEKLY_PAGES.some(p => p.slug === slug) && !BIWEEKLY_STATE_PAGES.some(sp => sp.key === slug), slug);
+    if (slug.endsWith("-an-hour")) assert.ok(destination.startsWith("/hourly/"), slug);
+  }
+  const config = readFileSync(new URL("../next.config.ts", import.meta.url), "utf8");
+  assert.ok(config.includes("RETIRED_BIWEEKLY_REDIRECTS") && config.includes("statusCode: 301"));
 });
