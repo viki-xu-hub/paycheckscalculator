@@ -16,6 +16,7 @@ function SalesTaxCalculator({
   components,
   defaultAmount = 100,
   rateHelp,
+  defaultMode = "add",
 }: {
   defaultRate: number;
   placeLabel: string;
@@ -27,8 +28,10 @@ function SalesTaxCalculator({
   defaultAmount?: number;
   /** Per-page helper line under the rate box, so sibling pages do not repeat the same sentence. */
   rateHelp?: string;
+  /** Which direction the calculator opens in; the reverse sales tax page opens on "remove". */
+  defaultMode?: Mode;
 }) {
-  const [mode, setMode] = useState<Mode>("add");
+  const [mode, setMode] = useState<Mode>(defaultMode);
   const [amount, setAmount] = useState(defaultAmount);
   const [rate, setRate] = useState(defaultRate);
   const [selected, setSelected] = useState(options?.[0]?.name ?? "");

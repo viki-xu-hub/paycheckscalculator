@@ -313,6 +313,7 @@ export default async function SalesTaxLocationPage({ params }: { params: Promise
                 <span>Take-home pay in {p.name} after tax →</span>
               </a>
             )}
+            <a href="/sales-tax/reverse"><b>Reverse sales tax</b><span>Back the {pct(p.rate)} out of a total →</span></a>
             <a href="/ohio-sales-tax-calculator"><b>Ohio</b><span>All 88 county rates →</span></a>
             <a href="/sales-tax"><b>All rates</b><span>Every city we publish →</span></a>
           </div>

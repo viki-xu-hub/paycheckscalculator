@@ -123,3 +123,41 @@ for (const loc of data.locations) {
   writeFileSync(`${OUT}/index.svg`, svg);
   console.log("  index.svg");
 }
+
+// Reverse sales tax page: how a $100 tax-included receipt splits into price and tax, per location.
+{
+  const RECEIPT = 100;
+  const items = [...data.locations].sort((a, b) => b.rate - a.rate).map(l => {
+    const price = Math.round((RECEIPT / (1 + l.rate / 100)) * 100) / 100;
+    return { name: `${l.name}, ${l.stateAbbr}`, rate: l.rate, price, tax: Math.round((RECEIPT - price) * 100) / 100 };
+  });
+  const RH = 22, top = 78, h = top + items.length * RH + 40;
+  const lx = 60, bx = 270, full = 440;
+  const money = n => `$${n.toFixed(2)}`;
+  let svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${h}" viewBox="0 0 ${W} ${h}" role="img" aria-labelledby="t d">
+  <title id="t">Reverse sales tax: price and tax inside a $100 receipt</title>
+  <desc id="d">${esc(items.map(i => `${i.name} ${pct(i.rate)}: ${money(i.price)} price, ${money(i.tax)} tax`).join("; "))}</desc>
+  <style>
+    .h{font:700 17px Arial,Helvetica,sans-serif;fill:#1c2333}
+    .s{font:13px Arial,Helvetica,sans-serif;fill:#5f6b7a}
+    .v{font:700 12px Arial,Helvetica,sans-serif;fill:#1c2333}
+    .l{font:12px Arial,Helvetica,sans-serif;fill:#5f6b7a}
+  </style>
+  <rect width="${W}" height="${h}" fill="#f7f8fa" rx="12"/>
+  <text x="${lx}" y="34" class="h">Reverse sales tax: what a ${money(RECEIPT)} tax-included receipt contains</text>
+  <text x="${lx}" y="56" class="s">Price before tax = ${money(RECEIPT)} ÷ (1 + rate). Highest rate first.</text>`;
+  items.forEach((it, i) => {
+    const y = top + i * RH;
+    const wp = (it.price / RECEIPT) * full, wt = (it.tax / RECEIPT) * full;
+    svg += `<text x="${lx}" y="${y + 13}" class="l">${esc(it.name)} · ${pct(it.rate)}</text>`
+      + `<rect x="${bx}" y="${y + 2}" width="${wp.toFixed(1)}" height="14" fill="${BLUE}" rx="2"/>`
+      + `<rect x="${(bx + wp).toFixed(1)}" y="${y + 2}" width="${wt.toFixed(1)}" height="14" fill="${ORANGE}" rx="2"/>`
+      + `<text x="${bx + full + 10}" y="${y + 13}" class="v">${money(it.price)} + ${money(it.tax)} tax</text>`;
+  });
+  const ly = top + items.length * RH + 18;
+  svg += `<rect x="${bx}" y="${ly}" width="10" height="10" fill="${BLUE}" rx="2"/><text x="${bx + 16}" y="${ly + 9}" class="l">Price before tax</text>`
+    + `<rect x="${bx + 130}" y="${ly}" width="10" height="10" fill="${ORANGE}" rx="2"/><text x="${bx + 146}" y="${ly + 9}" class="l">Sales tax</text>`;
+  svg += "\n</svg>\n";
+  writeFileSync(`${OUT}/reverse.svg`, svg);
+  console.log(`  reverse.svg (${W}x${h})`);
+}

@@ -1,5 +1,6 @@
 import salesTaxRaw from "../data/sales-tax.json";
 import ohioRaw from "../data/ohio-sales-tax.json";
+import stateRaw from "../data/state-sales-tax.json";
 
 export type RateRow = { name: string; rate: number };
 export type RateComponent = { label: string; rate: number };
@@ -37,10 +38,31 @@ export type OhioSalesTax = {
   transitAreas: RateRow[];
 };
 
+export type StateSalesTax = {
+  name: string;
+  abbr: string;
+  rate: number;
+  /** Whether cities, counties or districts add their own tax on top of the state rate. */
+  local: "yes" | "no" | "resort";
+  note?: string;
+};
+
 export const salesTaxLocations = (salesTaxRaw as { locations: SalesTaxLocation[] }).locations;
 export const salesTaxBySlug: Record<string, SalesTaxLocation> =
   Object.fromEntries(salesTaxLocations.map(l => [l.slug, l]));
 export const ohioSalesTax = ohioRaw as OhioSalesTax;
+export const stateSalesTax = stateRaw as { effective: string; note: string; states: StateSalesTax[] };
+
+/** Where a state's rate row should link: our deepest page for that state, if any. */
+export function stateSalesTaxHref(abbr: string) {
+  if (abbr === "OH") return "/ohio-sales-tax-calculator";
+  const pages = salesTaxLocations.filter(l => l.stateAbbr === abbr);
+  if (pages.length === 0) return undefined;
+  if (pages.length === 1) return `/sales-tax/${pages[0].slug}`;
+  return `/sales-tax#rates-${abbr.toLowerCase()}`;
+}
+
+export const REVERSE_SALES_TAX_PATH = "/sales-tax/reverse";
 
 /** Percentages are stored as whole numbers (7.75 means 7.75%). */
 export const pct = (rate: number) => `${rate.toFixed(3).replace(/0+$/, "").replace(/\.$/, "")}%`;

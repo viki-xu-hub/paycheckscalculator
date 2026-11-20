@@ -26,6 +26,7 @@ const CORE_INDEXABLE_PATHS = [
   "/paycheck-taxes",
   "/blog",
   "/sales-tax",
+  "/sales-tax/reverse",
   "/ohio-sales-tax-calculator",
   "/w4v-form",
   "/tax-write-off",

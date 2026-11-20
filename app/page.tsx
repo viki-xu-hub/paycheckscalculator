@@ -290,6 +290,22 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Sales tax hub */}
+      <section className="seo-section">
+        <p className="kicker">SALES TAX</p>
+        <h2>Sales Tax Calculator and Rates</h2>
+        <p>
+          Paychecks are taxed by payroll withholding; purchases are taxed by the state and city you buy in. The{" "}
+          <a className="text-link" href="/sales-tax">sales tax calculator</a> explains how US sales tax is worked out
+          and lists the rate in every state and the cities we cover.
+        </p>
+        <div className="tool-links">
+          <a href="/sales-tax"><b>Sales tax rates by state and city</b><span>All 50 states plus city and county rates →</span></a>
+          <a href="/sales-tax/reverse"><b>Reverse sales tax calculator</b><span>Total → price before tax →</span></a>
+          <a href="/sales-tax/orange-county-ca"><b>Orange County sales tax</b><span>Countywide and city rates →</span></a>
+        </div>
+      </section>
+
       {/* Related Tools */}
       <section className="seo-section">
         <p className="kicker">MORE PAYCHECK TOOLS</p>

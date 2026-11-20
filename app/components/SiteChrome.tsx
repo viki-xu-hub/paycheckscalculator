@@ -106,6 +106,7 @@ export function SiteHeader() {
               <div className="nav-group-label">Sales Tax Calculators</div>
               <div className="nav-panel-row">
                 <a href="/sales-tax">All Sales Tax Rates →</a>
+                <a href="/sales-tax/reverse">Reverse Sales Tax Calculator</a>
                 <a href="/ohio-sales-tax-calculator">Ohio — All 88 Counties</a>
               </div>
               <div className="nav-panel-divider" />
@@ -168,6 +169,7 @@ export function SiteFooter({ showPartnerZone = false }: { showPartnerZone?: bool
             <a key={l.slug} href={`/sales-tax/${l.slug}`}>{l.name} Sales Tax</a>
           ))}
           <a href="/ohio-sales-tax-calculator">Ohio Sales Tax Calculator</a>
+          <a href="/sales-tax/reverse">Reverse Sales Tax Calculator</a>
           <a href="/sales-tax">All sales tax calculators →</a>
         </div>
       </div>

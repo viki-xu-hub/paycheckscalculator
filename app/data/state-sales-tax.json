@@ -1,0 +1,322 @@
+{
+  "effective": "January 1, 2026",
+  "note": "Statewide base rates. Local, county and special district taxes add to these where the state allows them.",
+  "states": [
+    {
+      "name": "Alabama",
+      "abbr": "AL",
+      "rate": 4,
+      "local": "yes"
+    },
+    {
+      "name": "Alaska",
+      "abbr": "AK",
+      "rate": 0,
+      "local": "yes",
+      "note": "No state sales tax; many boroughs and cities levy their own."
+    },
+    {
+      "name": "Arizona",
+      "abbr": "AZ",
+      "rate": 5.6,
+      "local": "yes"
+    },
+    {
+      "name": "Arkansas",
+      "abbr": "AR",
+      "rate": 6.5,
+      "local": "yes"
+    },
+    {
+      "name": "California",
+      "abbr": "CA",
+      "rate": 7.25,
+      "local": "yes"
+    },
+    {
+      "name": "Colorado",
+      "abbr": "CO",
+      "rate": 2.9,
+      "local": "yes"
+    },
+    {
+      "name": "Connecticut",
+      "abbr": "CT",
+      "rate": 6.35,
+      "local": "no"
+    },
+    {
+      "name": "Delaware",
+      "abbr": "DE",
+      "rate": 0,
+      "local": "no",
+      "note": "No sales tax; sellers pay a gross receipts tax instead."
+    },
+    {
+      "name": "District of Columbia",
+      "abbr": "DC",
+      "rate": 6,
+      "local": "no"
+    },
+    {
+      "name": "Florida",
+      "abbr": "FL",
+      "rate": 6,
+      "local": "yes"
+    },
+    {
+      "name": "Georgia",
+      "abbr": "GA",
+      "rate": 4,
+      "local": "yes"
+    },
+    {
+      "name": "Hawaii",
+      "abbr": "HI",
+      "rate": 4,
+      "local": "yes",
+      "note": "General excise tax charged to the seller, usually passed on; Oahu and the other counties add 0.5%."
+    },
+    {
+      "name": "Idaho",
+      "abbr": "ID",
+      "rate": 6,
+      "local": "yes"
+    },
+    {
+      "name": "Illinois",
+      "abbr": "IL",
+      "rate": 6.25,
+      "local": "yes"
+    },
+    {
+      "name": "Indiana",
+      "abbr": "IN",
+      "rate": 7,
+      "local": "no"
+    },
+    {
+      "name": "Iowa",
+      "abbr": "IA",
+      "rate": 6,
+      "local": "yes"
+    },
+    {
+      "name": "Kansas",
+      "abbr": "KS",
+      "rate": 6.5,
+      "local": "yes"
+    },
+    {
+      "name": "Kentucky",
+      "abbr": "KY",
+      "rate": 6,
+      "local": "no"
+    },
+    {
+      "name": "Louisiana",
+      "abbr": "LA",
+      "rate": 5,
+      "local": "yes"
+    },
+    {
+      "name": "Maine",
+      "abbr": "ME",
+      "rate": 5.5,
+      "local": "no"
+    },
+    {
+      "name": "Maryland",
+      "abbr": "MD",
+      "rate": 6,
+      "local": "no"
+    },
+    {
+      "name": "Massachusetts",
+      "abbr": "MA",
+      "rate": 6.25,
+      "local": "no"
+    },
+    {
+      "name": "Michigan",
+      "abbr": "MI",
+      "rate": 6,
+      "local": "no"
+    },
+    {
+      "name": "Minnesota",
+      "abbr": "MN",
+      "rate": 6.875,
+      "local": "yes"
+    },
+    {
+      "name": "Mississippi",
+      "abbr": "MS",
+      "rate": 7,
+      "local": "yes"
+    },
+    {
+      "name": "Missouri",
+      "abbr": "MO",
+      "rate": 4.225,
+      "local": "yes"
+    },
+    {
+      "name": "Montana",
+      "abbr": "MT",
+      "rate": 0,
+      "local": "resort",
+      "note": "No general sales tax; a few resort towns levy a local resort tax."
+    },
+    {
+      "name": "Nebraska",
+      "abbr": "NE",
+      "rate": 5.5,
+      "local": "yes"
+    },
+    {
+      "name": "Nevada",
+      "abbr": "NV",
+      "rate": 6.85,
+      "local": "yes"
+    },
+    {
+      "name": "New Hampshire",
+      "abbr": "NH",
+      "rate": 0,
+      "local": "no",
+      "note": "No general sales tax; a 8.5% tax applies to meals and rooms."
+    },
+    {
+      "name": "New Jersey",
+      "abbr": "NJ",
+      "rate": 6.625,
+      "local": "no",
+      "note": "Urban Enterprise Zones charge half the state rate."
+    },
+    {
+      "name": "New Mexico",
+      "abbr": "NM",
+      "rate": 4.875,
+      "local": "yes",
+      "note": "Gross receipts tax charged to the seller, usually passed on to the buyer."
+    },
+    {
+      "name": "New York",
+      "abbr": "NY",
+      "rate": 4,
+      "local": "yes"
+    },
+    {
+      "name": "North Carolina",
+      "abbr": "NC",
+      "rate": 4.75,
+      "local": "yes"
+    },
+    {
+      "name": "North Dakota",
+      "abbr": "ND",
+      "rate": 5,
+      "local": "yes"
+    },
+    {
+      "name": "Ohio",
+      "abbr": "OH",
+      "rate": 5.75,
+      "local": "yes"
+    },
+    {
+      "name": "Oklahoma",
+      "abbr": "OK",
+      "rate": 4.5,
+      "local": "yes"
+    },
+    {
+      "name": "Oregon",
+      "abbr": "OR",
+      "rate": 0,
+      "local": "no",
+      "note": "No state or local sales tax."
+    },
+    {
+      "name": "Pennsylvania",
+      "abbr": "PA",
+      "rate": 6,
+      "local": "yes"
+    },
+    {
+      "name": "Rhode Island",
+      "abbr": "RI",
+      "rate": 7,
+      "local": "no"
+    },
+    {
+      "name": "South Carolina",
+      "abbr": "SC",
+      "rate": 6,
+      "local": "yes"
+    },
+    {
+      "name": "South Dakota",
+      "abbr": "SD",
+      "rate": 4.2,
+      "local": "yes"
+    },
+    {
+      "name": "Tennessee",
+      "abbr": "TN",
+      "rate": 7,
+      "local": "yes"
+    },
+    {
+      "name": "Texas",
+      "abbr": "TX",
+      "rate": 6.25,
+      "local": "yes"
+    },
+    {
+      "name": "Utah",
+      "abbr": "UT",
+      "rate": 6.1,
+      "local": "yes",
+      "note": "Includes the 1.25% local and county tax levied statewide."
+    },
+    {
+      "name": "Vermont",
+      "abbr": "VT",
+      "rate": 6,
+      "local": "yes"
+    },
+    {
+      "name": "Virginia",
+      "abbr": "VA",
+      "rate": 5.3,
+      "local": "yes",
+      "note": "Includes the 1% local tax levied statewide; some regions add more."
+    },
+    {
+      "name": "Washington",
+      "abbr": "WA",
+      "rate": 6.5,
+      "local": "yes"
+    },
+    {
+      "name": "West Virginia",
+      "abbr": "WV",
+      "rate": 6,
+      "local": "yes"
+    },
+    {
+      "name": "Wisconsin",
+      "abbr": "WI",
+      "rate": 5,
+      "local": "yes"
+    },
+    {
+      "name": "Wyoming",
+      "abbr": "WY",
+      "rate": 4,
+      "local": "yes"
+    }
+  ]
+}
