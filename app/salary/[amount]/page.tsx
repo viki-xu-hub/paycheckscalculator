@@ -10,7 +10,7 @@ import type { SalaryData } from "../../lib/seo/types";
 import salaryRaw from "../../data/salary.json";
 import { calculatePaycheck } from "../../lib/payroll";
 import { locations } from "../../lib/locations";
-import { occupationsNearSalary, occupationsSummary, basisLabel, wageFor, salaryPositionText, raiseExample, salaryBucketFaqs, formatEmployment, OES } from "../../lib/seo/uniqueContent";
+import { occupationsNearSalary, occupationsSummary, basisLabel, wageFor, salaryPositionText, raiseExample, salaryBucketFaqs, salaryQuestionFaqs, formatEmployment, OES } from "../../lib/seo/uniqueContent";
 
 const OG_IMAGE = [{ url: "/og.png", width: 1200, height: 630, alt: "Paycheck Calculator 2026" }];
 const LAST_MODIFIED = "2026-08-07";
@@ -56,7 +56,7 @@ export default async function SalaryCalculatorPage(
   if (!s) notFound();
 
   const meta = salaryMeta(s);
-  const faqs = [...salaryFaqs(s), ...salaryBucketFaqs(s.amount)];
+  const faqs = [...salaryFaqs(s), ...salaryQuestionFaqs(s.amount), ...salaryBucketFaqs(s.amount)];
   const position = salaryPositionText(s.amount);
   const raise = raiseExample(s.amount);
   const relatedLinks = salaryPageLinks(s);

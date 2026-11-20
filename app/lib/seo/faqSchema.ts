@@ -1,4 +1,5 @@
 import type { StateData, SalaryData, HourlyData, FrequencyData, FaqItem } from "./types";
+import { afterTaxHourly, LOCATION_SCOPE } from "./uniqueContent";
 
 const YEAR = "2026";
 
@@ -42,6 +43,7 @@ export function salaryFaqs(salary: SalaryData): FaqItem[] {
   const hourly35 = (amount / 1820).toFixed(2);
   const k = `$${Math.round(amount / 1000)}k`;
   const fmt = (n: number) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(n);
+  const at = afterTaxHourly(amount / 2080);
   return [
     {
       q: `${label} a year is how much an hour?`,
@@ -49,7 +51,7 @@ export function salaryFaqs(salary: SalaryData): FaqItem[] {
     },
     {
       q: `${k} a year is how much an hour after taxes?`,
-      a: `After taxes, ${k} a year is roughly $${(amount / 2080 * 0.75).toFixed(2)}–$${(amount / 2080 * 0.85).toFixed(2)} an hour, because a single filer with a standard W-4 keeps about 75%–85% of gross depending on the state. Federal income tax, 6.2% Social Security and 1.45% Medicare come out of every check; the state table on this page shows the exact after-tax figure for all 38 supported states.`,
+      a: `After taxes, ${k} a year is about $${at.typical.hour.toFixed(2)} an hour in a typical state (${at.medianState}, the median across ${LOCATION_SCOPE}) and $${at.noTax.hour.toFixed(2)} with no state income tax (${at.noTaxState}). A single filer with a standard W-4 keeps about ${at.keepPct}% of gross once federal income tax, 6.2% Social Security and 1.45% Medicare come out; the state table on this page has the figure for every location.`,
     },
     {
       q: `${k} a year is how much biweekly?`,
@@ -95,7 +97,7 @@ export function salaryFaqs(salary: SalaryData): FaqItem[] {
     },
     {
       q: `${label} a year is how much a month after taxes?`,
-      a: `Before tax, ${label} a year is ${fmt(monthly)} a month. After taxes the monthly figure depends on your state and filing status — a single filer typically keeps somewhere between 78% and 85% of gross, so use the calculator above and set pay frequency to monthly for your exact number.`,
+      a: `Before tax, ${label} a year is ${fmt(monthly)} a month. After taxes it is about ${fmt(at.typical.month)} a month in a typical state (${at.medianState}) and ${fmt(at.noTax.month)} with no state income tax (${at.noTaxState}), for a single filer with a standard W-4. Set the calculator's pay frequency to monthly for your own number.`,
     },
   ];
 }
@@ -105,6 +107,7 @@ export function hourlyFaqs(hourly: HourlyData): FaqItem[] {
   const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
   const dollar = `$${rate}`;
   const fmtAnnual = money.format(annualAt40h);
+  const at = afterTaxHourly(rate);
   return [
     {
       q: `${dollar} an hour is how much a year?`,
@@ -112,7 +115,7 @@ export function hourlyFaqs(hourly: HourlyData): FaqItem[] {
     },
     {
       q: `How much is ${dollar} an hour after taxes?`,
-      a: `On ${fmtAnnual} gross, a single filer with a standard W-4 keeps roughly 78%–85% depending on the state, because federal income tax, 6.2% Social Security and 1.45% Medicare come out of every check. The state table on this page shows the exact after-tax figure for all 38 supported states.`,
+      a: `${dollar} an hour is about ${money.format(at.typical.year)} a year after taxes on ${fmtAnnual} gross, or ${money.format(at.typical.month)} a month and $${at.typical.hour.toFixed(2)} an hour. That is a single filer with a standard W-4 in a typical state (${at.medianState}, the median across ${LOCATION_SCOPE}), keeping ${at.keepPct}% of gross; with no state income tax (${at.noTaxState}) it is ${money.format(at.noTax.year)} a year.`,
     },
     {
       q: `What is the biweekly paycheck for ${dollar} an hour?`,

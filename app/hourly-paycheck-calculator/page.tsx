@@ -149,7 +149,7 @@ export default function HourlyPaycheck() {
         <p className="kicker">HOURLY PAY 2026</p>
         <h2>Hourly Paycheck Calculator by Hourly Rate</h2>
         <p className="section-intro">
-          Prefer a ready-made answer? Every rate below opens its own hourly paycheck calculator page with annual gross pay at 40 hours a week, biweekly and weekly net pay, effective hourly take-home, and a side-by-side comparison across all 52 supported locations.
+          Prefer a ready-made answer? Every rate below opens its own hourly paycheck calculator page with annual gross pay at 40 hours a week, biweekly and weekly net pay, effective hourly take-home, and a side-by-side comparison across all 50 states, DC and New York City.
         </p>
         <div className="location-grid rate-grid">
           {hourlyRates.map(h => (

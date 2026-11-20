@@ -37,6 +37,10 @@ export const OES = {
   federalMinimumWage: 7.25,
 };
 
+/** What the state tables cover: every state plus DC and New York City. */
+const STATE_COUNT = locations.filter(l => l.short.length === 2 && l.short !== "DC").length;
+export const LOCATION_SCOPE = `all ${STATE_COUNT} states, DC and New York City`;
+
 const money0 = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 const money2 = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const int = new Intl.NumberFormat("en-US");
@@ -324,6 +328,36 @@ export function hourlyBucketFaqs(rate: number): FaqItem[] {
     { q: `Is $${rate} an hour better as W-2 or 1099?`, a: `At $${rate} an hour on a W-2, your employer pays half of your Social Security and Medicare (7.65% of wages). As a 1099 contractor you pay both halves — 15.3% self-employment tax — plus you lose employer benefits, so a contractor rate typically needs to be 25–35% higher than $${rate} to match a W-2 offer.` },
     { q: `How much is overtime at $${rate} an hour?`, a: `Time-and-a-half is ${ot.otRate} an hour. Note that many salaried and professional roles paid at this level are exempt from overtime under the FLSA; if you are hourly and non-exempt, ${ot.otHours} extra hours a week is worth ${ot.extraGross} a year gross.` },
     { q: `Does $${rate} an hour hit the Social Security wage base?`, a: `${rate * 2080 > 184500 ? `Yes. At 40 hours a week $${rate} an hour is ${money0.format(rate * 2080)} a year, above the 2026 wage base of $184,500, so the 6.2% Social Security tax stops partway through the year and your later paychecks are larger.` : `Not at 40 hours a week: $${rate} an hour is ${money0.format(rate * 2080)} a year, below the 2026 wage base of $184,500, so Social Security is withheld on every paycheck.`}` },
+  ];
+}
+
+/**
+ * Question-style FAQs with real after-tax figures, one question per phrasing
+ * people type ("how much is $35 an hour monthly after taxes", "$35 an hour is
+ * how much a month after taxes"). Single filer, standard W-4, biweekly pay.
+ */
+export function hourlyQuestionFaqs(rate: number): FaqItem[] {
+  const at = afterTaxHourly(rate);
+  const d = `$${rate}`;
+  const m = (n: number) => money0.format(n);
+  return [
+    { q: `${d} an hour is how much a month after taxes?`, a: `About ${m(at.typical.month)} a month after taxes, from ${m(at.grossSplit.month)} gross at 40 hours a week. That is the median across ${LOCATION_SCOPE} (${at.medianState}); with no state income tax (${at.noTaxState}) it is about ${m(at.noTax.month)}.` },
+    { q: `How much is ${d} an hour monthly after taxes?`, a: `Monthly, ${d} an hour comes to ${m(at.typical.month)} after taxes in a typical state and ${m(at.noTax.month)} in a state with no income tax, on ${m(at.grossSplit.month)} of gross monthly pay. Federal income tax, 6.2% Social Security and 1.45% Medicare are already taken out.` },
+    { q: `${d} an hour is how much a week after taxes?`, a: `About ${m(at.typical.week)} a week after taxes on ${m(at.grossSplit.week)} gross for 40 hours, or ${m(at.noTax.week)} with no state income tax. That is an effective $${at.typical.hour.toFixed(2)} an hour after tax.` },
+    { q: `${d} an hour is how much a year after taxes?`, a: `About ${m(at.typical.year)} a year after taxes on ${m(at.gross)} gross, so you keep roughly ${at.keepPct}%. With no state income tax the figure is about ${m(at.noTax.year)}.` },
+  ];
+}
+
+/** Question-style FAQs for salary pages: per week / per month, before and after tax. */
+export function salaryQuestionFaqs(amount: number): FaqItem[] {
+  const at = afterTaxHourly(amount / 2080);
+  const label = money0.format(amount);
+  const m = (n: number) => money0.format(n);
+  return [
+    { q: `How much per week is ${label} a year?`, a: `${label} a year is ${m(at.grossSplit.week)} per week before taxes (${label} ÷ 52). After taxes it is about ${m(at.typical.week)} a week in a typical state (${at.medianState}) and ${m(at.noTax.week)} with no state income tax (${at.noTaxState}).` },
+    { q: `${label} a year is how much per week after taxes?`, a: `About ${m(at.typical.week)} per week after federal income tax, Social Security, Medicare and a typical state's tax, from ${m(at.grossSplit.week)} gross. In a no-income-tax state it is about ${m(at.noTax.week)}.` },
+    { q: `How much is ${label} a year monthly after taxes?`, a: `About ${m(at.typical.month)} a month after taxes, from ${m(at.grossSplit.month)} gross. With no state income tax it is about ${m(at.noTax.month)} a month. Single filer, standard W-4, no pre-tax deductions.` },
+    { q: `${label} a year is how much biweekly after taxes?`, a: `Each of the 26 biweekly paychecks is ${m(at.grossSplit.biweekly)} gross and about ${m(at.typical.biweekly)} after taxes in a typical state, or ${m(at.noTax.biweekly)} with no state income tax.` },
   ];
 }
 

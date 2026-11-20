@@ -10,7 +10,7 @@ import type { HourlyData } from "../../lib/seo/types";
 import hourlyRaw from "../../data/hourly-rates.json";
 import { calculatePaycheck } from "../../lib/payroll";
 import { locations } from "../../lib/locations";
-import { occupationsNearHourly, occupationsSummary, basisLabel, wageFor, hourlyPositionText, overtimeExample, hourlyBucketFaqs, formatEmployment, afterTaxHourly, OES } from "../../lib/seo/uniqueContent";
+import { occupationsNearHourly, occupationsSummary, basisLabel, wageFor, hourlyPositionText, overtimeExample, hourlyBucketFaqs, hourlyQuestionFaqs, LOCATION_SCOPE, formatEmployment, afterTaxHourly, OES } from "../../lib/seo/uniqueContent";
 
 const OG_IMAGE = [{ url: "/og.png", width: 1200, height: 630, alt: "Paycheck Calculator 2026" }];
 const LAST_MODIFIED = "2026-08-07";
@@ -58,7 +58,13 @@ export default async function HourlyCalculatorPage(
   if (!h) notFound();
 
   const meta = hourlyMeta(h);
-  const faqs = [...hourlyFaqs(h), ...hourlyBucketFaqs(h.rate)];
+  // Generic and wage-band FAQs can ask the same question (e.g. "Is $22 an hour a good wage?").
+  // Keep one entry per question, at its first position, with the later, more specific answer.
+  const faqByQuestion = new Map<string, { q: string; a: string }>();
+  for (const f of [...hourlyFaqs(h), ...hourlyQuestionFaqs(h.rate), ...hourlyBucketFaqs(h.rate)]) {
+    faqByQuestion.set(f.q.trim().toLowerCase(), f);
+  }
+  const faqs = [...faqByQuestion.values()];
   const position = hourlyPositionText(h.rate);
   const ot = overtimeExample(h.rate);
   const relatedLinks = hourlyPageLinks(h);
@@ -259,7 +265,7 @@ export default async function HourlyCalculatorPage(
             </table>
           </div>
           <p style={{ color: "#667a8a", lineHeight: 1.7, fontSize: 13, marginTop: 12 }}>
-            &ldquo;Typical state&rdquo; is the median of the {at.stateCount} states on this page ({at.medianState});
+            &ldquo;Typical state&rdquo; is the median across {LOCATION_SCOPE} ({at.medianState});
             the no-income-tax column uses {at.noTaxState}. Single filer, standard W-4, biweekly pay, no
             pre-tax deductions.
           </p>

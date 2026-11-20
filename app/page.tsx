@@ -159,6 +159,7 @@ export default function Home() {
           <a href="/georgia-paycheck-calculator"><b>Georgia Paycheck Calculator</b><span>Flat rate with allowances →</span></a>
           <a href="/ohio-paycheck-calculator"><b>Ohio Paycheck Calculator</b><span>State, city and school district tax →</span></a>
           <a href="/michigan-paycheck-calculator"><b>Michigan Paycheck Calculator</b><span>4.25% plus Detroit and city tax →</span></a>
+          <a href="/arkansas-paycheck-calculator"><b>Arkansas Paycheck Calculator</b><span>Top rate cut to 3.7% for 2026 →</span></a>
           <a href="/oklahoma-paycheck-calculator"><b>Oklahoma Paycheck Calculator</b><span>New 4.5% top rate for 2026 →</span></a>
           <a href="/montana-paycheck-calculator"><b>Montana Paycheck Calculator</b><span>HB 337 brackets, 4.7% and 5.65% →</span></a>
           <a href="/utah-paycheck-calculator"><b>Utah Paycheck Calculator</b><span>Flat 4.45% after the 2026 cut →</span></a>
@@ -178,7 +179,7 @@ export default function Home() {
       <section className="seo-section">
         <p className="kicker">SALARY TO HOURLY</p>
         <h2>$X a Year Is How Much an Hour?</h2>
-        <p>Paid a salary? Pick your income to see what it works out to per hour, per paycheck and per month — before and after taxes in all 52 supported states.</p>
+        <p>Paid a salary? Pick your income to see what it works out to per hour, per paycheck and per month — before and after taxes in all 50 states, DC and New York City.</p>
         <div className="tool-links">
           <a href="/salary/40000-after-tax-calculator"><b>$40,000 a Year Is How Much an Hour?</b><span>$19.23 an hour at 40 hrs/week →</span></a>
           <a href="/salary/45000-after-tax-calculator"><b>$45,000 a Year Is How Much an Hour?</b><span>$21.63 an hour at 40 hrs/week →</span></a>
@@ -197,7 +198,7 @@ export default function Home() {
       <section className="seo-section">
         <p className="kicker">HOURLY TO YEARLY</p>
         <h2>$X an Hour Is How Much a Year?</h2>
-        <p>Paid by the hour? Pick your rate to see what it adds up to per year, per month and per paycheck — before and after taxes in all 52 supported states.</p>
+        <p>Paid by the hour? Pick your rate to see what it adds up to per year, per month and per paycheck — before and after taxes in all 50 states, DC and New York City.</p>
         <div className="tool-links">
           <a href="/hourly/15-paycheck-calculator"><b>$15 an Hour Is How Much a Year?</b><span>$31,200 a year at 40 hrs/week →</span></a>
           <a href="/hourly/17-paycheck-calculator"><b>$17 an Hour Is How Much a Year?</b><span>$35,360 a year at 40 hrs/week →</span></a>

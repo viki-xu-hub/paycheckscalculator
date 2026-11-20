@@ -6,7 +6,7 @@ import salaryRaw from "../data/salary.json";
 
 export const metadata: Metadata = {
   title: "Salary After Tax Calculator 2026 — All Salary Levels",
-  description: "See your take-home pay at every salary level from $25,000 to $300,000. Pick your salary for a full 52-state after-tax breakdown.",
+  description: "See your take-home pay at every salary level from $25,000 to $300,000. Pick your salary for an after-tax breakdown across all 50 states, DC and NYC.",
   alternates: { canonical: "https://www.paycheckscalculator.org/salary" },
   robots: { index: true, follow: true },
 };
@@ -32,7 +32,7 @@ export default function SalaryHubPage() {
         <p className="kicker">SALARY AFTER TAX 2026</p>
         <h1>Salary After Tax Calculator</h1>
         <p style={{ color: "#647789", maxWidth: 620, margin: "12px auto 0", lineHeight: 1.6, fontSize: 15 }}>
-          Select your annual salary below for a full breakdown of take-home pay across all 52 states.
+          Select your annual salary below for a full breakdown of take-home pay across all 50 states, DC and New York City.
           Each page shows biweekly net pay, federal tax, state tax, and effective tax rate — calculated
           with 2026 IRS and state withholding tables.
         </p>
@@ -50,7 +50,7 @@ export default function SalaryHubPage() {
           <p className="kicker">HOW IT WORKS</p>
           <h2 style={{ font: "700 24px/1.2 var(--font-geist-sans),Arial,sans-serif", margin: "8px 0 12px" }}>What each salary page shows</h2>
           <p style={{ color: "#5f7485", fontSize: 14, lineHeight: 1.75 }}>
-            Every salary page runs a full payroll calculation for all 52 supported states using
+            Every salary page runs a full payroll calculation for all 50 states, DC and New York City using
             2026 IRS withholding tables and published state methods. You get the exact biweekly
             take-home, annual net pay, state tax, federal tax, FICA, and effective tax rate — for
             a single filer, standard W-4, no pre-tax deductions.
