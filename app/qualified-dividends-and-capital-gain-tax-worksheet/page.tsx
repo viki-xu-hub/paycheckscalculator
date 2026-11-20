@@ -9,7 +9,7 @@ import { capitalGains2025 } from "../lib/taxYears";
 const YEAR = String(capitalGains.year);
 const CANONICAL = "https://www.paycheckscalculator.org/qualified-dividends-and-capital-gain-tax-worksheet";
 const TITLE = `Qualified Dividends and Capital Gain Tax Worksheet ${YEAR}`;
-const DESCRIPTION = `The ${YEAR} Qualified Dividends and Capital Gain Tax Worksheet line by line: what each line takes, common mistakes, a worked example and a printable PDF.`;
+const DESCRIPTION = `The ${YEAR} Qualified Dividends and Capital Gains Tax Worksheet line by line: what each line takes, line 16 explained, a worked example and a printable PDF.`;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -271,7 +271,15 @@ export default function QualifiedDividendsPage() {
           <p>
             The Qualified Dividends and Capital Gain Tax Worksheet is the part of the Form 1040 instructions that
             stops your long-term gains being taxed at your ordinary bracket. Enter three figures from your return and
-            this runs all 25 lines, showing which slice lands at 0%, which at 15% and which at 20%.
+            this runs all 25 lines, showing which slice lands at 0%, which at 15% and which at 20%. It is also
+            searched as the qualified dividends and capital gains worksheet; it is the same form.
+          </p>
+          <p>
+            <a className="text-link" href="#printable-worksheet">Download the {YEAR} worksheet (PDF)</a>
+            {" · "}
+            <a className="text-link" href="#worksheet-2025">{PRIOR} PDF</a>
+            {" · "}
+            <a className="text-link" href="#worksheet-line-16">Line 16 explained</a>
           </p>
         </div>
         <QualifiedDividendsWorksheet />

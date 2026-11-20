@@ -155,6 +155,10 @@ const faqs = [
     a: `For ${PRIOR}, Section A starts at $100,000 in the 22% bracket with a subtraction of ${money2(taxComputationRows(p.single)[0].subtraction)}, and the 24% row (over ${money(taxComputationRows(p.single)[1].from)}) subtracts ${money2(taxComputationRows(p.single)[1].subtraction)}. A single filer with ${money(EX_INCOME)} of ${PRIOR} taxable income owes ${money(EX_INCOME)} × ${exPriorRow.rate.toFixed(2)} − ${money2(exPriorRow.subtraction)} = ${money2(exPriorTax)}.`,
   },
   {
+    q: `What is line 16 on the ${YEAR} Tax Computation Worksheet?`,
+    a: `Line 16 is not a line of the worksheet itself: it is the Form 1040 line where the worksheet's answer goes. The Tax Computation Worksheet takes your Form 1040 line 15 taxable income, multiplies it by the rate for your row, subtracts the amount shown, and the result is the tax you enter on Form 1040 line 16. If you have qualified dividends or capital gain, the figure goes to the Qualified Dividends and Capital Gain Tax Worksheet first instead.`,
+  },
+  {
     q: "Is there a Tax Computation Worksheet PDF?",
     a: `Not as a separate IRS form. The worksheet is printed in the Form 1040 instructions next to the Tax Table. This page has printable ${PRIOR} and ${YEAR} versions with all four sections; use Print or save as PDF to keep a copy.`,
   },
@@ -213,6 +217,11 @@ export default function TaxComputationWorksheetPage() {
             The Tax Computation Worksheet is how Form 1040 figures tax on taxable income of $100,000 or more: multiply
             by your bracket rate, subtract a fixed amount, and the result is your tax. Enter your filing status and
             taxable income below and the calculator picks the right row, or falls back to the Tax Table under $100,000.
+          </p>
+          <p>
+            <a className="text-link" href="#printable-worksheet">Download the {YEAR} worksheet (PDF)</a>
+            {" · "}
+            <a className="text-link" href="#where-it-fits">Where it goes on Form 1040 line 16</a>
           </p>
         </div>
         <TaxComputationCalculator />
@@ -383,7 +392,7 @@ export default function TaxComputationWorksheetPage() {
         </section>
       </article>
 
-      <article className="long-seo">
+      <article className="long-seo" id="where-it-fits">
         <p className="kicker">WHERE IT FITS</p>
         <h2>Where the Worksheet Fits on Your Return</h2>
         <section>
