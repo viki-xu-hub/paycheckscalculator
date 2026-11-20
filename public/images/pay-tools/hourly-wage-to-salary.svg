@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="390" viewBox="0 0 880 390" role="img" aria-labelledby="t d">
+  <title id="t">Hourly wage to annual salary chart, 2026: $15 to $75 an hour at 40 hours a week</title>
+  <desc id="d">At 2,080 hours a year, $15 an hour is $31,200, $20 an hour is $41,600, $25 an hour is $52,000, $30 an hour is $62,400, $40 an hour is $83,200, $50 an hour is $104,000, $75 an hour is $156,000. The darker bar shows pay after federal income tax and FICA.</desc>
+  <style>.h{font:700 17px Arial,Helvetica,sans-serif;fill:#1c2333}.s{font:13px Arial,Helvetica,sans-serif;fill:#5f6b7a}.cap{font:700 13px Arial,Helvetica,sans-serif;fill:#1c2333}.m{font:12px Arial,Helvetica,sans-serif;fill:#5f6b7a}.w{font:700 13px Arial,Helvetica,sans-serif;fill:#fff}.v{font:700 13px Arial,Helvetica,sans-serif;fill:#1c2333}</style>
+  <rect width="880" height="390" fill="#f7f8fa" rx="12"/>
+  <text x="440" y="36" text-anchor="middle" class="h">Hourly wage to annual salary</text>
+  <text x="440" y="59" text-anchor="middle" class="s">Hourly wage × 40 hours × 52 weeks = 2,080 paid hours a year</text>
+  <text x="108" y="110" text-anchor="end" class="cap">$15/hour</text>
+  <rect x="120" y="92" width="90.8" height="26" fill="#c9d3dd" rx="4"/>
+  <rect x="120" y="92" width="79.3" height="26" fill="#3d5af1" rx="4"/>
+  <text x="218.8" y="110" class="v">$31,200 <tspan class="m">($27,249 after tax)</tspan></text>
+  <text x="108" y="146" text-anchor="end" class="cap">$20/hour</text>
+  <rect x="120" y="128" width="121.0" height="26" fill="#c9d3dd" rx="4"/>
+  <rect x="120" y="128" width="103.6" height="26" fill="#3d5af1" rx="4"/>
+  <text x="249.0" y="146" class="v">$41,600 <tspan class="m">($35,606 after tax)</tspan></text>
+  <text x="108" y="182" text-anchor="end" class="cap">$25/hour</text>
+  <rect x="120" y="164" width="151.3" height="26" fill="#c9d3dd" rx="4"/>
+  <rect x="120" y="164" width="127.9" height="26" fill="#3d5af1" rx="4"/>
+  <text x="279.3" y="182" class="v">$52,000 <tspan class="m">($43,962 after tax)</tspan></text>
+  <text x="108" y="218" text-anchor="end" class="cap">$30/hour</text>
+  <rect x="120" y="200" width="181.5" height="26" fill="#c9d3dd" rx="4"/>
+  <rect x="120" y="200" width="152.2" height="26" fill="#3d5af1" rx="4"/>
+  <text x="309.5" y="218" class="v">$62,400 <tspan class="m">($52,318 after tax)</tspan></text>
+  <text x="108" y="254" text-anchor="end" class="cap">$40/hour</text>
+  <rect x="120" y="236" width="242.0" height="26" fill="#c9d3dd" rx="4"/>
+  <rect x="120" y="236" width="196.0" height="26" fill="#3d5af1" rx="4"/>
+  <text x="370.0" y="254" class="v">$83,200 <tspan class="m">($67,361 after tax)</tspan></text>
+  <text x="108" y="290" text-anchor="end" class="cap">$50/hour</text>
+  <rect x="120" y="272" width="302.5" height="26" fill="#c9d3dd" rx="4"/>
+  <rect x="120" y="272" width="238.5" height="26" fill="#3d5af1" rx="4"/>
+  <text x="430.5" y="290" class="v">$104,000 <tspan class="m">($81,994 after tax)</tspan></text>
+  <text x="108" y="326" text-anchor="end" class="cap">$75/hour</text>
+  <rect x="120" y="308" width="453.8" height="26" fill="#c9d3dd" rx="4"/>
+  <rect x="120" y="308" width="343.0" height="26" fill="#3d5af1" rx="4"/>
+  <text x="581.8" y="326" class="v">$156,000 <tspan class="m">($117,892 after tax)</tspan></text>
+  <rect x="120" y="354" width="14" height="14" fill="#3d5af1" rx="3"/><text x="142" y="366" class="m">After federal tax and FICA, single filer, no state income tax</text>
+  <rect x="540" y="354" width="14" height="14" fill="#c9d3dd" rx="3"/><text x="562" y="366" class="m">Gross annual salary</text>
+</svg>

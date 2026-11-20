@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="350" viewBox="0 0 880 350" role="img" aria-labelledby="t d">
+  <title id="t">Net pay calculator example: where a $65,000 Illinois biweekly paycheck goes in 2026</title>
+  <desc id="d">Of $2,500.00 gross pay, $1,865.03 is net pay after federal income tax, Social Security, Medicare, Illinois income tax and a 5% 401(k) contribution.</desc>
+  <style>.h{font:700 17px Arial,Helvetica,sans-serif;fill:#1c2333}.s{font:13px Arial,Helvetica,sans-serif;fill:#5f6b7a}.cap{font:700 13px Arial,Helvetica,sans-serif;fill:#1c2333}.m{font:12px Arial,Helvetica,sans-serif;fill:#5f6b7a}.w{font:700 13px Arial,Helvetica,sans-serif;fill:#fff}.v{font:700 13px Arial,Helvetica,sans-serif;fill:#1c2333}</style>
+  <rect width="880" height="350" fill="#f7f8fa" rx="12"/>
+  <text x="440" y="36" text-anchor="middle" class="h">Gross to net pay: one $65,000 paycheck in Illinois</text>
+  <text x="440" y="59" text-anchor="middle" class="s">Every dollar of gross pay, split into net pay, taxes and pre-tax deductions</text>
+  <rect x="60.0" y="96" width="567.0" height="56" fill="#1f9d6b"/>
+  <text x="343.5" y="129" text-anchor="middle" class="w">$1,865.03</text>
+  <rect x="627.0" y="96" width="61.2" height="56" fill="#3d5af1"/>
+  <rect x="688.1" y="96" width="58.1" height="56" fill="#6b7fd7"/>
+  <rect x="746.3" y="96" width="35.7" height="56" fill="#c9741a"/>
+  <rect x="782.0" y="96" width="38.0" height="56" fill="#9aa7b4"/>
+  <rect x="90" y="184" width="14" height="14" fill="#1f9d6b" rx="3"/>
+  <text x="112" y="196" class="cap">Net pay</text>
+  <text x="112" y="212" class="m">$1,865.03 · 74.6%</text>
+  <rect x="340" y="184" width="14" height="14" fill="#3d5af1" rx="3"/>
+  <text x="362" y="196" class="cap">Federal income tax</text>
+  <text x="362" y="212" class="m">$201.15 · 8.0%</text>
+  <rect x="590" y="184" width="14" height="14" fill="#6b7fd7" rx="3"/>
+  <text x="612" y="196" class="cap">Social Security + Medicare</text>
+  <text x="612" y="212" class="m">$191.25 · 7.6%</text>
+  <rect x="90" y="218" width="14" height="14" fill="#c9741a" rx="3"/>
+  <text x="112" y="230" class="cap">Illinois income tax</text>
+  <text x="112" y="246" class="m">$117.56 · 4.7%</text>
+  <rect x="340" y="218" width="14" height="14" fill="#9aa7b4" rx="3"/>
+  <text x="362" y="230" class="cap">401(k), 5%</text>
+  <text x="362" y="246" class="m">$125.00 · 5.0%</text>
+  <text x="440" y="300" text-anchor="middle" class="v">Gross $2,500.00 − deductions and taxes = net pay $1,865.03</text>
+  <text x="440" y="324" text-anchor="middle" class="m">Single filer, biweekly, 2026 IRS Publication 15-T percentage method and Illinois 4.95% withholding</text>
+</svg>

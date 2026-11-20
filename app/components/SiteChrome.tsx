@@ -19,6 +19,8 @@ export function SiteHeader() {
               <div className="nav-group-label">By Amount</div>
               <a href="/salary">Salary After Tax</a>
               <a href="/hourly-paycheck-calculator">Hourly Pay</a>
+              <a href="/net-pay-calculator">Net Pay Calculator</a>
+              <a href="/hourly-wage-calculator">Hourly Wage Calculator</a>
               <div className="nav-panel-divider" />
               <div className="nav-group-label">By Frequency</div>
               <a href="/biweekly-paycheck-calculator">Biweekly Paycheck</a>
@@ -53,6 +55,7 @@ export function SiteHeader() {
               <a href="/how-much-tax-on-capital-gains">How Much Tax on Gains</a>
               <a href="/qualified-dividends-and-capital-gain-tax-worksheet">Qualified Dividends</a>
               <a href="/tax-computation-worksheet">Tax Computation Worksheet</a>
+              <a href="/estimated-tax-calculator">Estimated Tax Calculator</a>
               <a href="/estimated-tax-worksheet">Estimated Tax Worksheet</a>
               <a href="/capital-gains-tax-rate-2026">Capital Gains Tax Rates</a>
               <a href="/standard-deduction-2026">Standard Deduction 2026</a>

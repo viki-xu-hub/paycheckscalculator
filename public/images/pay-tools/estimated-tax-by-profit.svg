@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="402" viewBox="0 0 880 402" role="img" aria-labelledby="t d">
+  <title id="t">2026 estimated tax by self-employment profit, single filer</title>
+  <desc id="d">Total 2026 federal tax and quarterly estimated payment for net profit of $30,000 ($5,181, $1,166 a quarter), $50,000 ($9,732, $2,190 a quarter), $75,000 ($15,495, $3,486 a quarter), $100,000 ($22,365, $5,032 a quarter), $150,000 ($37,608, $8,462 a quarter), $200,000 ($53,431, $12,022 a quarter).</desc>
+  <style>.h{font:700 17px Arial,Helvetica,sans-serif;fill:#1c2333}.s{font:13px Arial,Helvetica,sans-serif;fill:#5f6b7a}.cap{font:700 13px Arial,Helvetica,sans-serif;fill:#1c2333}.m{font:12px Arial,Helvetica,sans-serif;fill:#5f6b7a}.w{font:700 13px Arial,Helvetica,sans-serif;fill:#fff}.v{font:700 13px Arial,Helvetica,sans-serif;fill:#1c2333}</style>
+  <rect width="880" height="402" fill="#f7f8fa" rx="12"/>
+  <text x="440" y="36" text-anchor="middle" class="h">Estimated tax calculator: 2026 tax and quarterly payment by profit</text>
+  <text x="440" y="59" text-anchor="middle" class="s">Self-employment tax takes more than income tax at every one of these profit levels</text>
+  <text x="108" y="111" text-anchor="end" class="cap">$30,000</text>
+  <rect x="120" y="92" width="42.4" height="28" fill="#c9741a" rx="4"/>
+  <rect x="162.4" y="92" width="9.4" height="28" fill="#3d5af1" rx="4"/>
+  <text x="179.8" y="111" class="v">$5,181 <tspan class="m">· $1,166 a quarter</tspan></text>
+  <text x="108" y="151" text-anchor="end" class="cap">$50,000</text>
+  <rect x="120" y="132" width="70.6" height="28" fill="#c9741a" rx="4"/>
+  <rect x="190.6" y="132" width="26.7" height="28" fill="#3d5af1" rx="4"/>
+  <text x="225.3" y="151" class="v">$9,732 <tspan class="m">· $2,190 a quarter</tspan></text>
+  <text x="108" y="191" text-anchor="end" class="cap">$75,000</text>
+  <rect x="120" y="172" width="106.0" height="28" fill="#c9741a" rx="4"/>
+  <rect x="226.0" y="172" width="49.0" height="28" fill="#3d5af1" rx="4"/>
+  <text x="282.9" y="191" class="v">$15,495 <tspan class="m">· $3,486 a quarter</tspan></text>
+  <text x="108" y="231" text-anchor="end" class="cap">$100,000</text>
+  <rect x="120" y="212" width="141.3" height="28" fill="#c9741a" rx="4"/>
+  <rect x="261.3" y="212" width="82.3" height="28" fill="#3d5af1" rx="4"/>
+  <text x="351.6" y="231" class="v">$22,365 <tspan class="m">· $5,032 a quarter</tspan></text>
+  <text x="108" y="271" text-anchor="end" class="cap">$150,000</text>
+  <rect x="120" y="252" width="211.9" height="28" fill="#c9741a" rx="4"/>
+  <rect x="331.9" y="252" width="164.1" height="28" fill="#3d5af1" rx="4"/>
+  <text x="504.1" y="271" class="v">$37,608 <tspan class="m">· $8,462 a quarter</tspan></text>
+  <text x="108" y="311" text-anchor="end" class="cap">$200,000</text>
+  <rect x="120" y="292" width="282.3" height="28" fill="#c9741a" rx="4"/>
+  <rect x="402.3" y="292" width="252.0" height="28" fill="#3d5af1" rx="4"/>
+  <text x="662.3" y="311" class="v">$53,431 <tspan class="m">· $12,022 a quarter</tspan></text>
+  <rect x="120" y="340" width="14" height="14" fill="#c9741a" rx="3"/><text x="142" y="352" class="m">Self-employment tax (15.3%)</text>
+  <rect x="370" y="340" width="14" height="14" fill="#3d5af1" rx="3"/><text x="392" y="352" class="m">Federal income tax</text>
+  <text x="440" y="382" text-anchor="middle" class="m">Single filer, self-employment income only, standard deduction and QBI deduction, paying 90% of the 2026 tax</text>
+</svg>

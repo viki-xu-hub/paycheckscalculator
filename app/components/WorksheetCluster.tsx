@@ -24,6 +24,11 @@ export const WORKSHEET_CLUSTER = [
     blurb: "Form 1040-ES, line by line, with due dates →",
   },
   {
+    href: "/estimated-tax-calculator",
+    title: `${YEAR} Estimated Tax Calculator`,
+    blurb: "Your quarterly payment and the safe harbor →",
+  },
+  {
     href: "/capital-gains-tax-rate-2026",
     title: `Capital Gains Tax Rate ${YEAR}`,
     blurb: "0%, 15% and 20% brackets with a calculator →",
