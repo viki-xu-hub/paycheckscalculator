@@ -4,7 +4,7 @@ import PaycheckCalculator from "../../components/PaycheckCalculator";
 import { SiteFooter, SiteHeader } from "../../components/SiteChrome";
 import { hourlyMeta } from "../../lib/seo/meta";
 import { hourlyFaqs } from "../../lib/seo/faqSchema";
-import { hourlyPageLinks } from "../../lib/seo/internalLinks";
+import { hourlyPageLinks, nearestSalaryPage } from "../../lib/seo/internalLinks";
 import { hourlyBreadcrumb } from "../../lib/seo/breadcrumb";
 import type { HourlyData } from "../../lib/seo/types";
 import hourlyRaw from "../../data/hourly-rates.json";
@@ -68,6 +68,7 @@ export default async function HourlyCalculatorPage(
   const position = hourlyPositionText(h.rate);
   const ot = overtimeExample(h.rate);
   const relatedLinks = hourlyPageLinks(h);
+  const salaryPage = nearestSalaryPage(h.annualAt40h);
   const breadcrumbSchema = hourlyBreadcrumb(h.label, h.slug);
 
   const at = afterTaxHourly(h.rate);
@@ -164,7 +165,7 @@ export default async function HourlyCalculatorPage(
         <div className="hero-more">
           <p>
             After taxes, {dollar} an hour is closer to {fmt.format(Math.round(texas.netAnnual))} a year in a
-            no-income-tax state like Texas and {fmt.format(Math.round(worstState.netAnnual))} in {worstState.name}.
+            no-income-tax state like <a href="/texas-paycheck-calculator">Texas</a> and {fmt.format(Math.round(worstState.netAnnual))} in {worstState.name}.
             Enter your state, filing status and deductions above to see your own net paycheck.
           </p>
         </div>
@@ -198,7 +199,7 @@ export default async function HourlyCalculatorPage(
             The math behind &ldquo;{dollar}{" "}an hour is how much a year&rdquo; is simple: 40 hours a week
             × 52 weeks = 2,080 working hours, and 2,080 × {dollar} = <strong>{fmt.format(h.annualAt40h)}</strong>.
             If your schedule is 35 hours a week, {dollar} an hour is {fmt.format(h.annualAt35h)} a year instead.
-            Here is how that gross pay splits across common pay schedules before any taxes or deductions:
+            To convert any other wage or salary, use the <a href="/hourly-wage-calculator">hourly wage calculator</a>. Here is how that gross pay splits across common pay schedules before any taxes or deductions:
           </p>
           <ul className="checklist">
             <li><strong>Annual (40 hrs/week):</strong> {fmt.format(h.annualAt40h)}</li>
@@ -223,7 +224,9 @@ export default async function HourlyCalculatorPage(
             {fmt.format(biweeklyGross)} every two weeks and {fmt.format(h.annualAt40h)} a year
             ({h.rate} × 2,080 = {new Intl.NumberFormat("en-US").format(h.annualAt40h)}). An 8-hour day is{" "}
             {fmt.format(h.rate * 8)}. After taxes, 40 hours a week at {dollar} an hour is about{" "}
-            {fmt.format(at.typical.week)} a week and {fmt.format(at.typical.biweekly)} per biweekly paycheck.
+            {fmt.format(at.typical.week)} a week and {fmt.format(at.typical.biweekly)} per biweekly paycheck — run
+            your own hours through the <a href="/weekly-paycheck-calculator">weekly paycheck calculator</a> or
+            the <a href="/biweekly-paycheck-calculator">biweekly paycheck calculator</a>.
           </p>
         </section>
         <section>
@@ -234,7 +237,9 @@ export default async function HourlyCalculatorPage(
             hour is about {fmt.format(Math.round(h.rate * 30 * 52 / 12))} a month at 30 hours a week and{" "}
             {fmt.format(Math.round(h.rate * 20 * 52 / 12))} at 20 hours a week. Monthly income after taxes
             is about {fmt.format(at.typical.month)} in a typical state and {fmt.format(at.noTax.month)} in
-            Texas.
+            Texas; the <a href="/monthly-paycheck-calculator">monthly paycheck calculator</a> works it out for
+            your state. Comparing with a salaried offer? See{" "}
+            <a href={`/salary/${salaryPage.slug}`}>{salaryPage.label} a year after taxes</a>.
           </p>
         </section>
       </article>
@@ -248,8 +253,9 @@ export default async function HourlyCalculatorPage(
             <strong>{dollar} an hour is about {fmt.format(at.typical.year)} a year after taxes.</strong>{" "}
             On {fmt.format(at.gross)} of gross pay at 40 hours a week, a single filer with a standard W-4
             keeps roughly <strong>{at.keepPct}%</strong> once federal income tax, Social Security (6.2%) and
-            Medicare (1.45%) come out, with state withholding on top. Here is the same pay on every
-            schedule, before and after tax:
+            Medicare (1.45%) come out, with state withholding on top (see{" "}
+            <a href="/how-much-tax-is-taken-from-my-paycheck">how much tax is taken out of a paycheck</a>).
+            Here is the same pay on every schedule, before and after tax:
           </p>
           <div style={{ overflowX: "auto", marginTop: 16 }}>
             <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14 }}>
@@ -380,12 +386,15 @@ export default async function HourlyCalculatorPage(
         <section>
           <p>
             Non-exempt hourly employees earn time-and-a-half after 40 hours in a week under the FLSA, so
-            overtime at {dollar} an hour pays <strong>{ot.otRate}</strong> an hour (double time, where
+            overtime at {dollar} an hour pays <strong>{ot.otRate}</strong> an hour (try other hours in the{" "}
+            <a href="/overtime-calculator">overtime calculator</a>) (double time, where
             it applies, is {ot.doubleRate}). Working {ot.otHours} overtime hours every week adds{" "}
             <strong>{ot.extraGross}</strong> to your annual gross — {ot.extraBiweekly} per biweekly check.
           </p>
           <p>
-            Overtime is taxed like any other wage, not at a special rate, but because it stacks on top of
+            Overtime is withheld like any other wage, not at a special rate (the{" "}
+            <a href="/no-tax-on-overtime">no tax on overtime deduction</a> is claimed on your return, not your
+            paycheck), but because it stacks on top of
             your base pay some of it is withheld at your highest federal bracket. Run through the 2026
             withholding tables for a single filer in a no-income-tax state, those {ot.otHours} hours a week
             net about <strong>{ot.extraNet}</strong> a year ({ot.extraNetBiweekly} per check), so you keep

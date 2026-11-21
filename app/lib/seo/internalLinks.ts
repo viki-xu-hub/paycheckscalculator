@@ -98,6 +98,11 @@ export function salaryPageLinks(current: SalaryData): InternalLink[] {
   return links;
 }
 
+/** The /salary page closest to an annual amount. */
+export function nearestSalaryPage(annual: number): SalaryData {
+  return salaries.reduce((prev, curr) => Math.abs(curr.amount - annual) < Math.abs(prev.amount - annual) ? curr : prev);
+}
+
 export function hourlyPageLinks(current: HourlyData): InternalLink[] {
   const links: InternalLink[] = [];
   const dollar = (h: HourlyData) => `$${h.rate}`;
@@ -114,16 +119,16 @@ export function hourlyPageLinks(current: HourlyData): InternalLink[] {
   }
 
   // Nearest salary equivalent
-  const targetAnnual = current.annualAt40h;
-  const nearestSalary = salaries.reduce((prev, curr) => Math.abs(curr.amount - targetAnnual) < Math.abs(prev.amount - targetAnnual) ? curr : prev);
+  const nearestSalary = nearestSalaryPage(current.annualAt40h);
   links.push({ href: `/salary/${nearestSalary.slug}`, title: `${nearestSalary.label} a Year Is How Much an Hour?`, description: `${dollar(current)} an hour ≈ ${nearestSalary.label} a year — see the salary view →` });
 
   const biweeklyPage = biweeklyPageForRate(current.rate);
   if (biweeklyPage) links.push({ href: `/biweekly-pay/${biweeklyPage.slug}`, title: `${dollar(current)} an Hour Is How Much Biweekly After Taxes?`, description: "Each check by state, hours and overtime →" });
 
-  // Hub + interactive hourly calculator
-  links.push({ href: "/hourly-paycheck-calculator", title: "All Hourly Rates: $10 to $150 an Hour", description: "Browse every hourly wage to yearly salary page →" });
-  links.push({ href: "/hourly-paycheck-calculator", title: "Hourly Paycheck Calculator", description: "Enter any rate, hours and overtime →" });
+  // Hub + interactive hourly calculator (one link: /hourly redirects here, and a second card to the same URL duplicated a React key)
+  links.push({ href: "/hourly-paycheck-calculator", title: "Hourly Paycheck Calculator: All Rates $10–$150", description: "Enter any rate, hours and overtime, or browse every hourly wage page →" });
+  links.push({ href: "/hourly-wage-calculator", title: "Hourly Wage Calculator", description: "Convert any salary to an hourly wage and back →" });
+  links.push({ href: "/overtime-calculator", title: "Overtime Calculator", description: `Time-and-a-half pay at ${dollar(current)} an hour →` });
 
   // Top state pages (canonical root URLs)
   ["TX", "CA", "FL", "NY", "WA"].forEach(abbr => {
@@ -137,6 +142,7 @@ export function hourlyPageLinks(current: HourlyData): InternalLink[] {
   links.push({ href: "/biweekly/texas-paycheck-calculator", title: "Texas Biweekly Paycheck Calculator", description: "Take-home every two weeks in Texas →" });
   links.push({ href: "/biweekly/california-paycheck-calculator", title: "California Biweekly Paycheck Calculator", description: "Take-home every two weeks in California →" });
   links.push({ href: "/weekly-paycheck-calculator", title: "Weekly Paycheck Calculator", description: `Your weekly paycheck at ${dollar(current)} an hour →` });
+  links.push({ href: "/monthly-paycheck-calculator", title: "Monthly Paycheck Calculator", description: `Your monthly take-home at ${dollar(current)} an hour →` });
 
   return links;
 }
