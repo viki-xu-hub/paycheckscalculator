@@ -10,10 +10,10 @@ import type { HourlyData } from "../../lib/seo/types";
 import hourlyRaw from "../../data/hourly-rates.json";
 import { calculatePaycheck } from "../../lib/payroll";
 import { locations } from "../../lib/locations";
-import { occupationsNearHourly, occupationsSummary, basisLabel, wageFor, hourlyPositionText, overtimeExample, hourlyBucketFaqs, hourlyQuestionFaqs, LOCATION_SCOPE, formatEmployment, afterTaxHourly, OES } from "../../lib/seo/uniqueContent";
+import { occupationsNearHourly, occupationsSummary, basisLabel, wageFor, hourlyPositionText, overtimeExample, hourlyBucketFaqs, hourlyQuestionFaqs, hourlyPhrasingFaqs, LOCATION_SCOPE, formatEmployment, afterTaxHourly, OES } from "../../lib/seo/uniqueContent";
 
 const OG_IMAGE = [{ url: "/og.png", width: 1200, height: 630, alt: "Paycheck Calculator 2026" }];
-const LAST_MODIFIED = "2026-08-07";
+const LAST_MODIFIED = "2026-11-21";
 
 const hourlyRates = hourlyRaw as HourlyData[];
 const rateBySlug = Object.fromEntries(hourlyRates.map(h => [h.slug, h]));
@@ -61,7 +61,7 @@ export default async function HourlyCalculatorPage(
   // Generic and wage-band FAQs can ask the same question (e.g. "Is $22 an hour a good wage?").
   // Keep one entry per question, at its first position, with the later, more specific answer.
   const faqByQuestion = new Map<string, { q: string; a: string }>();
-  for (const f of [...hourlyFaqs(h), ...hourlyQuestionFaqs(h.rate), ...hourlyBucketFaqs(h.rate)]) {
+  for (const f of [...hourlyFaqs(h), ...hourlyQuestionFaqs(h.rate), ...hourlyPhrasingFaqs(h.rate), ...hourlyBucketFaqs(h.rate)]) {
     faqByQuestion.set(f.q.trim().toLowerCase(), f);
   }
   const faqs = [...faqByQuestion.values()];
@@ -178,7 +178,7 @@ export default async function HourlyCalculatorPage(
       {/* Annual Breakdown */}
       <article className="long-seo">
         <p className="kicker">INCOME BREAKDOWN</p>
-        <h2>{dollar} an Hour Is How Much a Year, a Month, and Biweekly?</h2>
+        <h2>{dollar} an Hour Is How Much a Year, a Month, a Week and Biweekly?</h2>
         <section>
           <figure style={{ margin: "0 0 20px" }}>
             <img
@@ -214,6 +214,27 @@ export default async function HourlyCalculatorPage(
             table below shows {dollar} an hour after tax in every supported state.
             {lower && (<> Earning a little less? <a href={`/hourly/${lower.slug}`}>${lower.rate} an hour is how much a year</a> — {fmt.format((h.rate - lower.rate) * 2080)} less than {dollar}.</>)}
             {higher && (<> Expecting a raise? <a href={`/hourly/${higher.slug}`}>${higher.rate} an hour is how much a year</a> — {fmt.format((higher.rate - h.rate) * 2080)} more, or {fmt.format((higher.rate - h.rate) * 80)} per biweekly check.</>)}
+          </p>
+        </section>
+        <section>
+          <h3>{dollar} an Hour, 40 Hours a Week: Weekly, Every Two Weeks and Yearly</h3>
+          <p>
+            If you work 40 hours a week at {dollar} an hour, you earn {fmt.format(weeklyGross)} a week,{" "}
+            {fmt.format(biweeklyGross)} every two weeks and {fmt.format(h.annualAt40h)} a year
+            ({h.rate} × 2,080 = {new Intl.NumberFormat("en-US").format(h.annualAt40h)}). An 8-hour day is{" "}
+            {fmt.format(h.rate * 8)}. After taxes, 40 hours a week at {dollar} an hour is about{" "}
+            {fmt.format(at.typical.week)} a week and {fmt.format(at.typical.biweekly)} per biweekly paycheck.
+          </p>
+        </section>
+        <section>
+          <h3>Gross Monthly Income at {dollar} an Hour (Full Time and Part Time)</h3>
+          <p>
+            The gross monthly income for {dollar} an hour is <strong>{fmt.format(monthlyGross)}</strong> at
+            full time — the number to put on a rental or loan application. Part time, {h.rate} dollars an
+            hour is about {fmt.format(Math.round(h.rate * 30 * 52 / 12))} a month at 30 hours a week and{" "}
+            {fmt.format(Math.round(h.rate * 20 * 52 / 12))} at 20 hours a week. Monthly income after taxes
+            is about {fmt.format(at.typical.month)} in a typical state and {fmt.format(at.noTax.month)} in
+            Texas.
           </p>
         </section>
       </article>

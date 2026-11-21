@@ -348,6 +348,30 @@ export function hourlyQuestionFaqs(rate: number): FaqItem[] {
   ];
 }
 
+/**
+ * Conversational and gross-pay phrasings from GSC ("if i make 21 an hour how much
+ * is that a month", "gross monthly income for 21 an hour", "21*2080",
+ * "21 an hour is how much every two weeks", "21 an hour part time").
+ */
+export function hourlyPhrasingFaqs(rate: number): FaqItem[] {
+  const at = afterTaxHourly(rate);
+  const d = `$${rate}`;
+  const m = (n: number) => money0.format(n);
+  const g = at.grossSplit;
+  const pt = (hrs: number) => m(Math.round(rate * hrs * 52 / 12));
+  return [
+    { q: `If I make ${d} an hour, how much is that a month?`, a: `If you make ${d} an hour and work 40 hours a week, that is ${m(g.month)} a month before taxes (${d} × 2,080 hours ÷ 12) and about ${m(at.typical.month)} a month after taxes in a typical state, or ${m(at.noTax.month)} in a state with no income tax.` },
+    { q: `${rate} dollars an hour is how much a month?`, a: `${rate} dollars an hour is ${m(g.month)} a month in gross pay at full time. Weekly that is ${m(g.week)}, and over a year ${m(g.year)}. After federal tax, Social Security, Medicare and a typical state's tax, the monthly amount is about ${m(at.typical.month)}.` },
+    { q: `What is the gross monthly income for ${d} an hour?`, a: `The gross monthly income for ${d} an hour is ${m(g.month)} at 40 hours a week. This is the figure landlords and lenders ask for, since it is before any taxes or deductions. Your gross annual income is ${m(g.year)}.` },
+    { q: `How much is ${d} an hour 40 hours a week?`, a: `${d} an hour for 40 hours a week is ${m(g.week)} a week, ${m(g.biweekly)} every two weeks, ${m(g.month)} a month and ${m(g.year)} a year before taxes. After taxes, 40 hours a week at ${d} an hour pays about ${m(at.typical.week)} a week, or ${m(at.noTax.week)} with no state income tax.` },
+    { q: `${d} an hour is how much a week?`, a: `${d} an hour is ${m(g.week)} a week before taxes for 40 hours, or ${m(rate * 35)} for 35 hours. Weekly take-home pay is about ${m(at.typical.week)} after taxes. One 8-hour day at ${d} an hour is ${m(g.day)} gross.` },
+    { q: `${d} an hour is how much every two weeks?`, a: `Every two weeks (80 hours), ${d} an hour is ${m(g.biweekly)} gross. After taxes each biweekly paycheck is about ${m(at.typical.biweekly)} in a typical state and ${m(at.noTax.biweekly)} in a state with no income tax.` },
+    { q: `What is ${rate} × 2080?`, a: `${rate} × 2,080 = ${m(g.year)}. The 2,080 is the number of hours in a full-time work year (40 hours × 52 weeks), so ${rate} × 2080 is the gross annual income for ${d} an hour.` },
+    { q: `${d} an hour part time is how much a month?`, a: `Part time, ${d} an hour is about ${pt(30)} a month at 30 hours a week, ${pt(25)} at 25 hours and ${pt(20)} at 20 hours, before taxes. At 35 hours a week it is ${pt(35)} a month.` },
+    { q: `How much is ${d} an hour after taxes in Texas?`, a: `In Texas, which has no state income tax, ${d} an hour is about ${m(at.noTax.year)} a year after taxes, ${m(at.noTax.month)} a month, ${m(at.noTax.biweekly)} every two weeks and ${m(at.noTax.week)} a week. Single filer, standard W-4, 40 hours a week.` },
+  ];
+}
+
 /** Question-style FAQs for salary pages: per week / per month, before and after tax. */
 export function salaryQuestionFaqs(amount: number): FaqItem[] {
   const at = afterTaxHourly(amount / 2080);
