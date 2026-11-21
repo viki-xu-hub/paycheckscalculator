@@ -390,7 +390,8 @@ export default function BiweeklyPaycheck() {
           </ol>
           <p>
             For quick checks without taxes, the gross formula is all you need: annual salary ÷ 26. Going the other way, a biweekly gross
-            × 26 is your annual pay.
+            × 26 is your annual pay. Partway through the year, the YTD gross on your stub ÷ cheques received × 26 does the same
+            job — the <a href="/ytd-calculator">YTD calculator</a> turns YTD income from your pay stub into monthly and annual figures.
           </p>
         </section>
       </article>

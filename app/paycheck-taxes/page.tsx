@@ -407,7 +407,8 @@ export default function PaycheckTaxesTexas() {
           </li>
           <li>
             <strong>Crossing a wage threshold.</strong> Social Security stops at $184,500 of year-to-date
-            wages; Additional Medicare Tax of 0.9% starts at $200,000.
+            wages; Additional Medicare Tax of 0.9% starts at $200,000. To see how close you are,{" "}
+            <a href="/ytd-calculator">read YTD income from your pay stub</a> and project it to year end.
           </li>
         </ul>
       </section>

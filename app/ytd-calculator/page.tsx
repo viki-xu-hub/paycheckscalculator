@@ -7,10 +7,18 @@ const SEO: StandaloneSeo = {
   slug: "ytd-calculator",
   title: "YTD Calculator 2026 — Year to Date Income",
   description:
-    "Free YTD calculator. Turn the year-to-date figure on a pay stub into projected annual income and average monthly income — the way lenders do it.",
+    "Free YTD calculator. Enter year-to-date income and the date it runs through to get average monthly income, daily income and projected annual income — plus how to calculate YTD by hand.",
   crumb: "YTD Calculator",
   appName: "YTD Calculator",
   faqs: [
+    {
+      q: "How do I calculate YTD income?",
+      a: "Add up every gross payment from 1 January to the date you are measuring — or read the YTD gross line on your latest pay stub, which payroll has already totalled. To turn it into an average, divide by months elapsed (YTD ÷ 8 through 31 August) for monthly income; to project the year, divide by pay periods already paid and multiply by pay periods in a year.",
+    },
+    {
+      q: "What does a YTD pay calculator do?",
+      a: "A YTD pay calculator takes the year-to-date pay figure from your stub and averages it out: monthly income, daily income and what the full year will come to if the pattern holds. This one needs just two inputs — YTD income and the date it runs through — with an optional pay-period mode if you know how many cheques you have had.",
+    },
     {
       q: "What does YTD mean on a pay stub?",
       a: "Year to date — the running total of everything paid or withheld since 1 January. Most stubs show a YTD column beside the current period: YTD gross, YTD federal tax, YTD Social Security, YTD deductions. It resets every January regardless of when you were hired.",
@@ -28,8 +36,8 @@ const SEO: StandaloneSeo = {
       a: "Common causes: you started mid-year, there was unpaid leave, a bonus or commission landed in one period, a pay rise took effect partway through, or the stub covers a period that ended before the calendar date. Overtime is the biggest single source of variation in hourly roles.",
     },
     {
-      q: "Is YTD before or after taxes?",
-      a: "Pay stubs show both. YTD gross is before any deduction; YTD net — sometimes labelled YTD take-home — is what actually reached your account. Lenders almost always want the gross figure. Make sure you know which one you are reading before projecting from it.",
+      q: "What is the difference between YTD gross pay and YTD net pay?",
+      a: "YTD gross pay is everything you earned since 1 January before any deduction. YTD net pay is what is left after federal and state income tax, Social Security, Medicare, 401(k), health premiums and other deductions — the amount that actually reached your account. Net is usually 20–30% below gross. Lenders, landlords and income-based programmes almost always want the gross figure; use net only for budgeting.",
     },
     {
       q: "How many pay periods are in a year?",
@@ -62,19 +70,53 @@ export default function YtdCalculatorPage() {
 
       <section className="hero">
         <div className="eyebrow">YEAR TO DATE · 2026</div>
-        <h1>YTD Calculator — Project Your Year From a Pay Stub</h1>
+        <h1>YTD Calculator</h1>
         <p className="hero-copy">
-          Take the year-to-date figure off your most recent stub and this{" "}
-          <strong>YTD calculator</strong> turns it into projected annual income, average monthly
-          income and what is still to be paid. It is the same arithmetic a mortgage underwriter
-          runs when they ask for your latest pay stub — a year to date calculator, a YTD income
-          calculator and an income year to date calculator are all this one tool.
+          Project your year from a pay stub: enter YTD income and the date it runs through to get
+          monthly, daily and annual income.
         </p>
+        <div style={{ maxWidth: 720, margin: "0 auto" }}>
+          <YtdCalculator />
+        </div>
       </section>
 
-      <div style={{ maxWidth: 720, margin: "0 auto", padding: "0 20px 40px" }}>
-        <YtdCalculator />
-      </div>
+      <article className="long-seo">
+        <p className="kicker">BY HAND</p>
+        <h2>How to Calculate YTD Income by Hand</h2>
+        <section>
+          <p>
+            This <strong>YTD calculator</strong> — a year to date calculator, YTD income calculator
+            or YTD pay calculator, whichever name you searched — runs two formulas. Both start from
+            YTD gross: the running total of pay since 1 January, printed on every pay stub.
+          </p>
+          <h3>The formulas</h3>
+          <ul className="checklist">
+            <li><strong>Monthly average</strong> = YTD income ÷ months elapsed</li>
+            <li><strong>Daily average</strong> = YTD income ÷ days elapsed since 1 January</li>
+            <li><strong>Annualised income</strong> = YTD income ÷ pay periods paid × pay periods per year</li>
+          </ul>
+          <h3>Example 1: by date</h3>
+          <p>
+            Your stub shows <strong>$40,000</strong> YTD gross through <strong>31 August</strong>.
+            Eight months have passed, so $40,000 ÷ 8 = <strong>$5,000 a month</strong>. 31 August
+            is day 243 of 2026, so $40,000 ÷ 243 = <strong>$164.61 a day</strong>. Twelve months
+            at $5,000 projects <strong>$60,000 for the year</strong>.
+          </p>
+          <h3>Example 2: by pay periods</h3>
+          <p>
+            You are paid biweekly and have had <strong>17 cheques</strong> totalling{" "}
+            <strong>$38,000</strong>. $38,000 ÷ 17 = $2,235.29 per cheque; × 26 cheques a year ={" "}
+            <strong>$58,117.65 annualised</strong>, or $4,843.14 a month. This is the method a
+            mortgage underwriter uses, because it ignores where pay dates happen to fall in the
+            calendar.
+          </p>
+          <p>
+            Use gross, not net, for both. If your stub only shows YTD net pay, the answer is your
+            take-home pace rather than your income — fine for a budget, but 20–30% below what a
+            lender will count.
+          </p>
+        </section>
+      </article>
 
       <article className="long-seo">
         <p className="kicker">READING THE STUB</p>
