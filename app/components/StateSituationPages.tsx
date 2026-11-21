@@ -10,6 +10,7 @@ import {
   EXAMPLE_SUPPORT_MONTHLY,
   bonusExample,
   dependentsExamples,
+  familyTakeHomeRows,
   situationChartData,
   supportExamples,
 } from "../lib/situationCharts";
@@ -25,6 +26,7 @@ import {
   type SituationState,
   type Source,
 } from "../lib/stateSituations";
+import { NATIONAL_SITUATION_KINDS, nationalSituationPath } from "../lib/nationalSituations";
 
 const SITE = "https://www.paycheckscalculator.org";
 const fmt = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
@@ -70,11 +72,11 @@ function copyFor(state: SituationState, kind: SituationKind) {
   if (kind === "dependents") {
     const form = state.dependents.formName ? ` and ${state.dependents.formName} ${state.dependents.unit}` : "";
     return {
-      title: `${name} Paycheck Calculator With Dependents (2026)`,
-      description: `${sentence}: see how W-4 Step 3 credits${form} change your 2026 take-home pay for each child and dependent.`,
+      title: state.dependents.title ?? `${name} Paycheck Calculator With Dependents (2026)`,
+      description: state.dependents.description ?? `${sentence}: see how W-4 Step 3 credits${form} change your 2026 take-home pay for each child and dependent.`,
       about: `Federal and ${name} withholding adjustments for dependents`,
       eyebrow: `${name.toUpperCase()} · W-4 DEPENDENTS`,
-      h1: `${name} Paycheck Calculator With Dependents`,
+      h1: state.dependents.h1 ?? `${name} Paycheck Calculator With Dependents`,
       topic: `${name} dependents`,
     };
   }
@@ -253,6 +255,10 @@ function Shell({
           <a href={state.pillarPath}>
             <b>{pillarName}</b>
             <span>The full {state.name} take-home pay tool →</span>
+          </a>
+          <a href={nationalSituationPath(kind)}>
+            <b>Paycheck Calculator {SITUATION_LABEL[kind]}</b>
+            <span>Compare every state in one calculator →</span>
           </a>
           {siblings.map(item => (
             <a key={item} href={situationPath(state.slug, item)}>
@@ -548,10 +554,17 @@ export function StateDependentsPage({ code }: { code: string }) {
           <p>
             Use this {keyword} to see how much each child adds to your check. {state.dependents.headline}
           </p>
-          <p>
-            Enter your salary and the children and other dependents you claim to see how much each one adds to your
-            {` ${state.name}`} take-home pay per paycheck.
-          </p>
+          {state.dependents.intro ? (
+            <p>
+              {state.dependents.intro} The main <a className="text-link" href={state.pillarPath}>{state.name} paycheck calculator</a> covers
+              regular salary and hourly pay.
+            </p>
+          ) : (
+            <p>
+              Enter your salary and the children and other dependents you claim to see how much each one adds to your
+              {` ${state.name}`} take-home pay per paycheck.
+            </p>
+          )}
         </>
       }
     >
@@ -608,6 +621,25 @@ export function StateDependentsPage({ code }: { code: string }) {
           so additional Step 3 credits cannot lower it further. The rest of the credit is claimed on your tax return.
         </p>
       </section>
+
+      {state.dependents.familyTable && (state.code === "FL" || state.code === "TX") && (
+        <Prose
+          kicker="BY FILING STATUS"
+          heading={`${state.name} Take-Home Pay for Parents: Married, Single and Head of Household`}
+          intro={`Filing status and children together set your ${state.name} paycheck. A single parent who pays more than half the cost of keeping up a home usually files as head of household, which has wider tax brackets than single. Below: take-home pay per bi-weekly check with two children under 17, no pre-tax deductions.`}
+        >
+          <DataTable
+            caption={`2026 federal percentage method, Step 3 credit of $4,400, Social Security and Medicare. ${state.name} withholds no state income tax.`}
+            head={["Salary", "Single, no kids", "Head of household, 2 kids", "Married jointly, 2 kids"]}
+            rows={familyTakeHomeRows(state.code).map(row => [fmt.format(row.salary), fmt2.format(row.singleNoKids), fmt2.format(row.headTwoKids), fmt2.format(row.marriedTwoKids)])}
+          />
+          <p className="calc-note" style={{ marginTop: 16 }}>
+            No kids yet? The main <a className="text-link" href={state.pillarPath}>{state.name} paycheck calculator</a> covers
+            regular salary and hourly pay. Paid every two weeks? See the{" "}
+            <a className="text-link" href={`/biweekly/${state.slug}-paycheck-calculator`}>{state.name} biweekly paycheck calculator</a>.
+          </p>
+        </Prose>
+      )}
 
       <Extras sections={state.dependents.extras} placement="afterExamples" />
 
@@ -816,6 +848,12 @@ export function SituationHub({ kicker, heading, intro }: { kicker: string; headi
       <h2>{heading}</h2>
       <p>{intro}</p>
       <div className="tool-links">
+        {NATIONAL_SITUATION_KINDS.map(kind => (
+          <a key={`national-${kind}`} href={nationalSituationPath(kind)}>
+            <b>Paycheck Calculator {SITUATION_LABEL[kind]}</b>
+            <span>All states, one calculator →</span>
+          </a>
+        ))}
         {(["bonus", "dependents", "child-support"] as SituationKind[]).flatMap(kind =>
           SITUATION_HUB_STATES.map(state => (
             <a key={`${state.slug}-${kind}`} href={situationPath(state.slug, kind)}>

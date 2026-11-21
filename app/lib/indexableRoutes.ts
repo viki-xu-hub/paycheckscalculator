@@ -1,6 +1,7 @@
 import { locations } from "./locations";
 import { salesTaxLocations } from "./salesTax";
 import { SITUATION_PATHS } from "./stateSituations";
+import { NATIONAL_SITUATION_PATHS } from "./nationalSituations";
 import { BLOG_POSTS } from "./blogPosts";
 import { allProgrammaticUrls, stateUrls, salaryUrls, hourlyUrls, frequencyUrls } from "./seo/sitemap-routes";
 
@@ -77,6 +78,7 @@ const SALES_TAX_PATHS = salesTaxLocations.map(l => `/sales-tax/${l.slug}`);
 
 export const INDEXABLE_PATHS = [
   ...CORE_INDEXABLE_PATHS,
+  ...NATIONAL_SITUATION_PATHS,
   ...SITUATION_PATHS,
   ...BLOG_POSTS.filter(post => !post.noindex).map(post => `/blog/${post.slug}`),
   ...LEGACY_LOCATION_PATHS,

@@ -9,24 +9,25 @@ import {
   OTHER_DEPENDENT_CREDIT,
   QUALIFYING_CHILD_CREDIT,
 } from "../lib/paycheckExtras";
+import { familyTakeHomeRows } from "../lib/situationCharts";
 
 const SITE = "https://www.paycheckscalculator.org";
 const CANONICAL = `${SITE}/texas-paycheck-calculator-with-dependents`;
 const OG_IMAGE = [{ url: "/og.png", width: 1200, height: 630, alt: "Texas Paycheck Calculator With Dependents 2026" }];
-const LAST_MODIFIED = "2026-08-29";
+const LAST_MODIFIED = "2026-11-21";
 
 const fmt = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 const cents = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 2 });
 
 export const metadata: Metadata = {
-  title: "Texas Paycheck Calculator With Dependents — 2026 W-4 Step 3",
+  title: "Texas Paycheck Calculator With Dependents & Kids (2026)",
   description:
-    "Add dependents to your Texas take-home pay estimate. See how the 2026 W-4 Step 3 credit — $2,200 per child under 17 and $500 per other dependent — raises each paycheck.",
+    "Texas paycheck calculator for parents: take-home pay with kids and dependents for married, single or head of household filers, with the 2026 W-4 credit and no state income tax.",
   alternates: { canonical: CANONICAL },
   openGraph: {
-    title: "Texas Paycheck Calculator With Dependents — 2026 W-4 Step 3",
+    title: "Texas Paycheck Calculator With Dependents & Kids (2026)",
     description:
-      "Estimate Texas take-home pay with dependents claimed on Step 3 of the 2026 Form W-4, including federal tax and FICA.",
+      "Texas take-home pay for parents: married, single or head of household, with kids and dependents claimed on the 2026 Form W-4.",
     url: CANONICAL,
     type: "website",
     siteName: "Paycheck Calculator",
@@ -45,6 +46,8 @@ const baseExample = calculatePaycheck({
   status: "married",
   state: "TX",
 });
+
+const familyRows = familyTakeHomeRows("TX");
 
 const examples = [0, 1, 2, 3, 4].map(children => {
   const { credit } = dependentCreditAnnual({
@@ -160,11 +163,12 @@ export default function TexasPaycheckCalculatorWithDependents() {
 
       <section className="hero">
         <div className="eyebrow">TEXAS · FORM W-4 STEP 3</div>
-        <h1>Texas Paycheck Calculator With Dependents: How Step 3 Raises Your Take-Home Pay</h1>
+        <h1>Texas Paycheck Calculator With Dependents: Take-Home Pay for Parents</h1>
         <div className="hero-intro">
           <p>
-            Enter your salary and the dependents you claim on your W-4 to see the federal withholding reduction
-            and the resulting take-home pay per paycheck.
+            The <a className="text-link" href="/texas-paycheck-calculator">Texas paycheck calculator</a> for parents and
+            families: enter your salary, filing status, and the kids and other dependents you claim on your W-4 to see
+            your take-home pay per paycheck.
           </p>
       </div>
         <TexasDependentsCalculator />
@@ -265,6 +269,46 @@ export default function TexasPaycheckCalculatorWithDependents() {
       </section>
 
       <section className="seo-section text-left">
+        <p className="kicker">BY FILING STATUS</p>
+        <h2>Texas Take-Home Pay for Parents: Married, Single and Head of Household</h2>
+        <p className="seo-section-intro">
+          Filing status and children together set your Texas paycheck. A single parent who pays more than half the
+          cost of keeping up a home usually files as head of household, which has wider tax brackets than single.
+          Below: take-home pay per bi-weekly check with two children under 17, no pre-tax deductions.
+        </p>
+        <div style={{ overflowX: "auto", marginTop: 20 }}>
+          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14 }}>
+            <caption style={{ captionSide: "bottom", paddingTop: 10, fontSize: 12, color: "#7b8b98", textAlign: "left" }}>
+              2026 federal percentage method, Step 3 credit of $4,400, Social Security and Medicare. Texas withholds no state income tax.
+            </caption>
+            <thead>
+              <tr style={{ borderBottom: "2px solid #e0e7ef" }}>
+                <th scope="col" style={{ textAlign: "left", padding: "8px 10px", fontWeight: 600 }}>Salary</th>
+                <th scope="col" style={{ textAlign: "right", padding: "8px 10px", fontWeight: 600 }}>Single, no kids</th>
+                <th scope="col" style={{ textAlign: "right", padding: "8px 10px", fontWeight: 600 }}>Head of household, 2 kids</th>
+                <th scope="col" style={{ textAlign: "right", padding: "8px 10px", fontWeight: 600 }}>Married jointly, 2 kids</th>
+              </tr>
+            </thead>
+            <tbody>
+              {familyRows.map((row, index) => (
+                <tr key={row.salary} style={{ borderBottom: "1px solid #e0e7ef", background: index % 2 === 0 ? "transparent" : "rgba(0,0,0,0.02)" }}>
+                  <th scope="row" style={{ textAlign: "left", padding: "8px 10px", fontWeight: 600 }}>{fmt.format(row.salary)}</th>
+                  <td style={{ textAlign: "right", padding: "8px 10px", fontVariantNumeric: "tabular-nums" }}>{cents.format(row.singleNoKids)}</td>
+                  <td style={{ textAlign: "right", padding: "8px 10px", fontVariantNumeric: "tabular-nums" }}>{cents.format(row.headTwoKids)}</td>
+                  <td style={{ textAlign: "right", padding: "8px 10px", fontVariantNumeric: "tabular-nums" }}>{cents.format(row.marriedTwoKids)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="calc-note" style={{ marginTop: 20 }}>
+          No kids yet? The main <a className="text-link" href="/texas-paycheck-calculator">Texas paycheck calculator</a>{" "}
+          covers regular salary and hourly pay. Paid every two weeks? See the{" "}
+          <a className="text-link" href="/biweekly/texas-paycheck-calculator">Texas biweekly paycheck calculator</a>.
+        </p>
+      </section>
+
+      <section className="seo-section text-left">
         <p className="kicker">USING THE CALCULATOR</p>
         <h2>How to Use This Texas Dependents Calculator</h2>
         <ol style={{ color: "#667a8a", lineHeight: 1.9, fontSize: 14, paddingLeft: 20 }}>
@@ -306,6 +350,10 @@ export default function TexasPaycheckCalculatorWithDependents() {
           situation below.
         </p>
         <div className="tool-links">
+          <a href="/paycheck-calculator-with-dependents">
+            <b>Paycheck Calculator With Dependents</b>
+            <span>Compare every state in one calculator →</span>
+          </a>
           <a href="/texas-paycheck-calculator">
             <b>Texas Paycheck Calculator</b>
             <span>The full Texas take-home pay tool →</span>
@@ -387,7 +435,7 @@ export default function TexasPaycheckCalculatorWithDependents() {
         </p>
         <div className="reviewer">
           <p><small>Reviewed by: Paycheck Calculator Editorial Team</small></p>
-          <p><small>Last Updated: August 2026</small></p>
+          <p><small>Last Updated: November 2026</small></p>
         </div>
       </section>
 

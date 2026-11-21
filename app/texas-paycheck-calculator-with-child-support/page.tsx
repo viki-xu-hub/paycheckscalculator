@@ -335,6 +335,10 @@ export default function TexasPaycheckCalculatorWithChildSupport() {
           cover the other common Texas paycheck situations.
         </p>
         <div className="tool-links">
+          <a href="/paycheck-calculator-with-child-support">
+            <b>Paycheck Calculator With Child Support</b>
+            <span>Compare every state in one calculator →</span>
+          </a>
           <a href="/texas-paycheck-calculator">
             <b>Texas Paycheck Calculator</b>
             <span>The full Texas take-home pay tool →</span>

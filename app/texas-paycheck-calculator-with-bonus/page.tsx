@@ -315,6 +315,10 @@ export default function TexasPaycheckCalculatorWithBonus() {
           pay, or use one of the situation calculators below.
         </p>
         <div className="tool-links">
+          <a href="/paycheck-calculator-with-bonus">
+            <b>Paycheck Calculator With Bonus</b>
+            <span>Compare every state in one calculator →</span>
+          </a>
           <a href="/texas-paycheck-calculator">
             <b>Texas Paycheck Calculator</b>
             <span>The full Texas take-home pay tool →</span>

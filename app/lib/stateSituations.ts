@@ -59,6 +59,12 @@ export type SituationState = {
     faqs: Faq[];
   };
   dependents: {
+    // Overrides for pages aimed at the state pillar's parent/family intent (Florida).
+    title?: string;
+    description?: string;
+    h1?: string;
+    intro?: string;
+    familyTable?: boolean;
     formName: string | null;
     unit: "allowances" | "exemptions";
     perDependent: number | null; // annual amount each state allowance/exemption removes from wages
@@ -355,7 +361,7 @@ export const SITUATION_STATES: SituationState[] = [
     slug: "florida",
     pillarPath: "/florida-paycheck-calculator",
     noIncomeTax: true,
-    lastModified: "2026-10-31",
+    lastModified: "2026-11-21",
     bonus: {
       supplementalRate: null,
       rateLabel: "No Florida income tax",
@@ -391,6 +397,12 @@ export const SITUATION_STATES: SituationState[] = [
       ],
     },
     dependents: {
+      title: "Florida Paycheck Calculator With Dependents & Kids (2026)",
+      description:
+        "Florida paycheck calculator for parents: take-home pay with kids and dependents for married, single or head of household filers, with the 2026 W-4 credit and no state income tax.",
+      h1: "Florida Paycheck Calculator With Dependents: Take-Home Pay for Parents",
+      intro: "The Florida paycheck calculator for parents and families: enter your salary, filing status, and the kids and other dependents you claim on your W-4 to see your take-home pay per paycheck.",
+      familyTable: true,
       formName: null,
       unit: "allowances",
       perDependent: null,

@@ -262,6 +262,11 @@ export default function California() {
           California uses Form DE 4 for state withholding elections. The estimate assumes a current Form W-4 and DE 4 situation without additional adjustments unless entered by the user.
         </p>
         <p style={{ color: "#667a8a", lineHeight: 1.7, fontSize: 14 }}>
+          Claiming children? Each dependent adds a DE 4 allowance on top of the W-4 Step 3 credit. The{" "}
+          <a className="text-link" href="/california-paycheck-calculator-with-dependents">California paycheck calculator with dependents</a>{" "}
+          shows how much each child adds to every check.
+        </p>
+        <p style={{ color: "#667a8a", lineHeight: 1.7, fontSize: 14 }}>
           Actual employer payroll calculations may differ depending on your W-4 information, DE 4 elections, benefits, and company payroll system.
         </p>
       </section>
