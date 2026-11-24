@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PaycheckCalculator from "../components/PaycheckCalculator";
 import { SiteFooter, SiteHeader } from "../components/SiteChrome";
+import StateIncomeModule from "../components/StateIncomeModule";
 import { pct, salesTaxLocations } from "../lib/salesTax";
 
 const californiaSalesTax = salesTaxLocations.filter(l => l.stateAbbr === "CA");
@@ -299,6 +300,9 @@ export default function California() {
           For California employees, the difference between gross pay and net pay is affected by federal taxes, California's progressive state income tax, SDI contributions, FICA taxes, and personal deductions.
         </p>
       </section>
+
+      {/* California income conversion */}
+      <StateIncomeModule name="California" short="CA" />
 
       {/* California Salary After Tax Examples */}
       <section className="seo-section">

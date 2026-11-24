@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PaycheckCalculator from "../components/PaycheckCalculator";
 import { SiteFooter, SiteHeader } from "../components/SiteChrome";
+import StateIncomeModule from "../components/StateIncomeModule";
 
 export const metadata: Metadata = {
   title: "New Jersey Paycheck Calculator 2026 – NJ Salary & Net Pay",
@@ -349,6 +350,9 @@ export default function NewJersey() {
           For New Jersey employees, the difference between gross pay and net pay is affected by federal taxes, New Jersey's progressive state income tax, FICA taxes, TDI and FLI contributions, and personal deductions.
         </p>
       </section>
+
+      {/* New Jersey income conversion */}
+      <StateIncomeModule name="New Jersey" short="NJ" />
 
       {/* New Jersey Salary After Tax Examples */}
       <section className="seo-section">

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PaycheckCalculator from "../components/PaycheckCalculator";
 import { SiteFooter, SiteHeader } from "../components/SiteChrome";
+import StateIncomeModule from "../components/StateIncomeModule";
 
 export const metadata: Metadata = {
   title: "New York Paycheck Calculator 2026 – NY Salary & Net Pay",
@@ -297,6 +298,9 @@ export default function NewYork() {
           For New York employees, the difference between gross pay and net pay is affected by federal taxes, New York's progressive state income tax, FICA taxes, personal deductions, and NYC resident tax when applicable.
         </p>
       </section>
+
+      {/* New York income conversion */}
+      <StateIncomeModule name="New York" short="NY" />
 
       {/* New York Salary After Tax Examples */}
       <section className="seo-section">

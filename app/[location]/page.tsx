@@ -3,6 +3,7 @@ import { locations,locationBySlug } from "../lib/locations";
 import PaycheckCalculator from "../components/PaycheckCalculator";
 import {SiteFooter,SiteHeader} from "../components/SiteChrome";
 import { StateSituationLinks } from "../components/StateSituationPages";
+import StateIncomeModule from "../components/StateIncomeModule";
 import type {SupportedState} from "../lib/payroll";
 import FrequencyPageTemplate from "../components/FrequencyPageTemplate";
 import type { FrequencyData } from "../lib/seo/types";
@@ -242,6 +243,9 @@ export default async function LocationPage({params}:{params:Promise<{location:st
     </article>
 
     </>}
+
+    {/* State income conversion — targets "<state> income calculator" and annual income variants */}
+    <StateIncomeModule name={p.fullName} short={p.short} noTax={noTax} />
 
     {/* State FAQ */}
     <div className="faq">

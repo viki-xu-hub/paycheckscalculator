@@ -18,6 +18,7 @@ export function SiteHeader() {
             <div>
               <div className="nav-group-label">By Amount</div>
               <a href="/salary">Salary After Tax</a>
+              <a href="/income-calculator">Income Calculator</a>
               <a href="/hourly-paycheck-calculator">Hourly Pay</a>
               <div className="nav-panel-divider" />
               <div className="nav-group-label">By Frequency</div>
