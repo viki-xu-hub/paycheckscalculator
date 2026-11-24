@@ -3,6 +3,9 @@
 import { useMemo, useState } from "react";
 import { withEmbed } from "./EmbedFrame";
 import { CalcShell, Grid, Headline, Note, NumField, Row, Rows, SelectField, fmt0, fmt2 } from "./CalcKit";
+import { incomeCopy } from "../content/incomeCalculator";
+
+const c = incomeCopy.calculator;
 
 /** Cents matter on an hourly rate, not on an annual salary. */
 const money = (n: number) => (n >= 1000 ? fmt0(n) : fmt2(n));
@@ -21,13 +24,13 @@ const PERIODS: Record<Exclude<Frequency, "hourly">, number> = {
 };
 
 const FREQUENCY_OPTIONS: { value: Frequency; label: string }[] = [
-  { value: "annual", label: "Per year" },
-  { value: "monthly", label: "Per month" },
-  { value: "semimonthly", label: "Per semimonthly check (24)" },
-  { value: "biweekly", label: "Per biweekly check (26)" },
-  { value: "weekly", label: "Per week" },
-  { value: "daily", label: "Per day (260 days)" },
-  { value: "hourly", label: "Per hour" },
+  { value: "annual", label: c.options.paidAnnual },
+  { value: "monthly", label: c.options.paidMonthly },
+  { value: "semimonthly", label: c.options.paidSemimonthly },
+  { value: "biweekly", label: c.options.paidBiweekly },
+  { value: "weekly", label: c.options.paidWeekly },
+  { value: "daily", label: c.options.paidDaily },
+  { value: "hourly", label: c.options.paidHourly },
 ];
 
 /**
@@ -72,41 +75,37 @@ function IncomeCalculator() {
   const hasExtras = r.overtime > 0 || r.bonus > 0;
 
   return (
-    <CalcShell eyebrow="Income Calculator" title="Convert any pay figure across every period">
+    <CalcShell eyebrow={c.eyebrow} title={c.title}>
       <Grid>
-        <NumField label="Amount" value={amount} onChange={setAmount} step={1000} />
-        <SelectField<Frequency> label="Paid" value={frequency} onChange={setFrequency} options={FREQUENCY_OPTIONS} />
-        <NumField label="Hours per week" value={hoursPerWeek} onChange={setHoursPerWeek} step={1} min={1} max={80} />
-        <NumField label="Overtime hours per week" value={overtimeHours} onChange={setOvertimeHours} step={1} max={40} />
+        <NumField label={c.fields.amount} value={amount} onChange={setAmount} step={1000} />
+        <SelectField<Frequency> label={c.fields.paid} value={frequency} onChange={setFrequency} options={FREQUENCY_OPTIONS} />
+        <NumField label={c.fields.hoursPerWeek} value={hoursPerWeek} onChange={setHoursPerWeek} step={1} min={1} max={80} />
+        <NumField label={c.fields.overtimeHours} value={overtimeHours} onChange={setOvertimeHours} step={1} max={40} />
         <SelectField<"1.5" | "2">
-          label="Overtime rate"
+          label={c.fields.overtimeRate}
           value={overtimeRate}
           onChange={setOvertimeRate}
           options={[
-            { value: "1.5", label: "Time and a half (1.5×)" },
-            { value: "2", label: "Double time (2×)" },
+            { value: "1.5", label: c.options.otTimeHalf },
+            { value: "2", label: c.options.otDouble },
           ]}
         />
-        <NumField label="Bonus per year" value={bonus} onChange={setBonus} step={500} />
+        <NumField label={c.fields.bonus} value={bonus} onChange={setBonus} step={500} />
         <SelectField<IncomeKind>
-          label="Income type"
+          label={c.fields.incomeType}
           value={kind}
           onChange={setKind}
           options={[
-            { value: "w2", label: "W-2 employee" },
-            { value: "1099", label: "1099 contractor" },
+            { value: "w2", label: c.options.w2 },
+            { value: "1099", label: c.options.contractor },
           ]}
         />
       </Grid>
 
       <Headline
-        label="Annual income before tax"
+        label={c.headline}
         value={money(r.total)}
-        note={
-          kind === "1099"
-            ? "1099 gross receipts, before business expenses and self-employment tax"
-            : "Gross wages, before federal income tax, state income tax and FICA"
-        }
+        note={kind === "1099" ? c.contractorNote : c.w2Note}
       />
 
       <Rows>
@@ -134,11 +133,10 @@ function IncomeCalculator() {
       )}
 
       <Note>
-        {kind === "1099"
-          ? "1099 income arrives with nothing withheld. Income tax and the 15.3% self-employment tax are settled on your return, so neither is subtracted from these figures. Subtract business expenses from gross receipts first to get the income shown here."
-          : "Every figure is gross pay: no federal or state income tax, Social Security, Medicare or benefit deductions are removed. For take-home pay, use the paycheck calculator for your state."}{" "}
-        {hoursPerWeek} hours a week over 52 weeks is {(hoursPerWeek * 52).toLocaleString()} hours a year; overtime adds only the hours you
-        enter, at the regular rate × {overtimeRate}.
+        {c.assumptions
+          .replace("{hoursPerWeek}", String(hoursPerWeek))
+          .replace("{weeks}", "52")
+          .replace("{multiplier}", overtimeRate)}
       </Note>
     </CalcShell>
   );
