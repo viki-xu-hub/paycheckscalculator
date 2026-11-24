@@ -3,12 +3,12 @@
 
 export const incomeCopy = {
   "meta": {
-    "title": "Income Calculator: Convert Salary and Hourly Pay",
+    "title": "2026 Income Calculator: Convert Your Wages and Salary",
     "description": "Use this income calculator to convert gross pay between hourly, weekly, biweekly, and annual periods. Includes overtime, bonuses, and W-2 or 1099 options."
   },
   "hero": {
     "eyebrow": "GROSS EARNINGS CONVERSION",
-    "h1": "Income Calculator",
+    "h1": "Income Calculator: Convert Hourly, Weekly, and Monthly Pay",
     "lede": "This tool converts gross earnings between different pay periods, such as hourly, weekly, biweekly, and annual schedules. It provides a clear view of total compensation before any deductions are applied. Users can input overtime, annual bonuses, and employment types to see how these factors change gross figures. For specific take-home pay calculations that include federal and state withholdings, please visit the dedicated state paycheck calculator pages linked below."
   },
   "calculator": {
@@ -163,12 +163,12 @@ export const incomeCopy = {
     "kicker": "STATE PAY CONVERSION",
     "h2": "Income Calculator for {state}",
     "taxed": {
-      "p1": "Estimating your annual earnings in {state} requires a look at both your gross pay and the local tax landscape. For a resident of {short}, your gross income is the total amount earned before any federal or state deductions are applied to your paycheck. This calculator provides a breakdown of those gross figures across various pay frequencies to help you plan your household budget and financial goals.",
-      "p2": "To determine your actual take-home pay in {state}, you should use a dedicated state paycheck calculator that accounts for {short} withholding rates. This tool is designed to annualize the figures from a pay stub or offer letter, providing a clear view of your total pre-tax compensation package before any mandatory or voluntary deductions are removed."
+      "p1": "When you are evaluating a job offer or planning your household budget in {state}, understanding your gross annual income is the first step toward financial clarity. This tool allows you to convert your hourly wage, weekly paycheck, or monthly earnings into a total yearly figure before any deductions are applied. While {state} residents must account for federal and state income taxes later, knowing your baseline earnings helps you compare different compensation packages and employment opportunities accurately across the region.",
+      "p2": "This calculator focuses strictly on your gross annual income to provide a clear view of your total earning power in {short}. For a detailed breakdown of your take-home pay including {state} state tax withholdings and FICA contributions, we recommend using our dedicated local paycheck tool after calculating your base salary here."
     },
     "noTax": {
-      "p1": "Workers in {state} benefit from the absence of a state-level income tax on wages and salaries. This means your gross pay in {short} is only subject to federal income tax and FICA contributions. Understanding your pre-tax income is the first step in financial planning, as it defines the total value of your labor before any federal tax liabilities or benefit premiums are deducted.",
-      "p2": "While {state} does not tax your paycheck, you must still account for federal obligations when calculating your net pay. You can use this tool to convert your hourly or weekly rate into an annual figure, then visit our {short} paycheck calculator to see how federal withholdings impact your final take-home amount for the year."
+      "p1": "Calculating your gross annual income is a critical part of financial planning for residents of {state}. Since {short} does not impose a state-level income tax, your total yearly earnings represent a larger portion of your potential take-home pay compared to many other states. You can use this calculator to transform your current hourly rate or monthly salary into a comprehensive yearly total, providing a solid foundation for your personal savings goals and monthly expense tracking.",
+      "p2": "Please note that while this tool determines your gross annual income, you are still responsible for federal income tax and payroll contributions. This specific module does not calculate net pay; it is designed to help {state} workers understand their total pre-tax compensation before considering federal obligations or benefit deductions."
     },
     "tables": {
       "salary": [
