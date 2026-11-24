@@ -63,7 +63,9 @@ export default function SalaryHubPage() {
             Paid every two weeks? The <a href="/biweekly-pay" style={{ color: "var(--blue)" }}>biweekly pay chart</a> shows what each check looks like before and after taxes.
           </p>
           <p style={{ color: "#5f7485", fontSize: 14, lineHeight: 1.75, marginTop: 10 }}>
-            Need a figure for a loan or rental application? <a href="/blog/how-to-calculate-annual-income" style={{ color: "var(--blue)" }}>How to calculate annual income</a> covers part-time hours, overtime, partial years and several jobs.
+            <p style={{ color: "#647789", maxWidth: 620, margin: "12px auto 0", lineHeight: 1.6, fontSize: 15 }}>Converting an hourly rate, a weekly check or a bonus into an annual figure? The <a href="/income-calculator" style={{ color: "var(--blue)" }}>income calculator</a> does the gross conversion without applying tax.</p>
+
+          Need a figure for a loan or rental application? <a href="/blog/how-to-calculate-annual-income" style={{ color: "var(--blue)" }}>How to calculate annual income</a> covers part-time hours, overtime, partial years and several jobs.
           </p>
         </div>
       </div>

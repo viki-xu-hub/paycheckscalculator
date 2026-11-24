@@ -15,6 +15,7 @@ const CORE_INDEXABLE_PATHS = [
   "/semimonthly-paycheck-calculator",
   "/monthly-paycheck-calculator",
   "/hourly-paycheck-calculator",
+  "/income-calculator",
   "/net-pay-calculator",
   "/hourly-wage-calculator",
   "/salary",

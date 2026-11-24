@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PaycheckCalculator from "../components/PaycheckCalculator";
 import { SiteFooter, SiteHeader } from "../components/SiteChrome";
+import StateIncomeModule from "../components/StateIncomeModule";
 import { StateSituationLinks } from "../components/StateSituationPages";
 
 export const metadata: Metadata = {
@@ -297,6 +298,9 @@ export default function Illinois() {
           For Illinois employees, the difference between gross pay and net pay is affected by federal taxes, Illinois's 4.95% flat income tax, FICA taxes, and personal deductions. The flat tax rate makes Illinois withholding relatively predictable compared with progressive-rate states.
         </p>
       </section>
+
+      {/* Illinois income conversion */}
+      <StateIncomeModule name="Illinois" short="IL" />
 
       {/* Illinois Salary After Tax Examples */}
       <section className="seo-section">

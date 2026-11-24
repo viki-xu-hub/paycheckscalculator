@@ -3,6 +3,7 @@ import { locations,locationBySlug } from "../lib/locations";
 import PaycheckCalculator from "../components/PaycheckCalculator";
 import {SiteFooter,SiteHeader} from "../components/SiteChrome";
 import { StateSituationLinks } from "../components/StateSituationPages";
+import StateIncomeModule from "../components/StateIncomeModule";
 import {calculatePaycheck,money,type SupportedState} from "../lib/payroll";
 import FrequencyPageTemplate from "../components/FrequencyPageTemplate";
 import type { FrequencyData } from "../lib/seo/types";
@@ -11,6 +12,12 @@ import type { Metadata } from "next";
 import { frequencyMeta } from "../lib/seo/meta";
 import editorialRaw from "../data/state-editorial.json";
 import { pct, salesTaxLocations } from "../lib/salesTax";
+
+// The income-conversion module only ships on the ten highest-traffic state pages (the six with
+// dedicated pages — TX, CA, NY, FL, IL, NJ — plus the four below). Adding a code here publishes
+// the module on that state's page; keeping the set small avoids shipping the same tables and
+// paragraphs across all 51 state pages.
+const INCOME_MODULE_STATES = new Set(["PA", "GA", "OH", "WA"]);
 
 // Per-state editorial copy (intro, tax summary, sections, FAQs) written for each state individually;
 // see scripts/merge-state-editorial.mjs. States without an entry fall back to the shared template text.
@@ -247,6 +254,11 @@ export default async function LocationPage({params}:{params:Promise<{location:st
     </article>
 
     </>}
+
+    {/* State income conversion for "<state> income calculator" queries */}
+    {INCOME_MODULE_STATES.has(p.short) && (
+      <StateIncomeModule name={p.fullName} short={p.short} noTax={noTax} />
+    )}
 
     {/* State FAQ */}
     <div className="faq" id="faq">

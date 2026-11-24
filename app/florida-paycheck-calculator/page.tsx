@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PaycheckCalculator from "../components/PaycheckCalculator";
 import { SiteFooter, SiteHeader } from "../components/SiteChrome";
+import StateIncomeModule from "../components/StateIncomeModule";
 import { StateSituationLinks } from "../components/StateSituationPages";
 
 export const metadata: Metadata = {
@@ -294,6 +295,9 @@ export default function Florida() {
           For Florida employees, the difference between gross pay and net pay is mainly affected by federal taxes, FICA taxes, and personal deductions because Florida does not collect state income tax on wages.
         </p>
       </section>
+
+      {/* Florida income conversion */}
+      <StateIncomeModule name="Florida" short="FL" noTax />
 
       {/* Florida Salary After Tax Examples */}
       <section className="seo-section">

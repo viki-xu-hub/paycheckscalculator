@@ -229,6 +229,7 @@ export default function YtdCalculatorPage() {
           <ul className="checklist">
             <li><a href="/">Paycheck Calculator — take-home pay by state</a></li>
             <li><a href="/what-is-annual-income">What Is Annual Income?</a></li>
+            <li><a href="/income-calculator">Income Calculator — convert hourly, weekly and annual pay</a></li>
             <li><a href="/post-tax-deductions">Pre-Tax vs Post-Tax Deductions</a></li>
             <li><a href="/overtime-calculator">Overtime Calculator</a></li>
           </ul>
