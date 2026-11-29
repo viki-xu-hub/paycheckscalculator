@@ -31,6 +31,8 @@ const CORE_INDEXABLE_PATHS = [
   "/blog",
   "/sales-tax",
   "/sales-tax/reverse",
+  "/sales-tax/rate-lookup",
+  "/california-sales-tax-rates",
   "/ohio-sales-tax-calculator",
   "/w4v-form",
   "/tax-write-off",

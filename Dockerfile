@@ -1,13 +1,13 @@
 # AnySites uses this file instead of generating a Dockerfile. The generated image
 # is node:20-alpine, but package.json requires Node >= 22.13.
-FROM node:22-alpine AS build
+FROM public.ecr.aws/docker/library/node:22-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY . .
 RUN npm run build
 
-FROM node:22-alpine AS run
+FROM public.ecr.aws/docker/library/node:22-alpine AS run
 WORKDIR /app
 ENV NODE_ENV=production
 ENV HOSTNAME=0.0.0.0

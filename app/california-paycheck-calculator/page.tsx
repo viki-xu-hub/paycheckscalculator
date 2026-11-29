@@ -3,8 +3,23 @@ import PaycheckCalculator from "../components/PaycheckCalculator";
 import { SiteFooter, SiteHeader } from "../components/SiteChrome";
 import { StateSituationLinks } from "../components/StateSituationPages";
 import StateIncomeModule from "../components/StateIncomeModule";
-import { pct, salesTaxLocations } from "../lib/salesTax";
+import { pct, salesTaxBySlug, salesTaxLocations, stateSalesTaxOverview } from "../lib/salesTax";
 
+/**
+ * Four city pages, chosen for geography rather than volume: the Los Angeles and
+ * Orange County anchors plus the two neighbouring city pages that sit closest to
+ * page one. Fifteen links on one page spread authority thin; five links give each
+ * page roughly three times the weight. Every other city stays one click away on
+ * /sales-tax, which is linked at the end of this block.
+ */
+const FEATURED_CA_SALES_TAX = [
+  "los-angeles-ca",
+  "orange-county-ca",
+  "costa-mesa-ca",
+  "torrance-ca",
+] as const;
+
+const featuredCASalesTax = FEATURED_CA_SALES_TAX.map(slug => salesTaxBySlug[slug]);
 const californiaSalesTax = salesTaxLocations.filter(l => l.stateAbbr === "CA");
 
 export const metadata: Metadata = {
@@ -126,12 +141,12 @@ export default function California() {
   };
 
   return (
-    <main>
+    <>
+      <SiteHeader />
+      <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webAppSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }} />
-
-      <SiteHeader />
 
       {/* Hero */}
       <section className="hero">
@@ -183,7 +198,7 @@ export default function California() {
           <li>Other payroll adjustments</li>
         </ul>
         <p className="calc-note" style={{ marginTop: 20 }}>
-          The calculator is designed to help California employees understand the difference between gross pay and actual take-home pay, accounting for the state's progressive income tax brackets and SDI contributions.
+          The calculator is designed to help California employees understand the difference between gross pay and actual take-home pay, accounting for the state&apos;s progressive income tax brackets and SDI contributions.
         </p>
       </section>
 
@@ -207,7 +222,7 @@ export default function California() {
           <li>Retirement contributions</li>
         </ul>
         <p style={{ marginTop: 16, color: "#667a8a", lineHeight: 1.7, fontSize: 14 }}>
-          California's progressive income tax means higher earners pay a larger percentage of their income in state taxes. Combined with SDI contributions, California employees typically see more withheld from their paycheck compared with employees in no-income-tax states.
+          California&apos;s progressive income tax means higher earners pay a larger percentage of their income in state taxes. Combined with SDI contributions, California employees typically see more withheld from their paycheck compared with employees in no-income-tax states.
         </p>
       </section>
 
@@ -305,7 +320,7 @@ export default function California() {
           <strong>Net pay</strong>, also called <strong>take-home pay</strong>, is the amount remaining after required taxes and payroll deductions are removed.
         </p>
         <p style={{ color: "#667a8a", lineHeight: 1.7, fontSize: 14 }}>
-          For California employees, the difference between gross pay and net pay is affected by federal taxes, California's progressive state income tax, SDI contributions, FICA taxes, and personal deductions.
+          For California employees, the difference between gross pay and net pay is affected by federal taxes, California&apos;s progressive state income tax, SDI contributions, FICA taxes, and personal deductions.
         </p>
       </section>
 
@@ -376,17 +391,22 @@ export default function California() {
         <h2>California Sales Tax by City and County</h2>
         <p>
           Your paycheck covers what you spend, and sales tax across California runs from the{" "}
-          {pct(californiaSalesTax[0].stateBase)} statewide base up to{" "}
-          {pct(Math.max(...californiaSalesTax.map(l => l.rate)))} once district taxes are added. Look up the rate
-          where you shop:
+          {pct(featuredCASalesTax[0].stateBase)} statewide base up to{" "}
+          {pct(Math.max(...californiaSalesTax.map(l => l.rate)))} once district taxes are added. These four pages
+          cover the Los Angeles and Orange County metros, where the city rate most often differs from the county
+          figure:
         </p>
         <div className="tool-links">
-          {californiaSalesTax.map(l => (
+          {featuredCASalesTax.map(l => (
             <a key={l.slug} href={`/sales-tax/${l.slug}`}>
               <b>{l.name} sales tax</b>
               <span>{pct(l.rate)} →</span>
             </a>
           ))}
+          <a href={stateSalesTaxOverview.CA.href}>
+            <b>See all California city rates</b>
+            <span>All {stateSalesTaxOverview.CA.count} city and county pages in one table →</span>
+          </a>
         </div>
       </section>
 
@@ -522,7 +542,8 @@ export default function California() {
         <p>For specific tax advice, consult a qualified tax professional.</p>
       </section>
 
+      </main>
       <SiteFooter />
-    </main>
+    </>
   );
 }

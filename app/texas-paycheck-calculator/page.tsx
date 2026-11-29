@@ -439,6 +439,18 @@ export default function Texas() {
             <b>Austin Sales Tax Rate</b>
             <span>{pct(salesTaxBySlug["austin-tx"].rate)} Austin, TX sales tax calculator →</span>
           </a>
+          <a href="/sales-tax/houston-tx">
+            <b>Houston Sales Tax Rate</b>
+            <span>{pct(salesTaxBySlug["houston-tx"].rate)} Houston, TX sales tax calculator →</span>
+          </a>
+          <a href="/sales-tax/dallas-tx">
+            <b>Dallas Sales Tax Rate</b>
+            <span>{pct(salesTaxBySlug["dallas-tx"].rate)} Dallas, TX sales tax calculator →</span>
+          </a>
+          <a href="/sales-tax/san-antonio-tx">
+            <b>San Antonio Sales Tax Rate</b>
+            <span>{pct(salesTaxBySlug["san-antonio-tx"].rate)} San Antonio, TX sales tax calculator →</span>
+          </a>
         </div>
       </section>
 

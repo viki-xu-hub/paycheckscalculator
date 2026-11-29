@@ -23,7 +23,7 @@
    "notes": [
     "Los Angeles County raised its countywide rate to 9.750% when Measure A replaced the earlier Measure H district tax.",
     "The City of Los Angeles adds no separate city district tax on top of the county rate, so the city and countywide figures match.",
-    "Neighbouring cities in the same county can still be higher \u2014 several have passed their own district taxes."
+    "Neighbouring cities in the same county can still be higher — several have passed their own district taxes."
    ],
    "nearby": [
     {
@@ -67,7 +67,113 @@
      "rate": 10.75
     }
    ],
-   "district": 2.5
+   "district": 2.5,
+   "components": [
+    {
+     "label": "California statewide base rate",
+     "rate": 7.25
+    },
+    {
+     "label": "Los Angeles County district taxes",
+     "rate": 2.5
+    },
+    {
+     "label": "City of Los Angeles district tax",
+     "rate": 0
+    }
+   ],
+   "spotlight": [
+    "san-bernardino-county-ca",
+    "riverside-county-ca"
+   ]
+  },
+  {
+   "slug": "los-angeles-county-ca",
+   "name": "Los Angeles County",
+   "short": "Los Angeles County",
+   "kind": "county",
+   "state": "California",
+   "stateAbbr": "CA",
+   "rate": 9.75,
+   "stateBase": 7.25,
+   "district": 2.5,
+   "county": "Los Angeles County",
+   "countyRate": 9.75,
+   "effective": "July 1, 2026",
+   "lead": "Los Angeles County sets a 9.750% baseline for its 88 cities, but the city you deliver to — not the county line — decides whether you pay more.",
+   "notes": [
+    "The countywide rate is 9.750%, built on California's 7.250% statewide base plus 2.500% of district taxes.",
+    "The City of Los Angeles charges exactly the county figure; several other cities in the county add their own district taxes on top.",
+    "Rates are set by delivery address, so two addresses a few miles apart can carry different combined rates."
+   ],
+   "nearby": [],
+   "cities": [
+    {
+     "name": "Compton",
+     "rate": 10.75
+    },
+    {
+     "name": "Culver City",
+     "rate": 10.75
+    },
+    {
+     "name": "Santa Monica",
+     "rate": 10.75
+    },
+    {
+     "name": "Burbank",
+     "rate": 10.5
+    },
+    {
+     "name": "Glendale",
+     "rate": 10.5
+    },
+    {
+     "name": "Long Beach",
+     "rate": 10.5
+    },
+    {
+     "name": "Pasadena",
+     "rate": 10.5
+    },
+    {
+     "name": "Inglewood",
+     "rate": 10.25
+    },
+    {
+     "name": "Torrance",
+     "rate": 10.25
+    },
+    {
+     "name": "Beverly Hills",
+     "rate": 9.75
+    },
+    {
+     "name": "Los Angeles",
+     "rate": 9.75
+    }
+   ],
+   "src": {
+    "agency": "California Department of Tax and Fee Administration (CDTFA)",
+    "agencyShort": "CDTFA",
+    "agencyUrl": "https://cdtfa.ca.gov/taxes-and-fees/rates.aspx",
+    "table": "California City and County Sales and Use Tax Rates"
+   },
+   "launchedAt": "2026-11-29",
+   "components": [
+    {
+     "label": "California statewide base rate",
+     "rate": 7.25
+    },
+    {
+     "label": "Los Angeles County district taxes",
+     "rate": 2.5
+    },
+    {
+     "label": "Unincorporated area city taxes",
+     "rate": 0
+    }
+   ]
   },
   {
    "slug": "san-jose-ca",
@@ -76,7 +182,7 @@
    "kind": "city",
    "state": "California",
    "stateAbbr": "CA",
-   "rate": 10.0,
+   "rate": 10,
    "stateBase": 7.25,
    "county": "Santa Clara County",
    "countyRate": 9.75,
@@ -116,7 +222,7 @@
     },
     {
      "name": "Milpitas",
-     "rate": 10.0
+     "rate": 10
     },
     {
      "name": "Campbell",
@@ -135,7 +241,10 @@
      "rate": 9.875
     }
    ],
-   "district": 2.75
+   "district": 2.75,
+   "spotlight": [
+    "alameda-county-ca"
+   ]
   },
   {
    "slug": "orange-county-ca",
@@ -158,7 +267,7 @@
    "lead": "Most of Orange County sits at the countywide 7.750% rate, but seven cities have added district taxes that push them higher.",
    "notes": [
     "7.750% is the rate in unincorporated Orange County and in the majority of its 34 cities.",
-    "Four cities \u2014 Los Alamitos, Santa Ana, Seal Beach and Westminster \u2014 reach 9.250%, a full 1.500% above the county baseline.",
+    "Four cities — Los Alamitos, Santa Ana, Seal Beach and Westminster — reach 9.250%, a full 1.500% above the county baseline.",
     "Because district taxes are set city by city, the correct rate depends on the delivery address, not on the county alone."
    ],
    "cities": [
@@ -300,7 +409,26 @@
     }
    ],
    "nearby": [],
-   "district": 0.5
+   "district": 0.5,
+   "components": [
+    {
+     "label": "California statewide base rate",
+     "rate": 7.25
+    },
+    {
+     "label": "Orange County district taxes",
+     "rate": 0.5
+    },
+    {
+     "label": "Unincorporated area city taxes",
+     "rate": 0
+    }
+   ],
+   "spotlight": [
+    "anaheim-ca",
+    "costa-mesa-ca",
+    "los-angeles-ca"
+   ]
   },
   {
    "slug": "sacramento-ca",
@@ -360,7 +488,10 @@
      "rate": 9.25
     }
    ],
-   "district": 1.5
+   "district": 1.5,
+   "spotlight": [
+    "alameda-county-ca"
+   ]
   },
   {
    "slug": "anaheim-ca",
@@ -384,7 +515,7 @@
    "notes": [
     "Anaheim has not adopted a city district tax, so it matches the 7.750% Orange County baseline.",
     "Anaheim is meaningfully cheaper than nearby Santa Ana and Westminster, both at 9.250%.",
-    "The Anaheim Resort district \u2014 Disneyland, the convention centre and surrounding hotels \u2014 is inside the city limits and uses the same 7.750% rate."
+    "The Anaheim Resort district — Disneyland, the convention centre and surrounding hotels — is inside the city limits and uses the same 7.750% rate."
    ],
    "nearby": [
     {
@@ -451,7 +582,7 @@
    "lead": "San Francisco is a combined city and county, so a single rate applies everywhere inside the city.",
    "notes": [
     "San Francisco is both a city and a county, so there is no separate unincorporated county rate.",
-    "The rate has moved several times in recent years as district taxes were added and expired \u2014 always check the effective date on any figure you find.",
+    "The rate has moved several times in recent years as district taxes were added and expired — always check the effective date on any figure you find.",
     "Neighbouring San Mateo and Alameda county cities are frequently higher than San Francisco itself."
    ],
    "nearby": [
@@ -488,7 +619,10 @@
      "rate": 9.375
     }
    ],
-   "district": 1.375
+   "district": 1.375,
+   "spotlight": [
+    "alameda-county-ca"
+   ]
   },
   {
    "slug": "costa-mesa-ca",
@@ -548,7 +682,26 @@
      "rate": 9.25
     }
    ],
-   "district": 0.5
+   "district": 0.5,
+   "components": [
+    {
+     "label": "California statewide base rate",
+     "rate": 7.25
+    },
+    {
+     "label": "Orange County district taxes",
+     "rate": 0.5
+    },
+    {
+     "label": "City of Costa Mesa district tax",
+     "rate": 0
+    }
+   ],
+   "spotlight": [
+    "anaheim-ca",
+    "orange-county-ca",
+    "los-angeles-ca"
+   ]
   },
   {
    "slug": "austin-tx",
@@ -565,7 +718,7 @@
     "agency": "Texas Comptroller of Public Accounts",
     "agencyShort": "Texas Comptroller",
     "agencyUrl": "https://comptroller.texas.gov/taxes/sales/docs/city-rates.pdf",
-    "table": "Texas Sales and Use Tax Rates \u2014 city rate table"
+    "table": "Texas Sales and Use Tax Rates — city rate table"
    },
    "effective": "2026 city rate table",
    "lead": "Austin charges 8.25%, the maximum combined rate any Texas city is allowed to levy.",
@@ -576,11 +729,11 @@
     },
     {
      "label": "City of Austin",
-     "rate": 1.0
+     "rate": 1
     },
     {
      "label": "Austin MTA (Capital Metro)",
-     "rate": 1.0
+     "rate": 1
     }
    ],
    "notes": [
@@ -630,7 +783,12 @@
      "rate": 8.25
     }
    ],
-   "district": 2.0
+   "district": 2,
+   "spotlight": [
+    "houston-tx",
+    "dallas-tx",
+    "san-antonio-tx"
+   ]
   },
   {
    "slug": "san-diego-ca",
@@ -686,6 +844,10 @@
      "name": "Vista",
      "rate": 8.25
     }
+   ],
+   "spotlight": [
+    "riverside-county-ca",
+    "san-bernardino-county-ca"
    ]
   },
   {
@@ -801,7 +963,7 @@
    "stateAbbr": "CA",
    "rate": 10.25,
    "stateBase": 7.25,
-   "district": 3.0,
+   "district": 3,
    "county": "Los Angeles County",
    "countyRate": 9.75,
    "effective": "July 1, 2026",
@@ -842,6 +1004,25 @@
      "name": "Palos Verdes Estates",
      "rate": 9.75
     }
+   ],
+   "components": [
+    {
+     "label": "California statewide base rate",
+     "rate": 7.25
+    },
+    {
+     "label": "Los Angeles County district taxes",
+     "rate": 2.5
+    },
+    {
+     "label": "City of Torrance district tax",
+     "rate": 0.5
+    }
+   ],
+   "spotlight": [
+    "los-angeles-ca",
+    "long-beach-ca",
+    "pasadena-ca"
    ]
   },
   {
@@ -961,7 +1142,7 @@
    "stateAbbr": "CA",
    "rate": 7.25,
    "stateBase": 7.25,
-   "district": 0.0,
+   "district": 0,
    "county": "Ventura County",
    "countyRate": 7.25,
    "effective": "July 1, 2026",
@@ -1015,6 +1196,25 @@
      "name": "Thousand Oaks",
      "rate": 7.25
     }
+   ],
+   "components": [
+    {
+     "label": "California statewide base rate",
+     "rate": 7.25
+    },
+    {
+     "label": "Ventura County district taxes",
+     "rate": 0
+    },
+    {
+     "label": "Unincorporated area city taxes",
+     "rate": 0
+    }
+   ],
+   "spotlight": [
+    "los-angeles-county-ca",
+    "orange-county-ca",
+    "santa-clara-county-ca"
    ]
   },
   {
@@ -1046,11 +1246,11 @@
     },
     {
      "name": "Milpitas",
-     "rate": 10.0
+     "rate": 10
     },
     {
      "name": "San Jose",
-     "rate": 10.0
+     "rate": 10
     },
     {
      "name": "Los Gatos",
@@ -1100,6 +1300,435 @@
      "name": "Sunnyvale",
      "rate": 9.75
     }
+   ]
+  },
+  {
+   "slug": "san-bernardino-county-ca",
+   "name": "San Bernardino County",
+   "short": "San Bernardino County",
+   "kind": "county",
+   "state": "California",
+   "stateAbbr": "CA",
+   "rate": 7.75,
+   "stateBase": 7.25,
+   "district": 0.5,
+   "county": "San Bernardino County",
+   "countyRate": 7.75,
+   "effective": "July 1, 2026",
+   "lead": "San Bernardino County sets a 7.750% baseline; city district taxes move San Bernardino to 8.750% and some cities to 10.250%.",
+   "notes": [
+    "The countywide rate is 7.750%: California's 7.250% base plus 0.500% of countywide district taxes.",
+    "The City of San Bernardino adds a 1.000% city district tax, taking it to 8.750%.",
+    "Less urban county addresses often stay at 7.750%; always check the delivery address rather than the county line."
+   ],
+   "nearby": [],
+   "cities": [
+    {
+     "name": "San Bernardino",
+     "rate": 8.75
+    },
+    {
+     "name": "Rialto",
+     "rate": 7.75
+    },
+    {
+     "name": "Needles",
+     "rate": 7.75
+    }
+   ],
+   "components": [
+    {
+     "label": "California statewide base rate",
+     "rate": 7.25
+    },
+    {
+     "label": "San Bernardino County district taxes",
+     "rate": 0.5
+    },
+    {
+     "label": "Unincorporated area city taxes",
+     "rate": 0
+    }
+   ],
+   "src": {
+    "agency": "California Department of Tax and Fee Administration (CDTFA)",
+    "agencyShort": "CDTFA",
+    "agencyUrl": "https://cdtfa.ca.gov/taxes-and-fees/rates.aspx",
+    "table": "California City and County Sales and Use Tax Rates"
+   },
+   "launchedAt": "2026-11-29"
+  },
+  {
+   "slug": "alameda-county-ca",
+   "name": "Alameda County",
+   "short": "Alameda County",
+   "kind": "county",
+   "state": "California",
+   "stateAbbr": "CA",
+   "rate": 10.25,
+   "stateBase": 7.25,
+   "district": 3,
+   "county": "Alameda County",
+   "countyRate": 10.25,
+   "effective": "July 1, 2026",
+   "lead": "Alameda County starts at 10.250%; Oakland, San Leandro and Newark add a city district tax to reach 10.750%.",
+   "notes": [
+    "The unincorporated county baseline is 10.250%: 7.250% state plus 3.000% of countywide district taxes.",
+    "Cities with their own 0.500% district tax — Oakland, San Leandro and Newark — charge 10.750%.",
+    "Pleasanton and Piedmont stay at the 10.250% baseline, so the city name on the delivery address matters."
+   ],
+   "nearby": [],
+   "cities": [
+    {
+     "name": "Oakland",
+     "rate": 10.75
+    },
+    {
+     "name": "San Leandro",
+     "rate": 10.75
+    },
+    {
+     "name": "Newark",
+     "rate": 10.75
+    },
+    {
+     "name": "Pleasanton",
+     "rate": 10.25
+    },
+    {
+     "name": "Piedmont",
+     "rate": 10.25
+    }
+   ],
+   "components": [
+    {
+     "label": "California statewide base rate",
+     "rate": 7.25
+    },
+    {
+     "label": "Alameda County district taxes",
+     "rate": 3
+    },
+    {
+     "label": "Unincorporated area city taxes",
+     "rate": 0
+    }
+   ],
+   "src": {
+    "agency": "California Department of Tax and Fee Administration (CDTFA)",
+    "agencyShort": "CDTFA",
+    "agencyUrl": "https://cdtfa.ca.gov/taxes-and-fees/rates.aspx",
+    "table": "California City and County Sales and Use Tax Rates"
+   },
+   "launchedAt": "2026-11-29"
+  },
+  {
+   "slug": "riverside-county-ca",
+   "name": "Riverside County",
+   "short": "Riverside County",
+   "kind": "county",
+   "state": "California",
+   "stateAbbr": "CA",
+   "rate": 7.75,
+   "stateBase": 7.25,
+   "district": 0.5,
+   "county": "Riverside County",
+   "countyRate": 7.75,
+   "effective": "July 1, 2026",
+   "lead": "Riverside County's 7.750% baseline is a full point below the City of Riverside, which adds a 1.000% city district tax.",
+   "notes": [
+    "The countywide baseline is 7.750%: 7.250% state plus 0.500% of countywide district taxes.",
+    "The City of Riverside adds 1.000%, taking the combined rate to 8.750%.",
+    "Most southwest and Coachella Valley cities also sit at 8.750%; some add more, up to 9.250%."
+   ],
+   "nearby": [],
+   "cities": [
+    {
+     "name": "Riverside",
+     "rate": 8.75
+    },
+    {
+     "name": "Corona",
+     "rate": 8.75
+    },
+    {
+     "name": "Moreno Valley",
+     "rate": 8.75
+    },
+    {
+     "name": "Temecula",
+     "rate": 8.75
+    },
+    {
+     "name": "Murrieta",
+     "rate": 8.75
+    },
+    {
+     "name": "Hemet",
+     "rate": 8.75
+    },
+    {
+     "name": "Palm Springs",
+     "rate": 8.75
+    }
+   ],
+   "components": [
+    {
+     "label": "California statewide base rate",
+     "rate": 7.25
+    },
+    {
+     "label": "Riverside County district taxes",
+     "rate": 0.5
+    },
+    {
+     "label": "Unincorporated area city taxes",
+     "rate": 0
+    }
+   ],
+   "src": {
+    "agency": "California Department of Tax and Fee Administration (CDTFA)",
+    "agencyShort": "CDTFA",
+    "agencyUrl": "https://cdtfa.ca.gov/taxes-and-fees/rates.aspx",
+    "table": "California City and County Sales and Use Tax Rates"
+   },
+   "launchedAt": "2026-11-29"
+  },
+  {
+   "slug": "houston-tx",
+   "name": "Houston",
+   "short": "Houston",
+   "kind": "city",
+   "state": "Texas",
+   "stateAbbr": "TX",
+   "rate": 8.25,
+   "stateBase": 6.25,
+   "district": 2,
+   "county": "Harris County",
+   "countyRate": 0,
+   "effective": "2026 city rate table",
+   "lead": "Houston charges 8.250%, the maximum Texas allows: 6.250% state, 1.000% city and 1.000% METRO.",
+   "notes": [
+    "Texas caps local sales tax at 2.000% on top of the 6.250% state rate, so 8.250% is the legal ceiling.",
+    "Houston reaches the cap with a 1.000% city tax and a 1.000% Metropolitan Transit Authority tax.",
+    "Harris County does not add a county sales tax, so the city and transit pieces are the whole local add-on."
+   ],
+   "nearby": [
+    {
+     "name": "Austin",
+     "rate": 8.25
+    },
+    {
+     "name": "Dallas",
+     "rate": 8.25
+    },
+    {
+     "name": "San Antonio",
+     "rate": 8.25
+    },
+    {
+     "name": "Fort Worth",
+     "rate": 8.25
+    },
+    {
+     "name": "El Paso",
+     "rate": 8.25
+    },
+    {
+     "name": "Arlington",
+     "rate": 8.25
+    },
+    {
+     "name": "Corpus Christi",
+     "rate": 8.25
+    },
+    {
+     "name": "Plano",
+     "rate": 8.25
+    }
+   ],
+   "components": [
+    {
+     "label": "Texas state sales and use tax",
+     "rate": 6.25
+    },
+    {
+     "label": "City of Houston",
+     "rate": 1
+    },
+    {
+     "label": "Metropolitan Transit Authority",
+     "rate": 1
+    }
+   ],
+   "src": {
+    "agency": "Texas Comptroller of Public Accounts",
+    "agencyShort": "Texas Comptroller",
+    "agencyUrl": "https://comptroller.texas.gov/taxes/sales/docs/city-rates.pdf",
+    "table": "Texas Sales and Use Tax Rates — city rate table"
+   },
+   "launchedAt": "2026-11-29",
+   "spotlight": [
+    "dallas-tx",
+    "san-antonio-tx"
+   ]
+  },
+  {
+   "slug": "dallas-tx",
+   "name": "Dallas",
+   "short": "Dallas",
+   "kind": "city",
+   "state": "Texas",
+   "stateAbbr": "TX",
+   "rate": 8.25,
+   "stateBase": 6.25,
+   "district": 2,
+   "county": "Dallas County",
+   "countyRate": 0,
+   "effective": "2026 city rate table",
+   "lead": "Dallas charges 8.250%: 6.250% Texas state, 1.000% City of Dallas and 1.000% DART.",
+   "notes": [
+    "Texas caps local sales tax at 2.000%, so Dallas sits at the 8.250% ceiling.",
+    "The local 2.000% is split between a 1.000% city tax and a 1.000% Dallas Area Rapid Transit tax.",
+    "Dallas County adds no county sales tax; addresses in other cities in the county may still differ."
+   ],
+   "nearby": [
+    {
+     "name": "Fort Worth",
+     "rate": 8.25
+    },
+    {
+     "name": "Austin",
+     "rate": 8.25
+    },
+    {
+     "name": "San Antonio",
+     "rate": 8.25
+    },
+    {
+     "name": "Houston",
+     "rate": 8.25
+    },
+    {
+     "name": "Arlington",
+     "rate": 8.25
+    },
+    {
+     "name": "Plano",
+     "rate": 8.25
+    },
+    {
+     "name": "Irving",
+     "rate": 8.25
+    },
+    {
+     "name": "Garland",
+     "rate": 8.25
+    }
+   ],
+   "components": [
+    {
+     "label": "Texas state sales and use tax",
+     "rate": 6.25
+    },
+    {
+     "label": "City of Dallas",
+     "rate": 1
+    },
+    {
+     "label": "Dallas Area Rapid Transit",
+     "rate": 1
+    }
+   ],
+   "src": {
+    "agency": "Texas Comptroller of Public Accounts",
+    "agencyShort": "Texas Comptroller",
+    "agencyUrl": "https://comptroller.texas.gov/taxes/sales/docs/city-rates.pdf",
+    "table": "Texas Sales and Use Tax Rates — city rate table"
+   },
+   "launchedAt": "2026-11-29",
+   "spotlight": [
+    "houston-tx",
+    "san-antonio-tx"
+   ]
+  },
+  {
+   "slug": "san-antonio-tx",
+   "name": "San Antonio",
+   "short": "San Antonio",
+   "kind": "city",
+   "state": "Texas",
+   "stateAbbr": "TX",
+   "rate": 8.25,
+   "stateBase": 6.25,
+   "district": 2,
+   "county": "Bexar County",
+   "countyRate": 0,
+   "effective": "2026 city rate table",
+   "lead": "San Antonio charges 8.250%: 6.250% state, 1.125% city and 0.875% VIA transit and special districts.",
+   "notes": [
+    "Texas caps local sales tax at 2.000%, and San Antonio uses the full amount.",
+    "The local piece is 1.125% city plus 0.875% for VIA Metropolitan Transit and related special districts.",
+    "Bexar County adds no county sales tax; some Bexar County cities and districts charge less than 8.250%."
+   ],
+   "nearby": [
+    {
+     "name": "Austin",
+     "rate": 8.25
+    },
+    {
+     "name": "Houston",
+     "rate": 8.25
+    },
+    {
+     "name": "Dallas",
+     "rate": 8.25
+    },
+    {
+     "name": "Fort Worth",
+     "rate": 8.25
+    },
+    {
+     "name": "El Paso",
+     "rate": 8.25
+    },
+    {
+     "name": "Corpus Christi",
+     "rate": 8.25
+    },
+    {
+     "name": "Laredo",
+     "rate": 8.25
+    },
+    {
+     "name": "Lubbock",
+     "rate": 8.25
+    }
+   ],
+   "components": [
+    {
+     "label": "Texas state sales and use tax",
+     "rate": 6.25
+    },
+    {
+     "label": "City of San Antonio",
+     "rate": 1.125
+    },
+    {
+     "label": "VIA and special districts",
+     "rate": 0.875
+    }
+   ],
+   "src": {
+    "agency": "Texas Comptroller of Public Accounts",
+    "agencyShort": "Texas Comptroller",
+    "agencyUrl": "https://comptroller.texas.gov/taxes/sales/docs/city-rates.pdf",
+    "table": "Texas Sales and Use Tax Rates — city rate table"
+   },
+   "launchedAt": "2026-11-29",
+   "spotlight": [
+    "houston-tx",
+    "dallas-tx"
    ]
   }
  ]

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import SalesTaxCalculator from "../../components/SalesTaxCalculator";
 import { SiteFooter, SiteHeader } from "../../components/SiteChrome";
 import {
+  countyHref,
   countyPageFor,
   pct,
   relatedSalesTaxLocations,
@@ -11,6 +12,7 @@ import {
   salesTaxPageFor,
   salesTaxUrl,
   statePaycheckPage,
+  stateSalesTaxOverview,
 } from "../../lib/salesTax";
 import editorialRaw from "../../data/sales-tax-editorial.json";
 
@@ -42,7 +44,9 @@ export async function generateMetadata({ params }: { params: Promise<{ location:
   const p = salesTaxBySlug[location];
   const ed = editorial[location];
   if (!p) return {};
-  const title = `${p.name} Sales Tax ${YEAR} — ${pct(p.rate)} Rate & Calculator`;
+  const title = p.slug === "orange-county-ca"
+    ? `Orange County Sales Tax 2026: ${pct(p.rate)} Rate by City`
+    : `${p.name} Sales Tax ${YEAR} — ${pct(p.rate)} Rate & Calculator`;
   // Hand-written per location, kept in the 120-160 character range.
   const description = ed?.metaDescription
     ?? `${p.name}, ${p.stateAbbr} sales tax is ${pct(p.rate)} as of ${p.effective}.`;
@@ -65,6 +69,14 @@ export default async function SalesTaxLocationPage({ params }: { params: Promise
   const faqs = ed?.faqs ?? [];
   const parent = countyPageFor(p);
   const paycheck = statePaycheckPage[p.stateAbbr];
+  const overview = stateSalesTaxOverview[p.stateAbbr];
+  const spotlight = (p.spotlight ?? []).map(slug => salesTaxBySlug[slug]).filter(Boolean);
+  // County pages carry a city table, so let the calculator switch to any of those
+  // city rates instead of forcing a manual rate edit. The first option is the
+  // county baseline, which matches the calculator's pre-filled rate.
+  const calculatorOptions = p.cities && p.cities.length > 0
+    ? [{ name: `${p.name} (county baseline)`, rate: p.rate }, ...p.cities]
+    : undefined;
   // Name cell in the city and nearby tables: linked when we publish a page for that city.
   const placeCell = (name: string) => {
     const page = salesTaxPageFor(name, p.stateAbbr);
@@ -80,6 +92,9 @@ export default async function SalesTaxLocationPage({ params }: { params: Promise
     operatingSystem: "Any",
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     description: `Work out the ${pct(p.rate)} sales tax on any purchase in ${p.name}, ${p.stateAbbr}, or back the tax out of a total.`,
+    dateModified: "2026-11-29",
+    author: { "@type": "Organization", name: "Paycheck Atlas" },
+    publisher: { "@type": "Organization", name: "Paycheck Atlas", url: "https://www.paycheckscalculator.org" },
   };
   const faqSchema = {
     "@context": "https://schema.org",
@@ -104,13 +119,23 @@ export default async function SalesTaxLocationPage({ params }: { params: Promise
   };
 
   return (
-    <main>
+    <>
+      <SiteHeader />
+      <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
       {faqs.length > 0 && (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       )}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
-      <SiteHeader />
+      {p.kind === "city" && (
+        <nav className="breadcrumb" aria-label="Breadcrumb">
+          <a href="/sales-tax">Sales tax rates</a>
+          <span aria-hidden="true">/</span>
+          <a href={countyHref(p)}>{p.county}</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{p.name}</span>
+        </nav>
+      )}
 
       <section className="hero">
         <div className="eyebrow">{YEAR} {p.name.toUpperCase()} SALES TAX</div>
@@ -122,8 +147,15 @@ export default async function SalesTaxLocationPage({ params }: { params: Promise
           defaultRate={p.rate}
           placeLabel={`${p.name}, ${p.stateAbbr}`}
           components={p.components}
+          options={calculatorOptions}
+          optionLabel="City"
           rateHelp={ed?.rateHelp}
         />
+        <p style={{ marginTop: 10, fontSize: 13 }}>
+          <a className="text-link" href="/sales-tax/rate-lookup">
+            Check the rate for an exact address →
+          </a>
+        </p>
         <div className="hero-more">
           <p>{ed?.heroMore}</p>
           {parent && (
@@ -181,6 +213,13 @@ export default async function SalesTaxLocationPage({ params }: { params: Promise
               </tbody>
             </table>
           </div>
+          <p style={{ marginTop: 14, color: "#5f7485", lineHeight: 1.7, fontSize: 14 }}>
+            <strong>Effective {p.effective}.</strong> The state base is fixed; county and city district taxes are set
+            locally and revised quarterly.{" "}
+            {p.kind === "county"
+              ? "City rates add their own districts on top of this county baseline."
+              : "This city rate is the county baseline plus any city district tax."}
+          </p>
         </section>
       </article>
 
@@ -193,6 +232,27 @@ export default async function SalesTaxLocationPage({ params }: { params: Promise
           </section>
         </article>
       ))}
+
+      {spotlight.length > 0 && (
+        <article className="long-seo">
+          <p className="kicker">MORE {p.state.toUpperCase()} RATES</p>
+          <h2>More {p.state} Sales Tax Rates</h2>
+          <section>
+            <p>
+              These are the same-state pages closest to {p.name}. Compare the county baseline with the city rate
+              before you price a purchase delivered across a boundary.
+            </p>
+            <div className="tool-links">
+              {spotlight.map(other => (
+                <a key={other.slug} href={`/sales-tax/${other.slug}`}>
+                  <b>{other.name} sales tax</b>
+                  <span>{pct(other.rate)} combined rate →</span>
+                </a>
+              ))}
+            </div>
+          </section>
+        </article>
+      )}
 
       {p.cities && p.cities.length > 0 && (
         <article className="long-seo">
@@ -292,12 +352,13 @@ export default async function SalesTaxLocationPage({ params }: { params: Promise
         <div className="reviewer">
           <p><span className="reviewer-label">Reviewed by:</span> Paycheck Calculator Editorial Team</p>
           <p><small>Rate table effective: {p.effective}</small></p>
+          <p><small>Last updated: November 29, 2026</small></p>
         </div>
       </article>
 
       <article className="long-seo">
         <p className="kicker">OTHER RATES</p>
-        <h3>Sales tax rates near {p.name}</h3>
+        <h3>{p.state} sales tax rates near {p.name}</h3>
         <section>
           <div className="tool-links">
             {/* Nearest pages first (same county, then same state), so each page links its real neighbours. */}
@@ -307,6 +368,12 @@ export default async function SalesTaxLocationPage({ params }: { params: Promise
                 <span>{pct(other.rate)} →</span>
               </a>
             ))}
+            {overview && (
+              <a href={overview.href}>
+                <b>{overview.name} sales tax rates overview</b>
+                <span>All {overview.count} city and county pages →</span>
+              </a>
+            )}
             {paycheck && (
               <a href={paycheck.href}>
                 <b>{paycheck.name} paycheck calculator</b>
@@ -320,8 +387,9 @@ export default async function SalesTaxLocationPage({ params }: { params: Promise
         </section>
       </article>
 
+      </main>
       <SiteFooter />
-    </main>
+    </>
   );
 }
 

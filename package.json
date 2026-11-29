@@ -12,6 +12,7 @@
     "start": "next start",
     "test": "npm run build:vinext && node --test tests/rendered-html.test.mjs",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
+    "check:links": "node scripts/check-internal-links.mjs",
     "db:generate": "drizzle-kit generate"
   },
   "dependencies": {

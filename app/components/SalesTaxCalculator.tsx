@@ -135,7 +135,7 @@ function SalesTaxCalculator({
           <span className="step">2</span>
           <div>
             <p className="panel-title">Sales tax due</p>
-            <p>{placeLabel} · {pct(rate)}</p>
+            <p>{selected || placeLabel} · {pct(rate)}</p>
           </div>
         </div>
 

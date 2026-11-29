@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import PaycheckCalculator from "../components/PaycheckCalculator";
 import { SiteFooter, SiteHeader } from "../components/SiteChrome";
-import { SituationHub } from "../components/StateSituationPages";
 import { BIWEEKLY_PAGES, FULL_TIME_MEDIAN_WEEKLY, cents, dollars } from "../lib/biweeklyPay";
 import {
   CALC_DEFAULT_SALARY,
@@ -466,12 +465,6 @@ export default function BiweeklyPaycheck() {
           ))}
         </ul>
       </section>
-
-      <SituationHub
-        kicker="BIWEEKLY PAY SITUATIONS"
-        heading="Biweekly Paychecks With a Bonus, Dependents, or Child Support"
-        intro="A biweekly check changes when a bonus is paid, when you claim children on your W-4, or when a support order is withheld. These state calculators show the effect on each of your 26 paychecks."
-      />
 
       <article className="long-seo methodology-section">
         <p className="kicker">METHOD</p>
