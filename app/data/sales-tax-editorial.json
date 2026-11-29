@@ -179,7 +179,7 @@
    ],
    "disclaimer": "Treat the table above as a guide rather than a filing source. Seven Orange County cities charge above the baseline shown here, so check the delivery city against the CDTFA before filing a return.",
    "rateHelp": "Pre-filled with the Orange County baseline. Switch to 8.75% or 9.25% for the cities listed below.",
-   "metaDescription": "Orange County sales tax is 7.75%, but seven cities charge more. See every city rate for 2026 and calculate the tax on any purchase."
+   "metaDescription": "Orange County sales tax is 7.75% in 2026: 7.25% California base plus 0.5% county district. See which of the 34 cities charge more and calculate tax."
   },
   "sacramento-ca": {
    "intro": "Sacramento sales tax is 8.750% inside the city limits — a full point above the 7.750% rate that applies in unincorporated Sacramento County. California's capital is one of the clearer cases where the city figure and the county figure are genuinely different numbers, and using the wrong one is a 1.000% error.",
@@ -653,7 +653,8 @@
      "q": "What rate applies to something shipped to Long Beach?",
      "a": "10.500%, since California taxes at the delivery address. An order shipped to Seal Beach instead is taxed at 9.250%."
     }
-   ]
+   ],
+   "metaDescription": "Long Beach sales tax is 10.5% in 2026: 7.25% California, 2.5% Los Angeles County and 0.75% city. See the breakdown and calculate tax."
   },
   "torrance-ca": {
    "intro": "Torrance sales tax is 10.250%. The interesting part is the South Bay around it: within a few miles of coastline the rate runs 9.750%, 10.250% and 10.500%, which is about as fragmented as California gets.",
@@ -712,7 +713,8 @@
      "q": "What rate applies to an order shipped to Torrance?",
      "a": "10.250%. The rate follows the delivery address, not the seller's location."
     }
-   ]
+   ],
+   "metaDescription": "Torrance sales tax is 10.25% in 2026: 7.25% California, 2.5% Los Angeles County and 0.5% city. See the breakdown and calculate tax."
   },
   "fresno-ca": {
    "intro": "Fresno sales tax is 8.350%, which is above the 7.975% that applies across the rest of Fresno County. The Central Valley is also where California's rates get strangest — nearby towns charge 8.475%, 8.725% and 9.225%, fractions you rarely see on the coast.",
@@ -951,6 +953,720 @@
     {
      "q": "What rate applies to an order shipped into Santa Clara County?",
      "a": "The rate for the delivery city: 10.000% for San Jose and Milpitas addresses, 9.750% for the rest of the county. California taxes at the delivery point."
+    }
+   ],
+   "metaDescription": "Santa Clara County sales tax is 9.75% in 2026: 7.25% California plus 2.5% countywide districts. See city rates from 9.75% to 10.5% and calculate tax."
+  },
+  "los-angeles-county-ca": {
+   "intro": "Los Angeles County sales tax is 9.750% at the countywide baseline in 2026. The City of Los Angeles charges exactly that, but the county contains 88 cities and several of them stack their own district taxes on top, so the rate that applies to a purchase depends on the delivery address rather than the county line.",
+   "heroMore": "The calculator above is pre-filled at the 9.750% county baseline. If you are pricing a delivery to Santa Monica, Culver City or Pasadena, change the rate — those cities charge more than the county figure, and the difference shows up on anything larger than a grocery run.",
+   "sections": [
+    {
+     "h2": "What the 9.750% Los Angeles County Rate Is Made Of",
+     "paragraphs": [
+      "California sets a 7.250% statewide base rate. Los Angeles County adds 2.500% of district taxes on top, which produces the 9.750% countywide figure. The largest single piece is Measure A, the half-cent homeless-services and housing levy approved in November 2024; it replaced the quarter-cent Measure H tax and took effect on 1 April 2025, moving the county from 9.500% to 9.750%.",
+      "That 9.750% is a floor, not a ceiling. Cities inside the county can and do approve additional district taxes, and a city's combined rate is the county figure plus whatever local districts cover that address. Because the districts are drawn by jurisdiction, a mailing address that says Los Angeles can sit in an unincorporated area or in a neighbouring city with a different rate.",
+      "The practical rule is the same one the CDTFA publishes: tax follows the place of delivery. A Los Angeles County rate table is useful for a baseline, but it cannot tell you the rate for a specific storefront or a specific shipping address."
+     ]
+    },
+    {
+     "h2": "Which Los Angeles County Cities Charge More Than the County",
+     "paragraphs": [
+      "Among the cities this site publishes, Santa Monica, Culver City and Compton sit at 10.750%, a full point above the county baseline. Pasadena, Long Beach, Glendale and Burbank charge 10.500%. Torrance and Inglewood charge 10.250%. The City of Los Angeles and Beverly Hills sit at the 9.750% county figure.",
+      "The spread is not random. Cities that have passed their own district taxes — for transit, public safety, or local services — move above the county rate, while cities that rely only on countywide districts stay at the baseline. That is why the county rate is the right starting point but the wrong final answer for a purchase delivered inside a specific city.",
+      "For a large purchase the gap is real money. On a $2,000 appliance, the difference between 9.750% and 10.750% is $20. On a $40,000 vehicle it is $400, although vehicles are taxed at the registration address rather than the dealership address."
+     ]
+    }
+   ],
+   "nearbyIntro": "",
+   "exemptionsIntro": "Los Angeles County follows California's statewide taxable-and-exempt rules; the city or county rate changes the percentage, not which goods are covered.",
+   "exemptions": [
+    "Unprepared groceries are exempt; hot prepared food and restaurant meals are taxable at the combined city rate",
+    "Prescription medicines are exempt, while most over-the-counter medicines are taxable",
+    "Professional services and repair labour are generally not subject to sales tax",
+    "A vehicle is taxed at the rate for the address where it is registered, not where it is bought",
+    "District taxes change quarterly, so a rate printed before the current quarter may already be out of date"
+   ],
+   "sourceNote": "The 9.750% baseline is the CDTFA's published countywide rate for Los Angeles County. Individual city rates are published in the same CDTFA city-and-county table and are revised quarterly.",
+   "disclaimer": "Use these figures for planning, not filing. Los Angeles County and its cities have changed district taxes several times since 2025, so confirm the rate for the exact delivery address with the CDTFA before pricing a large order.",
+   "rateHelp": "Pre-filled with the 9.750% county baseline. Cities such as Santa Monica and Pasadena charge more — change the rate for those addresses.",
+   "metaDescription": "Los Angeles County sales tax is 9.75% at the county baseline in 2026. See which cities charge more and calculate tax on any amount.",
+   "faqs": [
+    {
+     "q": "What is the sales tax rate in Los Angeles County?",
+     "a": "The countywide baseline is 9.750% in 2026: California's 7.250% statewide base plus 2.500% of county district taxes. Individual cities can add their own districts and charge more."
+    },
+    {
+     "q": "Is the City of Los Angeles rate the same as the county rate?",
+     "a": "Yes. The City of Los Angeles does not levy a separate city district tax, so it charges the 9.750% county figure. Neighbouring cities such as Santa Monica and Pasadena charge more."
+    },
+    {
+     "q": "Which cities in Los Angeles County have the highest sales tax?",
+     "a": "Among the cities published here, Santa Monica, Culver City and Compton are highest at 10.750%. Pasadena, Long Beach, Glendale and Burbank charge 10.500%, and Torrance and Inglewood charge 10.250%."
+    },
+    {
+     "q": "Why is my rate different from the Los Angeles County rate?",
+     "a": "The county figure is a baseline. Cities can approve their own district taxes, and the rate follows the delivery address. Check the specific city or unincorporated area before relying on the county number."
+    },
+    {
+     "q": "How much is sales tax on $100 in Los Angeles County?",
+     "a": "At the 9.750% county baseline, tax on a $100 purchase is $9.75, for a total of $109.75. In a city at 10.750%, the same purchase carries $10.75 of tax."
+    },
+    {
+     "q": "Do online orders use the Los Angeles County rate?",
+     "a": "They use the rate for the address where the order is delivered. A shipment to the City of Los Angeles uses 9.750%; a shipment to Santa Monica uses that city's higher combined rate."
+    }
+   ]
+  },
+  "san-bernardino-county-ca": {
+   "intro": "San Bernardino County sales tax is 7.750% at the countywide baseline in 2026. That is California's 7.250% statewide rate plus 0.500% of county district taxes. Cities can add their own districts on top: the City of San Bernardino charges 8.750%, and rates across the county run as high as 10.250%.",
+   "heroMore": "The calculator above is pre-filled at the 7.750% unincorporated county rate. If a purchase is delivered inside San Bernardino, Rialto, Needles or a city with its own district tax, change the rate — the city line, not the county line, sets the final number.",
+   "sections": [
+    {
+     "h2": "What the 7.750% San Bernardino County Rate Covers",
+     "paragraphs": [
+      "The countywide figure is built from the 7.250% California base rate plus 0.500% of district taxes that apply across San Bernardino County. At the unincorporated county address there is no city district tax, so 7.750% is the whole rate.",
+      "Incorporated cities sit on top of that baseline. The City of San Bernardino adds a 1.000% city district tax and charges 8.750%; Rialto and Needles stay at the 7.750% baseline. Some High Desert and Coachella Valley addresses reach 10.250% once local districts are added.",
+      "That spread matters on large purchases. The difference between 7.750% and 10.250% is 2.5 percentage points, or $25 on a $1,000 purchase. California applies the rate at the delivery address, so the same item can cost different amounts a few miles apart."
+     ]
+    },
+    {
+     "h2": "City Rates Inside San Bernardino County",
+     "paragraphs": [
+      "The county table is a baseline, not a single rate. San Bernardino, the county seat, is the clearest example: the city adds a full point, taking the combined rate to 8.750%. Rialto and Needles are at 7.750%. Other cities add different combinations of city and special-district taxes.",
+      "For a delivery, look up the specific city or unincorporated area rather than using the county number. A mailing address that says San Bernardino can fall outside the city limits, and an unincorporated address does not pay the city's 1.000% district.",
+      "The county's rate table is revised quarterly by the CDTFA. A rate that was correct last quarter can be out of date after a new district tax takes effect."
+     ]
+    },
+    {
+     "h2": "What You Pay at Different Purchase Amounts",
+     "paragraphs": [
+      "At the 7.750% unincorporated county rate, tax on a $100 purchase is $7.75, for a total of $107.75. At the City of San Bernardino's 8.750%, the same $100 carries $8.75 of tax and totals $108.75. The one-point city gap is $1 on a $100 sale.",
+      "The difference grows with the purchase. On $1,500 of furniture, 7.750% adds $116.25 and 8.750% adds $131.25, a $15 gap. On a $40,000 vehicle the same one point is $400, although a vehicle is taxed at the address where it is registered rather than the dealership address.",
+      "Those examples use the two most common tiers in the county. Addresses in a city with a larger city or special-district add-on can reach 10.250%, which is 2.5 points above the county baseline. On $1,500 that is $153.75 of tax instead of $116.25."
+     ]
+    },
+    {
+     "h2": "Where the Rate Follows the Delivery Address",
+     "paragraphs": [
+      "California sources a sale to the place where the buyer takes delivery. An online order shipped to an unincorporated San Bernardino County address is taxed at 7.750%; the same order shipped to a San Bernardino city address is taxed at 8.750%. A marketplace seller registered in California should collect the destination rate, but the buyer still owes use tax if the seller does not.",
+      "Vehicles are the exception people most often miss. A car bought from a San Bernardino dealership is taxed at the rate for the address where the buyer registers it, not the dealership's city. A buyer who lives in Rialto and registers there pays 7.750% even if the dealership sits in a city at 8.750%.",
+      "Services are generally outside California sales tax, while tangible goods are inside it. That means a repair shop's labour line is usually not taxed but the parts it installs are. A mixed invoice should show the taxable and non-taxable lines separately."
+     ]
+    },
+    {
+     "h2": "How to Check a San Bernardino County Rate Before a Large Purchase",
+     "paragraphs": [
+      "Start with the CDTFA table effective for the current quarter, not a rate you remember from last year. The county table lists the unincorporated rate and each incorporated city separately. If the delivery address is near a city boundary, confirm which jurisdiction the address actually falls in rather than relying on the mailing city.",
+      "The calculator on this page is pre-filled with the county rate. Change the rate box to the city figure for a city delivery, and use the remove-tax mode when you have a receipt total and need the pre-tax price. The result breakdown shows the state, county and city pieces separately so you can see which layer changed.",
+      "For a business purchase, keep the invoice showing the ship-to address and the rate charged. If a vendor charges the wrong district rate, the buyer can generally claim a refund from the vendor or credit the overpayment, but the paperwork has to show what was charged and where the goods went."
+     ]
+    },
+    {
+     "h2": "Who Pays What: Residents, Visitors and Businesses",
+     "paragraphs": [
+      "A resident shopping inside a city with a 1.000% city district pays 8.750%, while a neighbour in an unincorporated area pays 7.750%. The gap follows the store's location for an in-person purchase and the delivery address for an online order, so two households on the same street can pay different rates depending on which side of a city boundary they sit.",
+      "Visitors matter in a county this large. A short-term rental in Big Bear or a purchase near Joshua Tree is taxed at the rate for that address, not at a single countywide visitor rate. A hotel bill itself is generally not a sale of tangible goods, but food, gifts and rentals from the property can be taxable under separate rules.",
+      "Businesses collect the rate for the ship-to address and remit it by jurisdiction. A business that ships across San Bernardino County needs a rate table or a tax engine that resolves the address, not a single county rate. The same logic applies to a contractor buying materials for a job site: the delivery point usually decides the rate."
+     ]
+    }
+   ],
+   "nearbyIntro": "",
+   "exemptionsIntro": "San Bernardino County follows California's statewide taxable-and-exempt rules; the local rate changes the percentage, not which goods are covered.",
+   "exemptions": [
+    "Unprepared groceries are exempt; hot prepared food and restaurant meals are taxable at the combined city rate",
+    "Prescription medicines are exempt; most over-the-counter medicines are taxable",
+    "Professional services and repair labour are generally not subject to sales tax",
+    "A vehicle is taxed at the rate for the address where it is registered, not where it is bought",
+    "District taxes change quarterly, so confirm the rate for the delivery address before pricing a large order"
+   ],
+   "sourceNote": "The 7.750% baseline is the CDTFA's published rate for unincorporated San Bernardino County, effective July 1, 2026. City rates come from the same CDTFA city-and-county table.",
+   "disclaimer": "These figures are for planning, not filing. San Bernardino County cities change district taxes at different times, so verify the exact delivery address with the CDTFA before relying on a rate.",
+   "rateHelp": "Pre-filled with the 7.750% unincorporated county rate. The City of San Bernardino charges 8.750% — change it for a city address.",
+   "metaDescription": "San Bernardino County sales tax is 7.75% in 2026. See the 7.25% state base, 0.5% district tax, city rates and calculate any amount.",
+   "faqs": [
+    {
+     "q": "What is the sales tax rate in San Bernardino County?",
+     "a": "The unincorporated county baseline is 7.750% in 2026: 7.250% California state plus 0.500% of countywide district taxes. Cities can add their own district taxes on top."
+    },
+    {
+     "q": "Why is San Bernardino city 8.750%?",
+     "a": "The City of San Bernardino adds a 1.000% city district tax to the 7.750% county baseline, which produces the 8.750% combined rate."
+    },
+    {
+     "q": "How much is sales tax on $100 in San Bernardino County?",
+     "a": "At the 7.750% county baseline, tax on $100 is $7.75, for a total of $107.75. Inside the City of San Bernardino at 8.750%, the same purchase carries $8.75 of tax."
+    },
+    {
+     "q": "Do online orders use the San Bernardino County rate?",
+     "a": "They use the rate for the delivery address. An unincorporated address is 7.750%; a city address uses that city's combined rate."
+    },
+    {
+     "q": "Is food taxed in San Bernardino County?",
+     "a": "Unprepared groceries are exempt. Hot prepared food, restaurant meals and food eaten on the premises are taxable at the combined city rate."
+    },
+    {
+     "q": "Is shipping taxed in San Bernardino County?",
+     "a": "Shipping is generally taxable when it is part of a taxable sale and the seller does not separately state a non-taxable handling charge. The rate applied is the rate for the delivery address, so an unincorporated address uses 7.750%."
+    },
+    {
+     "q": "How do I remove sales tax from a San Bernardino County total?",
+     "a": "Divide the tax-inclusive total by 1 plus the rate. At 7.750%, divide by 1.0775; at 8.750%, divide by 1.0875. The difference between the result and the total is the tax."
+    },
+    {
+     "q": "What if my ZIP code crosses a city boundary?",
+     "a": "Use the actual delivery address, not the ZIP code or mailing city. A ZIP code can cover both an incorporated city and unincorporated county area, and those addresses can carry different rates."
+    }
+   ]
+  },
+  "alameda-county-ca": {
+   "intro": "Alameda County sales tax is 10.250% at the unincorporated county baseline in 2026: 7.250% California plus 3.000% of countywide district taxes. Cities with their own 0.500% district — Oakland, San Leandro and Newark among them — charge 10.750%, so the city line is the difference between the two numbers.",
+   "heroMore": "The calculator above is pre-filled at 10.250%. For an Oakland, San Leandro or Newark address, use 10.750% instead; Pleasanton and Piedmont stay at the 10.250% baseline.",
+   "sections": [
+    {
+     "h2": "Why Alameda County Rates Start at 10.250%",
+     "paragraphs": [
+      "Alameda County carries one of the highest countywide sales tax rates in California. The 7.250% state base is the same everywhere; the extra 3.000% comes from countywide transit and special-district taxes that apply across the county.",
+      "That produces a 10.250% floor for an unincorporated address. Cities can add a 0.500% city district on top, which is how Oakland, San Leandro and Newark reach 10.750%. The city district is not countywide, so a delivery across a city line can change the rate by half a point.",
+      "On a $2,000 purchase the difference between 10.250% and 10.750% is $10. That is small next to the base rate but worth checking on appliances, furniture and vehicles."
+     ]
+    },
+    {
+     "h2": "Which Alameda County Cities Charge 10.750%",
+     "paragraphs": [
+      "The published city table shows two tiers. Oakland, San Leandro and Newark are at 10.750%. Pleasanton and Piedmont are at 10.250%. Other cities in the county set their own combination of city and district taxes, and the CDTFA table is the authority for each address.",
+      "Because the county rate is already above 10%, a city district adds to an unusually high base. That makes Alameda County a useful comparison for anyone moving from a 7.750% county: the same salary buys less on the sales-tax side.",
+      "Use the city, not the ZIP code alone, when pricing a large purchase. Some ZIP codes cross city boundaries, and the delivery address is what California taxes."
+     ]
+    },
+    {
+     "h2": "What You Pay at Alameda County's Two Main Tiers",
+     "paragraphs": [
+      "At the 10.250% county baseline, tax on a $100 purchase is $10.25, for a total of $110.25. At the 10.750% city tier, the same purchase carries $10.75 of tax and totals $110.75. The half-point city district is 50 cents per $100.",
+      "On $2,000 of appliances, 10.250% adds $205 and 10.750% adds $215, a $10 difference. On a $45,000 vehicle the half point is $225, although the vehicle is taxed at the registration address rather than the dealership address.",
+      "The county's high base rate makes even small purchases noticeable. A $50 restaurant meal at 10.750% carries $5.38 of tax, while the same meal at the 7.250% state base would carry $3.63. The gap is the countywide district layer, not a city surcharge."
+     ]
+    },
+    {
+     "h2": "Why the City Line Matters More Than the ZIP Code",
+     "paragraphs": [
+      "Alameda County's cities do not all sit at the same rate. Oakland, San Leandro and Newark are at 10.750% in the published table; Pleasanton and Piedmont are at 10.250%. A ZIP code can cross a city boundary, so the same five-digit code can include both tiers.",
+      "For an online order, the seller should apply the rate for the ship-to address. For a purchase picked up in a store, California generally taxes the sale at the store's location unless the buyer arranges delivery to another address. That is why a pickup at an Oakland store and a delivery to Pleasanton can produce different totals.",
+      "Vehicles follow the registration address. A buyer who lives in Pleasanton but buys from an Oakland dealer should generally pay the Pleasanton rate when the car is registered there. Keep the registration paperwork with the purchase documents in case the rate is questioned."
+     ]
+    },
+    {
+     "h2": "Checking an Alameda County Rate Before You Buy",
+     "paragraphs": [
+      "Use the current CDTFA table rather than a rate from an old receipt. Countywide transit and special-district taxes can change at different times from city districts, and a city that was at 10.250% last year can move to 10.750% after a local election.",
+      "The calculator above starts at the 10.250% county baseline. Change the rate to 10.750% for Oakland, San Leandro or Newark, or to the specific city figure for another address. The result breaks the tax into the state, county and city layers, which makes it easier to see whether a quoted rate is plausible.",
+      "If a seller quotes a rate below 10.250% for an Alameda County delivery, treat that as a prompt to check the address. The county's countywide layer alone puts the floor at 10.250%, so a lower figure usually means the seller used the wrong jurisdiction or an outdated table."
+     ]
+    },
+    {
+     "h2": "What the High Rate Means for a Household Budget",
+     "paragraphs": [
+      "A household that spends $2,000 a month on taxable goods pays $205 a month at 10.250%, or $215 at 10.750%. The same basket at a 7.750% county rate would carry $155, so the Alameda County district layer adds roughly $50 to $60 a month on that level of spending.",
+      "Not every dollar of spending is taxable. Groceries, prescription drugs and most services sit outside the sales tax base, while restaurant meals, furniture, electronics, vehicles and many household goods are inside it. The practical budget effect depends on the taxable share of spending, not total income.",
+      "The rate is also a reminder that take-home pay is only one side of the ledger. A California paycheck calculator shows what arrives after income tax and SDI; the sales tax rate shows what a dollar buys after the cash reaches the account. Looking at both together gives a more complete picture than either number alone."
+     ]
+    }
+   ],
+   "nearbyIntro": "",
+   "exemptionsIntro": "Alameda County applies California's statewide exemptions; the city and county districts change the percentage, not the list of taxable goods.",
+   "exemptions": [
+    "Unprepared groceries are exempt; restaurant meals and hot prepared food are taxable at the combined rate",
+    "Prescription medicines are exempt, while most over-the-counter medicines are taxable",
+    "Services such as haircuts and repair labour are generally not subject to sales tax",
+    "Vehicles are taxed at the registration address, not the dealership address",
+    "County and city district taxes are revised quarterly, so check the effective date on any rate table"
+   ],
+   "sourceNote": "The 10.250% baseline is the CDTFA's published rate for unincorporated Alameda County, effective July 1, 2026. City rates come from the same CDTFA city-and-county table.",
+   "disclaimer": "These figures are for planning, not filing. Alameda County has some of the highest combined rates in California and city districts change, so confirm the exact delivery address with the CDTFA.",
+   "rateHelp": "Pre-filled with the 10.250% county baseline. Oakland, San Leandro and Newark charge 10.750% — change it for those addresses.",
+   "metaDescription": "Alameda County sales tax is 10.25% in 2026. See the 7.25% state base, 3% district taxes, 10.75% city rates and calculate any amount.",
+   "faqs": [
+    {
+     "q": "What is the sales tax rate in Alameda County?",
+     "a": "The unincorporated county baseline is 10.250% in 2026: 7.250% California state plus 3.000% of countywide district taxes. Cities can add a 0.500% city district."
+    },
+    {
+     "q": "Which Alameda County cities charge 10.750%?",
+     "a": "Oakland, San Leandro and Newark are at 10.750% in the CDTFA table. Pleasanton and Piedmont are at the 10.250% county baseline; other cities set their own combination."
+    },
+    {
+     "q": "How much is sales tax on $100 in Alameda County?",
+     "a": "At the 10.250% county baseline, tax on $100 is $10.25, for a total of $110.25. At 10.750%, the same purchase carries $10.75 of tax."
+    },
+    {
+     "q": "Do online orders use the Alameda County rate?",
+     "a": "They use the rate for the delivery address. An unincorporated address is 10.250%; an Oakland address is 10.750%."
+    },
+    {
+     "q": "Why is Alameda County sales tax so high?",
+     "a": "The 7.250% state base is standard, but countywide transit and special-district taxes add 3.000%, and some cities add another 0.500%."
+    },
+    {
+     "q": "Is Alameda County sales tax 10.25% or 10.75%?",
+     "a": "Both exist. The unincorporated county baseline is 10.250%; Oakland, San Leandro and Newark add a 0.500% city district and charge 10.750%. Pleasanton and Piedmont are at 10.250%."
+    },
+    {
+     "q": "How much is sales tax on $1,000 in Alameda County?",
+     "a": "At 10.250%, tax on $1,000 is $102.50, for a total of $1,102.50. At 10.750%, the same purchase carries $107.50 of tax and totals $1,107.50."
+    },
+    {
+     "q": "Are groceries taxed in Alameda County?",
+     "a": "Unprepared groceries are exempt from California sales tax. Restaurant meals, hot prepared food and food eaten on the premises are taxable at the combined city rate."
+    },
+    {
+     "q": "How much is sales tax on a $50 purchase in Alameda County?",
+     "a": "At the 10.250% county baseline, tax on $50 is $5.13, for a total of $55.13. At the 10.750% city rate, the same purchase carries $5.38 of tax and totals $55.38."
+    },
+    {
+     "q": "Does Alameda County tax digital products?",
+     "a": "California generally taxes specified digital products such as prewritten software and digital books, but the rules depend on the product and how it is delivered. The local rate is the same as the rate for tangible goods at that address."
+    }
+   ]
+  },
+  "riverside-county-ca": {
+   "intro": "Riverside County sales tax is 7.750% at the countywide baseline in 2026: 7.250% California plus 0.500% of county district taxes. The City of Riverside adds a 1.000% city district and charges 8.750%, and most southwest county and Coachella Valley cities sit at that same 8.750% level.",
+   "heroMore": "The calculator above is pre-filled at the 7.750% unincorporated county rate. Use 8.750% for the City of Riverside, Corona, Moreno Valley, Temecula or Murrieta; some addresses reach 9.250%.",
+   "sections": [
+    {
+     "h2": "The 7.750% Riverside County Baseline",
+     "paragraphs": [
+      "The countywide rate is 7.250% California plus 0.500% of district taxes that apply across Riverside County. At an unincorporated address there is no city district, so 7.750% is the complete rate.",
+      "The City of Riverside adds a 1.000% city district, which is the full one-point gap between the county figure and the 8.750% city figure. Neighbouring cities such as Corona, Moreno Valley, Temecula and Murrieta also charge 8.750%, while a few addresses reach 9.250%.",
+      "That one-point gap is $10 on a $1,000 purchase. For a vehicle or a kitchen remodel it is worth checking the delivery or registration address before assuming the county rate applies."
+     ]
+    },
+    {
+     "h2": "City of Riverside vs the Rest of the County",
+     "paragraphs": [
+      "The City of Riverside is the clearest city-versus-county comparison in the county: 8.750% inside the city limits, 7.750% in unincorporated areas. The difference is entirely the city's 1.000% district tax.",
+      "Other cities are not uniform. Corona, Moreno Valley, Temecula and Murrieta are at 8.750% in the published table, Hemet and Palm Springs also sit at 8.750%, and some addresses add another half point to reach 9.250%. The city and special-district boundaries, not the ZIP code, decide.",
+      "The CDTFA revises the table quarterly. If you are pricing a large purchase, use the current quarter's figure for the exact delivery address."
+     ]
+    },
+    {
+     "h2": "What the One-Point City Gap Costs",
+     "paragraphs": [
+      "At the 7.750% county baseline, tax on a $100 purchase is $7.75, for a total of $107.75. At the City of Riverside's 8.750%, the same purchase carries $8.75 of tax and totals $108.75. The one-point city district is $1 per $100.",
+      "On $1,000 of furniture, 7.750% adds $77.50 and 8.750% adds $87.50, a $10 difference. On a $35,000 vehicle the same point is $350, although the vehicle is taxed at the registration address rather than the dealership address.",
+      "Most southwest county and Coachella Valley cities sit at 8.750%, so the city tier is the common case for a Riverside County delivery. The 7.750% county figure fits unincorporated addresses and a smaller number of cities that have not added a city district."
+     ]
+    },
+    {
+     "h2": "Delivery, Tourism and Vehicle Purchases",
+     "paragraphs": [
+      "Riverside County includes both Coachella Valley tourism addresses and Inland Empire logistics addresses, and the rate follows the delivery point. A hotel stay is generally not a sale of tangible goods, but a gift shop purchase, a prepared meal or a rental car is taxed under different rules. The sales tax rate applies to the taxable goods and services on the invoice, not to the whole bill.",
+      "Online orders use the ship-to address. A marketplace seller registered in California should collect the destination rate, and a buyer who is charged the wrong rate can generally recover the difference from the seller. Keep the order confirmation showing the ship-to address.",
+      "Vehicles are taxed at the registration address. A buyer who lives in unincorporated Riverside County and registers there pays 7.750% even if the dealership is in a city at 8.750%. A buyer who registers in the City of Riverside pays 8.750%."
+     ]
+    },
+    {
+     "h2": "Checking a Riverside County Rate Before a Large Purchase",
+     "paragraphs": [
+      "Use the CDTFA table for the current quarter. The county baseline and the city districts are revised at different times, and a rate printed on an old receipt may no longer match the address. The published table lists the unincorporated county figure separately from each city.",
+      "The calculator above is pre-filled at 7.750%. Change it to 8.750% for the City of Riverside, Corona, Moreno Valley, Temecula or Murrieta. For a large purchase, compare the calculated tax at the county and city rates before you commit, especially if the delivery address is near a boundary.",
+      "If the seller quotes a rate that does not match the CDTFA table, ask for the ship-to address and the effective date used. A rate from the previous quarter is the most common explanation, followed by using the county figure for a city address."
+     ]
+    },
+    {
+     "h2": "City Districts and the Coachella Valley",
+     "paragraphs": [
+      "Riverside County is not a single market. The City of Riverside, Corona, Moreno Valley, Temecula and Murrieta sit at 8.750%, while the unincorporated county baseline is 7.750%. Coachella Valley tourism addresses can carry the same 8.750% or a higher rate where a city or special district adds another layer.",
+      "Short-term rentals and tourism purchases follow the same delivery-address rule. A vacation rental's cleaning fee and rental charge are generally services, while food, gifts and supplies bought during the stay are taxable goods. A restaurant meal in Palm Springs is taxed at the Palm Springs combined rate, not the county baseline.",
+      "For a large purchase delivered across the county, compare the city and county rates before you commit. The one-point city district is $10 per $1,000, so on a $35,000 vehicle or a $40,000 kitchen remodel the difference is $350 to $400. That is enough to justify checking the address rather than assuming the county figure."
+     ]
+    }
+   ],
+   "nearbyIntro": "",
+   "exemptionsIntro": "Riverside County follows California's statewide taxable-and-exempt rules; the county and city districts change the percentage, not which goods are covered.",
+   "exemptions": [
+    "Unprepared groceries are exempt; hot prepared food and restaurant meals are taxable at the combined city rate",
+    "Prescription medicines are exempt; most over-the-counter medicines are taxable",
+    "Professional services and repair labour are generally not subject to sales tax",
+    "Vehicles are taxed at the registration address, not the dealership address",
+    "District taxes change quarterly, so confirm the current rate before a large purchase"
+   ],
+   "sourceNote": "The 7.750% baseline is the CDTFA's published rate for unincorporated Riverside County, effective July 1, 2026. City rates come from the same CDTFA city-and-county table.",
+   "disclaimer": "These figures are for planning, not filing. Riverside County cities change district taxes at different times, so verify the exact delivery address with the CDTFA before relying on a rate.",
+   "rateHelp": "Pre-filled with the 7.750% county baseline. The City of Riverside charges 8.750% — change it for a city address.",
+   "metaDescription": "Riverside County sales tax is 7.75% in 2026. See the 7.25% state base, 0.5% district tax, the 8.75% city rate and calculate any amount.",
+   "faqs": [
+    {
+     "q": "What is the sales tax rate in Riverside County?",
+     "a": "The unincorporated county baseline is 7.750% in 2026: 7.250% California state plus 0.500% of countywide district taxes. Cities can add their own district taxes."
+    },
+    {
+     "q": "Why is the City of Riverside 8.750%?",
+     "a": "The City of Riverside adds a 1.000% city district tax to the 7.750% county baseline, producing the 8.750% combined rate."
+    },
+    {
+     "q": "How much is sales tax on $100 in Riverside County?",
+     "a": "At the 7.750% county baseline, tax on $100 is $7.75, for a total of $107.75. In the City of Riverside at 8.750%, the same purchase carries $8.75 of tax."
+    },
+    {
+     "q": "Do online orders use the Riverside County rate?",
+     "a": "They use the rate for the delivery address. An unincorporated address is 7.750%; a city address uses that city's combined rate."
+    },
+    {
+     "q": "Is food taxed in Riverside County?",
+     "a": "Unprepared groceries are exempt. Hot prepared food, restaurant meals and food eaten on the premises are taxable at the combined city rate."
+    },
+    {
+     "q": "Is Riverside County sales tax 7.75% or 8.75%?",
+     "a": "Both exist. The unincorporated county baseline is 7.750%; the City of Riverside and most southwest county and Coachella Valley cities charge 8.750% after adding a 1.000% city district."
+    },
+    {
+     "q": "How much is sales tax on $1,000 in Riverside County?",
+     "a": "At 7.750%, tax on $1,000 is $77.50, for a total of $1,077.50. At 8.750%, the same purchase carries $87.50 of tax and totals $1,087.50."
+    },
+    {
+     "q": "Are groceries taxed in Riverside County?",
+     "a": "Unprepared groceries are exempt. Hot prepared food, restaurant meals and food eaten on the premises are taxable at the combined city rate."
+    },
+    {
+     "q": "How much is sales tax on a $50 purchase in Riverside County?",
+     "a": "At the 7.750% county baseline, tax on $50 is $3.88, for a total of $53.88. At the 8.750% city rate, the same purchase carries $4.38 of tax and totals $54.38."
+    },
+    {
+     "q": "Is a short-term rental taxed in Riverside County?",
+     "a": "The rental charge itself is generally a service and is not subject to sales tax, but taxable goods bought during the stay and prepared food are. A local transient occupancy tax may also apply to the rental."
+    }
+   ]
+  },
+  "houston-tx": {
+   "intro": "Houston sales tax is 8.250% in 2026, the highest combined rate Texas allows. The 6.250% state rate is joined by a 1.000% City of Houston tax and a 1.000% Metropolitan Transit Authority tax; Harris County adds no county sales tax of its own.",
+   "heroMore": "The calculator above is pre-filled at 8.250%. Because Texas caps local sales tax at 2.000%, most Houston-area cities charge the same rate — but addresses in special districts or lower-rate cities can differ, so check the delivery address.",
+   "sections": [
+    {
+     "h2": "How Houston Reaches the 8.250% Cap",
+     "paragraphs": [
+      "Texas sets a 6.250% statewide sales tax and lets local governments add up to 2.000% on top. Houston uses the entire local allowance: 1.000% for the city and 1.000% for the Metropolitan Transit Authority, for a combined 8.250%.",
+      "Harris County itself does not impose a county sales tax, so there is no third layer at the county level. That is why the Houston figure is a clean 6.250% + 2.000% rather than a county-plus-city stack like California's.",
+      "The cap is binding. When a city or transit district tries to add more, another local rate has to come down or the combined rate cannot exceed 8.250%."
+     ]
+    },
+    {
+     "h2": "Houston Compared With the Rest of Texas",
+     "paragraphs": [
+      "Most large Texas cities — Austin, Dallas, San Antonio, Fort Worth — also sit at the 8.250% ceiling. That makes the sales tax line on a receipt unusually uniform across the state's big metros.",
+      "Smaller cities and special districts can be lower. Some Bexar County addresses start at 6.750%, and a few cities with less than the full local allowance charge 7.000% or 8.000%. The rate still follows the delivery address, not the metro area.",
+      "Texas has no state income tax, so the sales tax is doing more of the revenue work than in California. For a household comparing take-home pay, the 8.250% rate is the number to use for day-to-day purchases."
+     ]
+    },
+    {
+     "h2": "What 8.250% Means on Real Purchases",
+     "paragraphs": [
+      "At 8.250%, tax on a $100 purchase is $8.25, for a total of $108.25. On $1,200 of furniture the tax is $99, and on $2,500 of appliances it is $206.25. Because the rate is at the Texas cap, these figures are the same in most Houston-area cities.",
+      "The local 2.000% is the part that can vary outside the cap cities. A lower-rate city or special district can produce a combined rate below 8.250%, which is why the delivery address still matters even though Houston itself is at the ceiling.",
+      "For a vehicle, Texas taxes the sale at the registration address and reports motor vehicle tax separately from the general sales tax return. The 8.250% figure is a planning estimate for goods, not a substitute for the motor vehicle tax calculation."
+     ]
+    },
+    {
+     "h2": "Online Orders, Services and Exemptions",
+     "paragraphs": [
+      "Texas sources the sale to the delivery address. An online marketplace seller with Texas nexus should collect the local rate for the ship-to address. If the seller does not, the buyer may owe Texas use tax at the same combined rate.",
+      "Most services are not subject to Texas sales tax, but the exceptions matter. Data processing, certain repairs, security services and some telecommunications services can be taxable. A mixed invoice should separate taxable services from non-taxable ones.",
+      "Groceries and prescription drugs are exempt, while prepared food and most over-the-counter medicines are taxable. Texas also has a separate motor vehicle sales tax and special rules for items such as boats and manufactured homes, so the general 8.250% rate is not the last word for every large purchase."
+     ]
+    },
+    {
+     "h2": "Checking the Rate for a Houston-Area Address",
+     "paragraphs": [
+      "Start with the Texas Comptroller's city rate table for the current period. Houston is at the cap, but a nearby city or special district can be lower. The table lists the state, city and transit pieces separately, which is the same split shown on this page.",
+      "The calculator above is pre-filled at 8.250%. Change the rate if the delivery address is in a lower-rate city or district. For a business purchase, keep the invoice showing the ship-to address and the rate charged so the local tax can be supported if it is questioned.",
+      "If a seller charges more than 8.250% for a Texas delivery, that is a red flag: the state cap makes 8.250% the maximum combined rate. A higher figure usually means a fee or a different tax is being mixed into the sales tax line."
+     ]
+    },
+    {
+     "h2": "What the 8.250% Rate Means in a No-Income-Tax State",
+     "paragraphs": [
+      "Texas has no state income tax on wages, so sales and property taxes carry more of the state and local revenue. Houston's 8.250% is the maximum combined sales tax rate, which makes the receipt line unusually predictable across the metro: most large cities land at the same figure.",
+      "That does not make the tax burden low. A household spending $2,500 a month on taxable goods pays $206.25 a month at 8.250%. The same spending at a 6.750% rate would carry $168.75, so the local 1.5-point difference is about $37.50 a month.",
+      "The comparison with California is not just the rate. California has a state income tax and a 7.250% sales tax base; Texas has no income tax and a 6.250% state sales tax base, with local taxes filling the gap up to 8.250%. A paycheck comparison should look at both sides, not only the sales tax line."
+     ]
+    }
+   ],
+   "nearbyIntro": "Texas caps the combined rate at 8.250%, so most of these cities match Houston. The published figures are a quick check, not a substitute for the delivery address.",
+   "exemptionsIntro": "Texas exempts groceries, prescription drugs and most services, but the list differs from California's. The 8.250% rate applies to taxable goods only.",
+   "exemptions": [
+    "Unprepared groceries are exempt; prepared food and restaurant meals are taxable",
+    "Prescription drugs are exempt; most over-the-counter medicines are taxable",
+    "Most services are not subject to Texas sales tax, but some — such as data processing and certain repairs — are",
+    "A vehicle is taxed at the registration address, and Texas has a separate motor vehicle sales tax",
+    "Local rates are capped at 2.000% on top of the state rate, so 8.250% is the maximum"
+   ],
+   "sourceNote": "Houston's 8.250% rate comes from the Texas Comptroller's 2026 city rate table: 6.250% state, 1.000% city and 1.000% transit.",
+   "disclaimer": "These figures are for planning, not filing. Texas city and transit rates change, and special districts can alter an address, so confirm with the Texas Comptroller before filing.",
+   "rateHelp": "Pre-filled with the 8.250% Houston rate. Most Texas cities cap at the same figure; change it for a lower-rate address.",
+   "metaDescription": "Houston sales tax is 8.25% in 2026: 6.25% Texas state, 1% city and 1% METRO. See the breakdown and calculate tax on any amount.",
+   "faqs": [
+    {
+     "q": "What is the sales tax rate in Houston?",
+     "a": "Houston's combined rate is 8.250% in 2026: 6.250% Texas state, 1.000% City of Houston and 1.000% Metropolitan Transit Authority. Harris County adds no county sales tax."
+    },
+    {
+     "q": "Why is Houston sales tax 8.250%?",
+     "a": "Texas caps local sales tax at 2.000% on top of the 6.250% state rate. Houston uses the full 2.000% with a 1.000% city tax and a 1.000% transit tax."
+    },
+    {
+     "q": "How much is sales tax on $100 in Houston?",
+     "a": "At 8.250%, tax on a $100 purchase is $8.25, for a total of $108.25."
+    },
+    {
+     "q": "Do online orders use the Houston rate?",
+     "a": "They use the rate for the delivery address. A Houston address is 8.250%; a lower-rate city or special district may be different."
+    },
+    {
+     "q": "Does Texas have a state income tax?",
+     "a": "No. Texas has no state income tax on wages, so sales tax and property tax carry more of the state and local revenue."
+    },
+    {
+     "q": "Is 8.250% the maximum sales tax in Texas?",
+     "a": "Yes. Texas caps local sales tax at 2.000% on top of the 6.250% state rate, so 8.250% is the highest combined rate a Texas address can carry."
+    },
+    {
+     "q": "How much is sales tax on $1,000 in Houston?",
+     "a": "At 8.250%, tax on $1,000 is $82.50, for a total of $1,082.50."
+    },
+    {
+     "q": "Are services taxed in Houston?",
+     "a": "Most services are not subject to Texas sales tax, but data processing, certain repairs and some other listed services are taxable. Check the specific service in the Comptroller's rules."
+    }
+   ]
+  },
+  "dallas-tx": {
+   "intro": "Dallas sales tax is 8.250% in 2026: 6.250% Texas state, 1.000% City of Dallas and 1.000% Dallas Area Rapid Transit. Dallas County does not add a county sales tax, so the local 2.000% is split between the city and DART.",
+   "heroMore": "The calculator above is pre-filled at 8.250%. Most Dallas-area cities also cap at 8.250%, but a lower-rate city or special district can change the number — use the delivery address.",
+   "sections": [
+    {
+     "h2": "How Dallas Reaches the 8.250% Cap",
+     "paragraphs": [
+      "Dallas uses the full 2.000% local allowance Texas permits. The city takes 1.000% and DART takes 1.000%, which brings the 6.250% state rate to 8.250%.",
+      "Dallas County does not levy a county sales tax, so there is no county layer. That is different from California, where a county district tax usually sits between the state and city pieces.",
+      "Because the cap is binding, a Dallas receipt at 8.250% is at the legal maximum. A city that wanted to add another local tax would have to reduce an existing one first."
+     ]
+    },
+    {
+     "h2": "Dallas Compared With Other Texas Cities",
+     "paragraphs": [
+      "Dallas, Fort Worth, Austin, Houston and San Antonio all sit at 8.250%, so the large-metro rate is effectively uniform. Suburban and rural cities can be lower where they do not use the full local allowance.",
+      "The Dallas area crosses several counties — Dallas, Collin, Denton, Tarrant — but county sales taxes are not the variable here; city and transit districts are. A Plano or Irving address can still be 8.250% even though it is in a different county.",
+      "For a large purchase, confirm the delivery address rather than the dealership or store location. Texas, like California, sources the sale to where the buyer takes delivery."
+     ]
+    },
+    {
+     "h2": "What 8.250% Means on Real Purchases",
+     "paragraphs": [
+      "At 8.250%, tax on a $100 purchase is $8.25, for a total of $108.25. On $1,800 of furniture the tax is $148.50, and on $5,000 of equipment it is $412.50. Because Dallas is at the Texas cap, these figures also apply in most nearby cities.",
+      "The local 2.000% is split between the city and DART. A city that does not use the full local allowance can be lower, so a Collin County or Denton County address is not automatically 8.250% just because it is in the Dallas metro.",
+      "For a vehicle, Texas taxes the sale at the registration address and reports motor vehicle tax separately. Use the 8.250% figure for goods and confirm the motor vehicle calculation with the Comptroller."
+     ]
+    },
+    {
+     "h2": "Online Orders, Services and Exemptions",
+     "paragraphs": [
+      "Texas sources the sale to the delivery address. An online marketplace seller with Texas nexus should collect the local rate for the ship-to address. If the seller does not, the buyer may owe Texas use tax at the same combined rate.",
+      "Most services are outside Texas sales tax, but data processing, certain repairs and some telecommunications services are taxable. A mixed invoice should show the taxable and non-taxable lines separately.",
+      "Groceries and prescription drugs are exempt; prepared food and most over-the-counter medicines are taxable. Texas also has separate motor vehicle and special-item rules, so the general 8.250% rate is a planning figure rather than a full tax opinion."
+     ]
+    },
+    {
+     "h2": "Checking the Rate for a Dallas-Area Address",
+     "paragraphs": [
+      "Use the Texas Comptroller's current city rate table. Dallas is at the cap, but a lower-rate city or special district in the metro can produce a lower combined rate. The table shows the state, city and transit pieces separately.",
+      "The calculator above is pre-filled at 8.250%. Change it for a lower-rate address and compare the result with the invoice. For a business purchase, keep the ship-to address and the rate charged with the records.",
+      "If a seller quotes more than 8.250% for a Texas delivery, the extra amount is not sales tax. The state cap makes 8.250% the maximum combined rate, so a higher figure usually includes a fee or a different charge."
+     ]
+    },
+    {
+     "h2": "Dallas, DART and the 2% Local Cap",
+     "paragraphs": [
+      "Dallas uses the full 2.000% local allowance: 1.000% for the city and 1.000% for DART. That is why the combined rate is 8.250% rather than the 7.250% a city with only a 1.000% local tax would charge. The transit share is a fixed part of the local cap, not an add-on above it.",
+      "The cap explains why Dallas and its large neighbours look alike on a receipt. A city that wants to fund a new service through sales tax generally has to stay within the same 2.000% local ceiling, so the combined rate cannot exceed 8.250%. A lower rate usually means a city is not using the full allowance.",
+      "For a household, the practical effect is that a $2,000 monthly taxable basket costs $165 in Dallas, while the same basket at 6.250% would cost $125. The $40 difference is the local layer. Budgeting for a move should include that layer alongside property tax and rent.",
+      "Businesses in Dallas should keep the ship-to address and the rate charged with the invoice. Because the city and DART shares are fixed local taxes, a vendor that charges 8.250% for a Dallas delivery is using the standard combination; a different figure usually points to a different jurisdiction or an outdated rate table. Reconciling the invoice against the Comptroller table is the simplest check."
+     ]
+    }
+   ],
+   "nearbyIntro": "Dallas and its large neighbours mostly sit at the 8.250% cap. Use these figures as a starting point and confirm the exact address.",
+   "exemptionsIntro": "Texas exempts groceries, prescription drugs and most services. The 8.250% rate applies to taxable goods, not to every line on a receipt.",
+   "exemptions": [
+    "Unprepared groceries are exempt; restaurant meals and prepared food are taxable",
+    "Prescription drugs are exempt; most over-the-counter medicines are taxable",
+    "Most services are not taxable, but data processing and certain repairs are",
+    "Vehicles are subject to Texas motor vehicle sales tax at the registration address",
+    "Local rates cap at 2.000%, so 8.250% is the maximum combined rate"
+   ],
+   "sourceNote": "Dallas's 8.250% rate comes from the Texas Comptroller's 2026 city rate table: 6.250% state, 1.000% city and 1.000% DART.",
+   "disclaimer": "These figures are for planning, not filing. Dallas-area city and transit rates can change, so confirm with the Texas Comptroller before filing.",
+   "rateHelp": "Pre-filled with the 8.250% Dallas rate. Most Texas metros cap at the same figure; change it for a lower-rate address.",
+   "metaDescription": "Dallas sales tax is 8.25% in 2026: 6.25% Texas state, 1% city and 1% DART. See the breakdown and calculate tax on any amount.",
+   "faqs": [
+    {
+     "q": "What is the sales tax rate in Dallas?",
+     "a": "Dallas's combined rate is 8.250% in 2026: 6.250% Texas state, 1.000% City of Dallas and 1.000% Dallas Area Rapid Transit. Dallas County adds no county sales tax."
+    },
+    {
+     "q": "Why is Dallas sales tax 8.250%?",
+     "a": "Texas caps local sales tax at 2.000%. Dallas uses the full amount with a 1.000% city tax and a 1.000% DART tax."
+    },
+    {
+     "q": "How much is sales tax on $100 in Dallas?",
+     "a": "At 8.250%, tax on a $100 purchase is $8.25, for a total of $108.25."
+    },
+    {
+     "q": "Do online orders use the Dallas rate?",
+     "a": "They use the rate for the delivery address. A Dallas address is 8.250%; a lower-rate city or special district may differ."
+    },
+    {
+     "q": "Does Dallas County have a sales tax?",
+     "a": "Dallas County does not add a county sales tax. The local 2.000% is the city and DART portion."
+    },
+    {
+     "q": "Is Dallas sales tax 8.250%?",
+     "a": "Yes. Dallas is at the Texas cap: 6.250% state, 1.000% City of Dallas and 1.000% DART, for a combined 8.250%."
+    },
+    {
+     "q": "How much is sales tax on $1,000 in Dallas?",
+     "a": "At 8.250%, tax on $1,000 is $82.50, for a total of $1,082.50."
+    },
+    {
+     "q": "Are groceries taxed in Dallas?",
+     "a": "Unprepared groceries are exempt from Texas sales tax. Prepared food and restaurant meals are taxable at the combined rate."
+    },
+    {
+     "q": "How much is sales tax on a $500 purchase in Dallas?",
+     "a": "At 8.250%, tax on $500 is $41.25, for a total of $541.25."
+    },
+    {
+     "q": "Is the Dallas sales tax rate the same in Fort Worth?",
+     "a": "Fort Worth also sits at the 8.250% Texas cap. Suburban cities that do not use the full local allowance can be lower, so confirm the delivery address."
+    },
+    {
+     "q": "How do I remove sales tax from a Dallas total?",
+     "a": "Divide the tax-inclusive total by 1.0825. For example, $108.25 divided by 1.0825 is $100.00, so the tax is $8.25."
+    },
+    {
+     "q": "Is the Dallas sales tax rate the same for a business purchase?",
+     "a": "Yes. A taxable business purchase delivered in Dallas uses the same 8.250% combined rate as a consumer purchase. The difference is recordkeeping: keep the invoice showing the ship-to address and the rate charged."
+    }
+   ]
+  },
+  "san-antonio-tx": {
+   "intro": "San Antonio sales tax is 8.250% in 2026: 6.250% Texas state, 1.125% City of San Antonio and 0.875% for VIA Metropolitan Transit and related special districts. Bexar County adds no county sales tax.",
+   "heroMore": "The calculator above is pre-filled at 8.250%. San Antonio uses the full Texas local cap, but some Bexar County addresses outside the city are lower — check the delivery address.",
+   "sections": [
+    {
+     "h2": "How San Antonio Reaches the 8.250% Cap",
+     "paragraphs": [
+      "San Antonio uses the full 2.000% local allowance Texas permits, but splits it differently from Houston or Dallas. The city portion is 1.125%, and 0.875% goes to VIA Metropolitan Transit and related special districts.",
+      "Bexar County does not impose a county sales tax, so the local 2.000% is entirely city and transit. The 6.250% state rate plus that 2.000% produces the 8.250% combined rate.",
+      "The split matters if you are checking a receipt line by line: the city and transit pieces are separate local taxes, even though they appear as one combined rate."
+     ]
+    },
+    {
+     "h2": "San Antonio Compared With the Rest of Bexar County",
+     "paragraphs": [
+      "San Antonio is at the 8.250% ceiling, and most Bexar County cities that use the full local allowance match it. Some addresses outside the city are lower — the county range runs from 6.750% to 8.250% depending on the city and special districts.",
+      "That range is wider than in Houston or Dallas, so a Bexar County address deserves a check rather than an assumption. A lower-rate city can be a meaningful difference on a vehicle or a large appliance.",
+      "Texas has no state income tax, so the sales tax line matters more to take-home purchasing power than it does in California. The 8.250% rate is the ceiling, not a statewide default."
+     ]
+    },
+    {
+     "h2": "What 8.250% Means on Real Purchases",
+     "paragraphs": [
+      "At 8.250%, tax on a $100 purchase is $8.25, for a total of $108.25. On $1,500 of furniture the tax is $123.75, and on $3,200 of equipment it is $264. San Antonio is at the Texas cap, so most Bexar County cities that use the full local allowance match these figures.",
+      "The Bexar County range is wider than in Houston or Dallas. Published county tables show a county range from 6.750% to 8.250%, so an address outside San Antonio can be meaningfully lower. On $1,500, 6.750% adds $101.25 and 8.250% adds $123.75, a $22.50 difference.",
+      "For a vehicle, Texas taxes the sale at the registration address and reports motor vehicle tax separately. The 8.250% figure is a planning estimate for goods, not a substitute for the motor vehicle calculation."
+     ]
+    },
+    {
+     "h2": "Online Orders, Services and Exemptions",
+     "paragraphs": [
+      "Texas sources the sale to the delivery address. An online marketplace seller with Texas nexus should collect the local rate for the ship-to address. If the seller does not, the buyer may owe Texas use tax at the same combined rate.",
+      "Most services are outside Texas sales tax, but data processing, certain repairs and some telecommunications services are taxable. A mixed invoice should separate the taxable and non-taxable lines.",
+      "Groceries and prescription drugs are exempt; prepared food and most over-the-counter medicines are taxable. Texas also has separate motor vehicle and special-item rules, so the general 8.250% rate is a planning figure rather than a full tax opinion."
+     ]
+    },
+    {
+     "h2": "Checking the Rate for a San Antonio-Area Address",
+     "paragraphs": [
+      "Start with the Texas Comptroller's current city rate table. San Antonio is at the cap, but a lower-rate Bexar County city or special district can produce a lower combined rate. The table shows the state, city and transit/special-district pieces separately.",
+      "The calculator above is pre-filled at 8.250%. Change it for a lower-rate address and compare the result with the invoice. For a business purchase, keep the ship-to address and the rate charged with the records.",
+      "If a seller quotes more than 8.250% for a Texas delivery, the extra amount is not sales tax. The state cap makes 8.250% the maximum combined rate, so a higher figure usually includes a fee or a different charge."
+     ]
+    },
+    {
+     "h2": "San Antonio's Split: City, VIA and Special Districts",
+     "paragraphs": [
+      "San Antonio's local 2.000% is not a single city tax. The city portion is 1.125%, and 0.875% goes to VIA Metropolitan Transit and related special districts. The split matters for policy and for reading a receipt, even though the customer sees one combined 8.250% rate.",
+      "Bexar County's range is wider than the other large Texas metros. Published tables show addresses from 6.750% to 8.250%, so a purchase outside San Antonio can be meaningfully cheaper. On $3,200 of equipment, 6.750% adds $216 and 8.250% adds $264, a $48 difference.",
+      "San Antonio's tourism and military footprint means many purchases are made by visitors and temporary residents. The delivery address still decides the rate: a hotel gift shop in San Antonio uses the city rate, while an online order shipped to a Bexar County address outside the city may use a lower one.",
+      "For a business, the split also matters for records. The city and transit shares are separate local taxes even though the buyer sees one 8.250% line. A vendor invoice that shows the combined rate is enough for the buyer, but the seller needs the jurisdiction breakdown to remit each local tax to the right authority."
+     ]
+    }
+   ],
+   "nearbyIntro": "San Antonio sits at the Texas cap, and most large Texas cities match it. Some Bexar County addresses are lower, so confirm the delivery address.",
+   "exemptionsIntro": "Texas exempts groceries, prescription drugs and most services. The 8.250% rate applies to taxable goods, not to every item on a receipt.",
+   "exemptions": [
+    "Unprepared groceries are exempt; prepared food and restaurant meals are taxable",
+    "Prescription drugs are exempt; most over-the-counter medicines are taxable",
+    "Most services are not taxable, but data processing and certain repairs are",
+    "Vehicles are subject to Texas motor vehicle sales tax at the registration address",
+    "Local rates cap at 2.000%, so 8.250% is the maximum combined rate"
+   ],
+   "sourceNote": "San Antonio's 8.250% rate comes from the Texas Comptroller's 2026 city rate table: 6.250% state, 1.125% city and 0.875% transit/special districts.",
+   "disclaimer": "These figures are for planning, not filing. Bexar County city and special-district rates vary, so confirm with the Texas Comptroller before filing.",
+   "rateHelp": "Pre-filled with the 8.250% San Antonio rate. Some Bexar County addresses are lower — change it for those.",
+   "metaDescription": "San Antonio sales tax is 8.25% in 2026: 6.25% Texas state, 1.125% city and 0.875% VIA. See the breakdown and calculate any amount.",
+   "faqs": [
+    {
+     "q": "What is the sales tax rate in San Antonio?",
+     "a": "San Antonio's combined rate is 8.250% in 2026: 6.250% Texas state, 1.125% City of San Antonio and 0.875% VIA and special districts. Bexar County adds no county sales tax."
+    },
+    {
+     "q": "Why is San Antonio's city portion 1.125%?",
+     "a": "San Antonio splits the 2.000% local allowance between a 1.125% city tax and 0.875% for VIA Metropolitan Transit and related special districts."
+    },
+    {
+     "q": "How much is sales tax on $100 in San Antonio?",
+     "a": "At 8.250%, tax on a $100 purchase is $8.25, for a total of $108.25."
+    },
+    {
+     "q": "Do online orders use the San Antonio rate?",
+     "a": "They use the rate for the delivery address. A San Antonio address is 8.250%; some Bexar County addresses outside the city are lower."
+    },
+    {
+     "q": "Does Bexar County have a sales tax?",
+     "a": "Bexar County does not add a county sales tax. The local 2.000% is the city and transit/special-district portion."
+    },
+    {
+     "q": "Is San Antonio sales tax 8.250%?",
+     "a": "Yes. San Antonio is at the Texas cap: 6.250% state, 1.125% city and 0.875% VIA/special districts, for a combined 8.250%."
+    },
+    {
+     "q": "How much is sales tax on $1,000 in San Antonio?",
+     "a": "At 8.250%, tax on $1,000 is $82.50, for a total of $1,082.50."
+    },
+    {
+     "q": "Are groceries taxed in San Antonio?",
+     "a": "Unprepared groceries are exempt from Texas sales tax. Prepared food and restaurant meals are taxable at the combined rate."
+    },
+    {
+     "q": "How much is sales tax on a $500 purchase in San Antonio?",
+     "a": "At 8.250%, tax on $500 is $41.25, for a total of $541.25."
+    },
+    {
+     "q": "Is the San Antonio rate the same at the airport?",
+     "a": "The airport is inside San Antonio, so taxable goods bought there use the city's 8.250% combined rate unless a special district applies. Confirm with the seller's register receipt."
+    },
+    {
+     "q": "How do I remove sales tax from a San Antonio total?",
+     "a": "Divide the tax-inclusive total by 1.0825. For example, $108.25 divided by 1.0825 is $100.00, so the tax is $8.25."
     }
    ]
   }

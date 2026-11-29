@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import PaycheckCalculator from "./components/PaycheckCalculator";
 import { SiteFooter, SiteHeader } from "./components/SiteChrome";
-import { SituationHub } from "./components/StateSituationPages";
+import { homepageSalesTaxCities, newSalesTaxPages, pct } from "./lib/salesTax";
 
 export const metadata: Metadata = {
   title: "Paycheck Calculator - Calculate Your Take-Home Pay After Taxes",
@@ -20,6 +20,7 @@ export const metadata: Metadata = {
 
 export default function Home() {
   const canonical = "https://www.paycheckscalculator.org";
+  const newPages = newSalesTaxPages();
 
   const webAppSchema = {
     "@context": "https://schema.org",
@@ -55,12 +56,12 @@ export default function Home() {
   };
 
   return (
-    <main>
+    <>
+      <SiteHeader compact />
+      <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webAppSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }} />
-
-      <SiteHeader />
 
       {/* Hero */}
       <section className="hero">
@@ -71,7 +72,7 @@ export default function Home() {
       </div>
         <PaycheckCalculator />
         <div className="hero-more">
-          <p>Whether you are paid weekly, biweekly, semi-monthly, or monthly, our calculator helps you understand how much money you will actually receive in your paycheck.</p>
+          <p>Whether you are paid weekly, biweekly, semi-monthly, or monthly, our calculator helps you understand how much money you will actually receive in your paycheck. Paid every two weeks? A biweekly paycheck calculator shows take-home on each of your 26 checks and ranks all 50 states.</p>
           <p>Estimate your net pay by accounting for common deductions including federal income tax, state taxes, Social Security, Medicare, and other payroll deductions.</p>
         </div>
         <div className="trust-row">
@@ -84,6 +85,43 @@ export default function Home() {
           <p>The calculation considers important payroll factors, including: gross wages, federal income tax, state income tax, Social Security tax, Medicare tax, and employee deductions.</p>
           <p>Your final paycheck amount may vary depending on your personal tax situation, benefits, retirement contributions, and employer-specific deductions.</p>
         </div>
+      </section>
+
+      {/* Sales tax by city — the six city pages in the 8–12 position band.
+          These get the homepage link; the rest stay reachable from /sales-tax
+          and from their own county page. */}
+      <section className="seo-section">
+        <p className="kicker">SALES TAX BY CITY</p>
+        <h2>Sales Tax Rates Where You Live</h2>
+        <p>
+          Sales tax follows the delivery address, not the billing address, so the rate you pay can differ from the
+          county figure by a full point. These are the city pages closest to breaking into the top results — pick
+          yours for the published rate, the state base and district breakdown, and a calculator already set to it.
+        </p>
+        <div className="tool-links">
+          {homepageSalesTaxCities.map(l => (
+            <a key={l.slug} href={`/sales-tax/${l.slug}`}>
+              <b>{l.name} Sales Tax</b>
+              <span>{pct(l.rate)} combined rate →</span>
+            </a>
+          ))}
+          <a href="/sales-tax">
+            <b>See All City Rates</b>
+            <span>Every city and county rate we publish →</span>
+          </a>
+        </div>
+        {/* New-page launch rule: five days on the homepage, then the link expires. */}
+        {newPages.length > 0 && (
+          <p style={{ marginTop: 16, color: "#667a8a", fontSize: 14 }}>
+            New this week:{" "}
+            {newPages.map((l, i) => (
+              <span key={l.slug}>
+                <a className="text-link" href={`/sales-tax/${l.slug}`}>{l.name} sales tax</a>
+                {i < newPages.length - 1 ? (i === newPages.length - 2 ? " and " : ", ") : "."}
+              </span>
+            ))}
+          </p>
+        )}
       </section>
 
       {/* How Does a Paycheck Calculator Work? */}
@@ -158,21 +196,9 @@ export default function Home() {
           <a href="/pennsylvania-paycheck-calculator"><b>Pennsylvania Paycheck Calculator</b><span>Flat rate with local tax options →</span></a>
           <a href="/georgia-paycheck-calculator"><b>Georgia Paycheck Calculator</b><span>Flat rate with allowances →</span></a>
           <a href="/ohio-paycheck-calculator"><b>Ohio Paycheck Calculator</b><span>State, city and school district tax →</span></a>
-          <a href="/michigan-paycheck-calculator"><b>Michigan Paycheck Calculator</b><span>4.25% plus Detroit and city tax →</span></a>
-          <a href="/oklahoma-paycheck-calculator"><b>Oklahoma Paycheck Calculator</b><span>New 4.5% top rate for 2026 →</span></a>
-          <a href="/montana-paycheck-calculator"><b>Montana Paycheck Calculator</b><span>HB 337 brackets, 4.7% and 5.65% →</span></a>
-          <a href="/utah-paycheck-calculator"><b>Utah Paycheck Calculator</b><span>Flat 4.45% after the 2026 cut →</span></a>
-          <a href="/vermont-paycheck-calculator"><b>Vermont Paycheck Calculator</b><span>W-4VT and Child Care Contribution →</span></a>
-          <a href="/south-dakota-paycheck-calculator"><b>South Dakota Paycheck Calculator</b><span>No state or local income tax →</span></a>
           <a href="/state-paycheck-calculators"><b>All State Calculators</b><span>Browse all 52 location engines →</span></a>
         </div>
       </section>
-
-      <SituationHub
-        kicker="PAYCHECK SITUATIONS"
-        heading="Paycheck Calculators for Bonuses, Dependents, and Child Support"
-        intro="A bonus, a new child, or a support order changes your paycheck in ways a standard calculator does not show. These state calculators apply each state's own withholding rules to the situation."
-      />
 
       {/* Salary → hourly */}
       <section className="seo-section">
@@ -181,14 +207,7 @@ export default function Home() {
         <p>Paid a salary? Pick your income to see what it works out to per hour, per paycheck and per month — before and after taxes in all 52 supported states.</p>
         <div className="tool-links">
           <a href="/salary/40000-after-tax-calculator"><b>$40,000 a Year Is How Much an Hour?</b><span>$19.23 an hour at 40 hrs/week →</span></a>
-          <a href="/salary/45000-after-tax-calculator"><b>$45,000 a Year Is How Much an Hour?</b><span>$21.63 an hour at 40 hrs/week →</span></a>
-          <a href="/salary/50000-after-tax-calculator"><b>$50,000 a Year Is How Much an Hour?</b><span>$24.04 an hour at 40 hrs/week →</span></a>
-          <a href="/salary/55000-after-tax-calculator"><b>$55,000 a Year Is How Much an Hour?</b><span>$26.44 an hour at 40 hrs/week →</span></a>
-          <a href="/salary/60000-after-tax-calculator"><b>$60,000 a Year Is How Much an Hour?</b><span>$28.85 an hour at 40 hrs/week →</span></a>
-          <a href="/salary/70000-after-tax-calculator"><b>$70,000 a Year Is How Much an Hour?</b><span>$33.65 an hour at 40 hrs/week →</span></a>
           <a href="/salary/75000-after-tax-calculator"><b>$75,000 a Year Is How Much an Hour?</b><span>$36.06 an hour at 40 hrs/week →</span></a>
-          <a href="/salary/80000-after-tax-calculator"><b>$80,000 a Year Is How Much an Hour?</b><span>$38.46 an hour at 40 hrs/week →</span></a>
-          <a href="/salary/100000-after-tax-calculator"><b>$100,000 a Year Is How Much an Hour?</b><span>$48.08 an hour at 40 hrs/week →</span></a>
           <a href="/salary"><b>All Salaries ($25k–$300k)</b><span>Browse every salary-to-hourly page →</span></a>
         </div>
       </section>
@@ -200,14 +219,7 @@ export default function Home() {
         <p>Paid by the hour? Pick your rate to see what it adds up to per year, per month and per paycheck — before and after taxes in all 52 supported states.</p>
         <div className="tool-links">
           <a href="/hourly/15-paycheck-calculator"><b>$15 an Hour Is How Much a Year?</b><span>$31,200 a year at 40 hrs/week →</span></a>
-          <a href="/hourly/17-paycheck-calculator"><b>$17 an Hour Is How Much a Year?</b><span>$35,360 a year at 40 hrs/week →</span></a>
-          <a href="/hourly/20-paycheck-calculator"><b>$20 an Hour Is How Much a Year?</b><span>$41,600 a year at 40 hrs/week →</span></a>
-          <a href="/hourly/22-paycheck-calculator"><b>$22 an Hour Is How Much a Year?</b><span>$45,760 a year at 40 hrs/week →</span></a>
           <a href="/hourly/25-paycheck-calculator"><b>$25 an Hour Is How Much a Year?</b><span>$52,000 a year at 40 hrs/week →</span></a>
-          <a href="/hourly/30-paycheck-calculator"><b>$30 an Hour Is How Much a Year?</b><span>$62,400 a year at 40 hrs/week →</span></a>
-          <a href="/hourly/35-paycheck-calculator"><b>$35 an Hour Is How Much a Year?</b><span>$72,800 a year at 40 hrs/week →</span></a>
-          <a href="/hourly/40-paycheck-calculator"><b>$40 an Hour Is How Much a Year?</b><span>$83,200 a year at 40 hrs/week →</span></a>
-          <a href="/hourly/50-paycheck-calculator"><b>$50 an Hour Is How Much a Year?</b><span>$104,000 a year at 40 hrs/week →</span></a>
           <a href="/hourly-paycheck-calculator"><b>All Hourly Rates ($10–$150)</b><span>Browse every hourly-to-yearly page →</span></a>
         </div>
       </section>
@@ -275,13 +287,10 @@ export default function Home() {
       {/* Tax return worksheets */}
       <section className="seo-section">
         <p className="kicker">TAX RETURN WORKSHEETS</p>
-        <h2>2026 Form 1040 Tax Worksheets</h2>
+        <h2>2026 Form 1040 Tax Worksheets and Tables</h2>
         <div className="tool-links">
           <a href="/qualified-dividends-and-capital-gain-tax-worksheet"><b>Qualified Dividends and Capital Gain Tax Worksheet</b><span>All 25 lines, calculator and printable PDF →</span></a>
-          <a href="/tax-computation-worksheet"><b>2026 Tax Computation Worksheet</b><span>Tax on $100,000 or more →</span></a>
-          <a href="/estimated-tax-worksheet"><b>2026 Estimated Tax Worksheet</b><span>Form 1040-ES quarterly payments →</span></a>
-          <a href="/form-1040-line-16"><b>Form 1040 Line 16</b><span>Which method figures your tax →</span></a>
-          <a href="/publication-505"><b>IRS Publication 505 (2026)</b><span>Withholding and estimated tax worksheets →</span></a>
+          <a href="/capital-gains-tax-rate-2026"><b>Capital Gains Tax Rate 2026</b><span>0%, 15% and 20% brackets with a calculator →</span></a>
         </div>
       </section>
 
@@ -290,14 +299,12 @@ export default function Home() {
         <p className="kicker">MORE PAYCHECK TOOLS</p>
         <h2>Related Paycheck Tools</h2>
         <div className="tool-links">
-          <a href="/biweekly-paycheck-calculator"><b>Biweekly paycheck calculator</b><span>Estimate one of 26 yearly paychecks →</span></a>
-          <a href="/hourly-paycheck-calculator"><b>Hourly paycheck calculator</b><span>Include regular and overtime hours →</span></a>
           <a href="/how-much-tax-is-taken-from-my-paycheck"><b>How much tax is taken out?</b><span>Explore each paycheck deduction →</span></a>
-          <a href="/methodology"><b>Calculation methodology</b><span>Official sources and update history →</span></a>
         </div>
       </section>
 
-      <SiteFooter showPartnerZone />
-    </main>
+      </main>
+      <SiteFooter compact />
+    </>
   );
 }

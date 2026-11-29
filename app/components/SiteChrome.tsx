@@ -1,7 +1,25 @@
 import statesData from "../data/states.json";
-import { salesTaxLocations } from "../lib/salesTax";
 
-export function SiteHeader() {
+export function SiteHeader({ compact = false }: { compact?: boolean } = {}) {
+  // The homepage is a lean entry point: it links the calculator hubs, not every
+  // page in the nav. The full menu stays on every other page.
+  if (compact) {
+    return (
+      <header className="site-header">
+        <a className="brand" href="/">
+          <span className="brand-mark">★</span>
+          <span>Paycheck <b>Atlas</b></span>
+        </a>
+        <nav aria-label="Main navigation">
+          <a href="/state-paycheck-calculators">All States</a>
+          <a href="/sales-tax">Sales Tax</a>
+          <a href="/blog">Blog</a>
+        </nav>
+        <span className="year-pill">2026 methods</span>
+      </header>
+    );
+  }
+
   return (
     <header className="site-header">
       <a className="brand" href="/">
@@ -22,10 +40,10 @@ export function SiteHeader() {
               <a href="/hourly-paycheck-calculator">Hourly Pay</a>
               <div className="nav-panel-divider" />
               <div className="nav-group-label">By Frequency</div>
-              <a href="/biweekly-paycheck-calculator">Biweekly Pay</a>
-              <a href="/weekly-paycheck-calculator">Weekly Pay</a>
-              <a href="/semimonthly-paycheck-calculator">Semimonthly Pay</a>
-              <a href="/monthly-paycheck-calculator">Monthly Pay</a>
+              <a href="/biweekly-paycheck-calculator">Biweekly Paycheck</a>
+              <a href="/weekly-paycheck-calculator">Weekly Paycheck</a>
+              <a href="/semimonthly-paycheck-calculator">Semimonthly Paycheck</a>
+              <a href="/monthly-paycheck-calculator">Monthly Paycheck</a>
             </div>
             <div>
               <div className="nav-group-label">State Income Tax</div>
@@ -54,6 +72,9 @@ export function SiteHeader() {
               <a href="/qualified-dividends-and-capital-gain-tax-worksheet">Qualified Dividends</a>
               <a href="/tax-computation-worksheet">Tax Computation Worksheet</a>
               <a href="/estimated-tax-worksheet">Estimated Tax Worksheet</a>
+              <a href="/capital-gains-tax-rate-2026">Capital Gains Tax Rates</a>
+              <a href="/standard-deduction-2026">Standard Deduction 2026</a>
+              <a href="/tax-table-2026">2026 Tax Table</a>
             </div>
           </div>
         </div>
@@ -71,15 +92,6 @@ export function SiteHeader() {
               <a href="/florida-paycheck-calculator">Florida</a>
               <a href="/new-jersey-paycheck-calculator">New Jersey</a>
               <a href="/illinois-paycheck-calculator">Illinois</a>
-              <div className="nav-panel-divider" />
-              <div className="nav-group-label">Texas by Situation</div>
-              <a href="/texas-paycheck-calculator-with-bonus">Texas With Bonus</a>
-              <a href="/texas-paycheck-calculator-with-dependents">Texas With Dependents</a>
-              <a href="/texas-paycheck-calculator-with-child-support">Texas With Child Support</a>
-              <div className="nav-group-label">Bonus by State</div>
-              <a href="/illinois-paycheck-calculator-with-bonus">Illinois With Bonus</a>
-              <a href="/ohio-paycheck-calculator-with-bonus">Ohio With Bonus</a>
-              <a href="/florida-paycheck-calculator-with-bonus">Florida With Bonus</a>
             </div>
             <div>
               <div className="nav-group-label">Biweekly by State</div>
@@ -96,25 +108,10 @@ export function SiteHeader() {
         {/* Sales Tax dropdown */}
         <div className="nav-item">
           <span className="nav-trigger">Sales Tax <span className="nav-caret">▾</span></span>
-          <div className="nav-panel nav-panel-cols3 nav-panel-centered">
-            <div className="nav-panel-span">
-              <div className="nav-group-label">Sales Tax Calculators</div>
-              <div className="nav-panel-row">
-                <a href="/sales-tax">All Sales Tax Rates →</a>
-                <a href="/ohio-sales-tax-calculator">Ohio — All 88 Counties</a>
-              </div>
-              <div className="nav-panel-divider" />
-              <div className="nav-group-label">By City &amp; County</div>
-            </div>
-            {[0, 1, 2].map((col) => (
-              <div key={col}>
-                {salesTaxLocations
-                  .slice(Math.ceil(salesTaxLocations.length / 3) * col, Math.ceil(salesTaxLocations.length / 3) * (col + 1))
-                  .map((l) => (
-                    <a key={l.slug} href={`/sales-tax/${l.slug}`}>{l.name}, {l.stateAbbr}</a>
-                  ))}
-              </div>
-            ))}
+          <div className="nav-panel">
+            <div className="nav-group-label">Sales Tax Calculators</div>
+            <a href="/sales-tax">All city and county rates →</a>
+            <a href="/ohio-sales-tax-calculator">Ohio — All 88 Counties</a>
           </div>
         </div>
 
@@ -137,10 +134,28 @@ export function SiteHeader() {
   );
 }
 
-// Directory badges render on the homepage footer and the /partners page only,
-// so the reciprocal links don't repeat across every page of the site.
-export function SiteFooter({ showPartnerZone = false }: { showPartnerZone?: boolean } = {}) {
+// Directory badges live on /partners. SiteFooter can still opt in with
+// showPartnerZone, but the homepage now uses compact chrome without them.
+export function SiteFooter({ showPartnerZone = false, compact = false }: { showPartnerZone?: boolean; compact?: boolean } = {}) {
   const states = statesData.filter((s) => !s.isCity);
+  if (compact) {
+    return (
+      <footer>
+        <a className="brand" href="/">
+          <span className="brand-mark">★</span>
+          <span>Paycheck <b>Atlas</b></span>
+        </a>
+        <p>Independent, source-backed paycheck estimates.</p>
+        <p className="disclaimer">
+          <a href="/state-paycheck-calculators">All state calculators</a> ·{" "}
+          <a href="/sales-tax">All sales tax rates</a> ·{" "}
+          <a href="/methodology">Methodology & sources</a> ·{" "}
+          <a href="/about">About</a> ·{" "}
+          <a href="/contact">Contact</a>
+        </p>
+      </footer>
+    );
+  }
   return (
     <footer>
       <a className="brand" href="/">
@@ -159,11 +174,8 @@ export function SiteFooter({ showPartnerZone = false }: { showPartnerZone?: bool
       <div className="footer-blog">
         <p className="footer-blog-title">Sales Tax Rates</p>
         <div className="footer-blog-grid">
-          {salesTaxLocations.map((l) => (
-            <a key={l.slug} href={`/sales-tax/${l.slug}`}>{l.name} Sales Tax</a>
-          ))}
-          <a href="/ohio-sales-tax-calculator">Ohio Sales Tax Calculator</a>
           <a href="/sales-tax">All sales tax calculators →</a>
+          <a href="/ohio-sales-tax-calculator">Ohio Sales Tax Calculator</a>
         </div>
       </div>
       <div className="footer-blog">
@@ -173,10 +185,6 @@ export function SiteFooter({ showPartnerZone = false }: { showPartnerZone?: bool
           <a href="/blog/how-to-calculate-gross-monthly-income-from-biweekly-paycheck">Gross Monthly Income From Biweekly Pay</a>
           <a href="/blog/how-to-calculate-taxes-on-paycheck-in-texas">How to Calculate Taxes on a Texas Paycheck</a>
           <a href="/blog/how-to-calculate-401k-from-paycheck">How to Calculate 401k From Paycheck</a>
-          <a href="/blog/semimonthly-vs-biweekly">Semimonthly vs Biweekly Pay</a>
-          <a href="/blog/how-many-pay-periods-in-a-year">How Many Pay Periods in a Year</a>
-          <a href="/blog/what-is-fica-tax">What Is FICA Tax</a>
-          <a href="/blog/gross-pay-vs-net-pay">Gross Pay vs Net Pay</a>
           <a href="/paycheck-taxes">How Much Taxes Deducted From Paycheck Texas</a>
           <a href="/how-much-tax-is-taken-from-my-paycheck">How Much Tax Is Taken From My Paycheck</a>
           <a href="/methodology">How We Calculate Paycheck Taxes</a>

@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { SiteFooter, SiteHeader } from "../components/SiteChrome";
-import SalesTaxCalculator from "../components/SalesTaxCalculator";
-import { ohioRateSummary, ohioSalesTax, pct, salesTaxLocations } from "../lib/salesTax";
+import { countyAnchor, countyGroups, ohioRateSummary, ohioSalesTax, pct, salesTaxLocations, stateSalesTaxOverview } from "../lib/salesTax";
 
 const YEAR = "2026";
-const TITLE = `Sales Tax Calculator ${YEAR} — City and County Rates`;
-const DESCRIPTION = `Free sales tax calculator with ${YEAR} rates for Los Angeles, San Jose, Orange County, Austin and all 88 Ohio counties. Add or remove tax.`;
+const TITLE = `Sales Tax Rates by City and County ${YEAR} — Directory`;
+const DESCRIPTION = `Browse ${YEAR} sales tax rates by state, county and city. California, Texas and Ohio pages with the state base, local district taxes, city rates and a calculator on every page.`;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -23,7 +22,7 @@ export const metadata: Metadata = {
 export default function SalesTaxHub() {
   const ohio = ohioRateSummary();
   const sorted = [...salesTaxLocations].sort((a, b) => b.rate - a.rate);
-  const pickerOptions = sorted.map(l => ({ name: `${l.name}, ${l.stateAbbr}`, rate: l.rate }));
+  const caOverview = stateSalesTaxOverview.CA;
 
   const breadcrumbSchema = {
     "@context": "https://schema.org",
@@ -33,43 +32,59 @@ export default function SalesTaxHub() {
       { "@type": "ListItem", position: 2, name: "Sales Tax", item: "https://www.paycheckscalculator.org/sales-tax" },
     ],
   };
-  const appSchema = {
+  const collectionSchema = {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: "Sales Tax Calculator",
+    "@type": "CollectionPage",
+    name: TITLE,
     url: "https://www.paycheckscalculator.org/sales-tax",
-    applicationCategory: "FinanceApplication",
-    operatingSystem: "Any",
-    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     description: DESCRIPTION,
+    hasPart: salesTaxLocations.map(l => ({
+      "@type": "WebPage",
+      name: `${l.name} sales tax`,
+      url: `https://www.paycheckscalculator.org/sales-tax/${l.slug}`,
+    })),
   };
 
   return (
-    <main>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+    <>
       <SiteHeader />
-
+      <main>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <section className="hero">
-        <div className="eyebrow">{YEAR} SALES TAX CALCULATOR</div>
-        <h1>Sales Tax <em>Calculator</em></h1>
+        <div className="eyebrow">{YEAR} SALES TAX RATE DIRECTORY</div>
+        <h1>Sales Tax Rates <em>by City and County</em></h1>
         <div className="hero-intro">
           <p>
-            This sales tax calculator works out the tax on any purchase, or pulls the tax back out of a receipt total.
-            Pick a city below to load its published rate, or type a rate of your own.
+            Pick a state or a city page. Every page carries the rate from the taxing agency&apos;s own table, the
+            breakdown between the state base and the local districts, the effective date, and a calculator pre-filled
+            with that rate. Open the closest city page and change the rate if your delivery address differs.
           </p>
         </div>
-        <SalesTaxCalculator
-          defaultRate={sorted[0].rate}
-          defaultAmount={250}
-          placeLabel={`${sorted[0].name}, ${sorted[0].stateAbbr}`}
-          options={pickerOptions}
-          optionLabel="City or county"
-        />
+        <div className="tool-links">
+          {caOverview && (
+            <a href={caOverview.href}>
+              <b>California sales tax rates</b>
+              <span>All {caOverview.count} city and county pages →</span>
+            </a>
+          )}
+          <a href="/sales-tax/austin-tx">
+            <b>Texas sales tax rates</b>
+            <span>Austin, Houston, Dallas and San Antonio →</span>
+          </a>
+          <a href="/ohio-sales-tax-calculator">
+            <b>Ohio sales tax rates</b>
+            <span>All {ohio.countyCount} counties →</span>
+          </a>
+          <a href="/sales-tax/rate-lookup">
+            <b>Check an exact address</b>
+            <span>Address or ZIP lookup for CA and TX →</span>
+          </a>
+        </div>
         <div className="trust-row">
           <span>Official agency rate tables</span>
-          <span>Add or remove tax</span>
-          <span>Free to Use</span>
+          <span>City and county pages</span>
+          <span>Calculator on every page</span>
         </div>
       </section>
 
@@ -80,7 +95,7 @@ export default function SalesTaxHub() {
           <figure className="bracket-figure">
             <img
               src="/images/sales-tax/index.svg"
-              alt={`Sales tax calculator rate comparison for ${YEAR}: combined sales tax rates for ${sorted.map(l => `${l.name} ${pct(l.rate)}`).join(", ")}`}
+              alt={`Sales tax rate comparison for ${YEAR}: combined sales tax rates for ${sorted.map(l => `${l.name} ${pct(l.rate)}`).join(", ")}`}
               width={880}
               height={360}
               loading="lazy"
@@ -117,6 +132,43 @@ export default function SalesTaxHub() {
       </article>
 
       <article className="long-seo">
+        <p className="kicker">BY COUNTY</p>
+        <h2>Sales Tax Rates by County</h2>
+        <section>
+          <p>
+            Cities inherit the county baseline and then add — or do not add — their own district taxes. Grouping the
+            published rates by county shows which cities sit at the county figure and which have moved above it. A
+            county name links to its own rate page where we publish one.
+          </p>
+          <div className="table-wrap">
+            <table>
+              <thead>
+                <tr><th>City</th><th>State</th><th>Sales tax rate</th></tr>
+              </thead>
+              {countyGroups().map(group => (
+                <tbody key={group.key} id={countyAnchor(group.county)}>
+                  <tr>
+                    <th colSpan={3}>
+                      {group.page
+                        ? <a className="text-link" href={`/sales-tax/${group.page.slug}`}>{group.county} rate</a>
+                        : `${group.county} rates`}
+                    </th>
+                  </tr>
+                  {group.cities.map(l => (
+                    <tr key={l.slug}>
+                      <td><a className="text-link" href={`/sales-tax/${l.slug}`}>{l.name}</a></td>
+                      <td>{l.stateAbbr}</td>
+                      <td>{pct(l.rate)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              ))}
+            </table>
+          </div>
+        </section>
+      </article>
+
+      <article className="long-seo">
         <p className="kicker">HOW IT WORKS</p>
         <h2>How Sales Tax Is Calculated</h2>
         <section>
@@ -140,7 +192,8 @@ export default function SalesTaxHub() {
         </section>
       </article>
 
+      </main>
       <SiteFooter />
-    </main>
+    </>
   );
 }
