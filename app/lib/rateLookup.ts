@@ -10,6 +10,7 @@ const CENSUS =
   "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress";
 const ARCGIS_GEOCODER =
   "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates";
+const PHOTON = "https://photon.komoot.io/api/";
 const STATE_ABBR: Record<string, string> = { California: "CA", Texas: "TX" };
 const CA_LAYER =
   "https://services6.arcgis.com/snwvZ3EmaoXJiugR/arcgis/rest/services/California_Sales_and_Use_Tax_Rates/FeatureServer/0/query";
@@ -109,6 +110,32 @@ async function geocodeAddress(address: string): Promise<{ point: Point; matchedA
         point: { lat: candidate.location.y, lon: candidate.location.x },
         matchedAddress: candidate.address ?? attributes.Match_addr ?? address,
         state: attributes.RegionAbbr ?? STATE_ABBR[attributes.Region ?? ""],
+      };
+    }
+  } catch {
+    // Fall through to Photon.
+  }
+
+  try {
+    const url = `${PHOTON}?q=${encodeURIComponent(address)}&limit=1`;
+    const json = (await fetchJson(url, 86400)) as {
+      features?: {
+        geometry?: { coordinates?: number[] };
+        properties?: Record<string, string>;
+      }[];
+    };
+    const feature = json.features?.[0];
+    const coords = feature?.geometry?.coordinates;
+    if (coords && coords.length === 2) {
+      const props = feature.properties ?? {};
+      const state = STATE_ABBR[props.state ?? ""] ?? (props.state?.length === 2 ? props.state : undefined);
+      const matched = [props.housenumber, props.street, props.city, props.state, props.postcode]
+        .filter(Boolean)
+        .join(", ");
+      return {
+        point: { lat: coords[1], lon: coords[0] },
+        matchedAddress: matched || address,
+        state,
       };
     }
   } catch {
@@ -301,13 +328,24 @@ export async function lookupRate(input: { address?: string; zip?: string }): Pro
       return { ok: false, error: "Enter a full street address, including city, state and ZIP." };
     }
     const geo = await geocodeAddress(address);
-    if (!geo) {
-      return { ok: false, error: "The Census geocoder could not match that address. Add a street number, city, state and ZIP, or try the ZIP lookup." };
+    if (geo) {
+      point = geo.point;
+      matchedAddress = geo.matchedAddress;
+      precision = "address";
+      state = geo.state;
+    } else {
+      // A full address should still produce a usable answer when the upstream
+      // geocoder is unavailable: fall back to the ZIP centroid and label it.
+      const zipMatch = address.match(/\b(\d{5})\b/);
+      const centroid = zipMatch ? zipCentroids[zipMatch[1]] : undefined;
+      if (!centroid) {
+        return { ok: false, error: "That address could not be geocoded. Add a street number, city, state and ZIP, or use the ZIP lookup." };
+      }
+      point = { lat: centroid.lat, lon: centroid.lon };
+      matchedAddress = `ZIP ${zipMatch![1]} centroid (address not geocoded)`;
+      precision = "zip";
+      state = centroid.state;
     }
-    point = geo.point;
-    matchedAddress = geo.matchedAddress;
-    precision = "address";
-    state = geo.state;
   } else if (zip) {
     if (!/^\d{5}$/.test(zip)) return { ok: false, error: "Enter a five-digit ZIP code." };
     const centroid = zipCentroids[zip];
