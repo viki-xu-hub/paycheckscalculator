@@ -13,6 +13,7 @@ import {
   YEAR,
   standardDeduction,
 } from "../lib/taxYear2026";
+import { STANDARD_DEDUCTION_2027 } from "../lib/taxYear2027";
 
 const PATH = "/standard-deduction-2026";
 const CANONICAL = `https://www.paycheckscalculator.org${PATH}`;
@@ -149,6 +150,8 @@ export default function StandardDeductionPage() {
           <p>
             Amounts come from {REV_PROC.label} §3.14, the IRS inflation adjustments for tax year {YEAR}. Your standard
             deduction is subtracted from adjusted gross income to get the taxable income your tax is figured on.
+            Planning next year instead? The <a className="text-link" href="/2027-standard-deduction">2027 standard
+            deduction</a> is {money(STANDARD_DEDUCTION_2027.single)} single and {money(STANDARD_DEDUCTION_2027.married)} joint.
           </p>
         </div>
         <div className="trust-row">

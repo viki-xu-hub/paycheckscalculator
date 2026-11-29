@@ -75,6 +75,8 @@ export function SiteHeader({ compact = false }: { compact?: boolean } = {}) {
               <a href="/capital-gains-tax-rate-2026">Capital Gains Tax Rates</a>
               <a href="/standard-deduction-2026">Standard Deduction 2026</a>
               <a href="/tax-table-2026">2026 Tax Table</a>
+              <a href="/2027-tax-brackets">2027 Tax Brackets</a>
+              <a href="/2027-standard-deduction">Standard Deduction 2027</a>
             </div>
           </div>
         </div>

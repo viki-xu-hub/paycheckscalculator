@@ -210,6 +210,8 @@ export default function TaxTablePage() {
             <a className="text-link" href="/tax-computation-worksheet#tax-brackets">{YEAR} federal tax brackets</a>.
             Long-term gains and qualified dividends are taxed at lower rates, covered on the{" "}
             <a className="text-link" href="/capital-gains-tax-rate-2026">{YEAR} capital gains tax rate</a> page.
+            For next year, the <a className="text-link" href="/2027-tax-brackets">2027 tax brackets</a> and the{" "}
+            <a className="text-link" href="/2027-standard-deduction">2027 standard deduction</a> are already published.
           </p>
         </section>
       </article>

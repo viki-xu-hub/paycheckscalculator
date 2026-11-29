@@ -51,6 +51,8 @@ const CORE_INDEXABLE_PATHS = [
   "/capital-gains-tax-rate-2026",
   "/standard-deduction-2026",
   "/tax-table-2026",
+  "/2027-standard-deduction",
+  "/2027-tax-brackets",
   "/illinois-income-tax-calculator",
   "/pennsylvania-income-tax-calculator",
   "/georgia-income-tax-calculator",

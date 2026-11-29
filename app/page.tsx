@@ -298,6 +298,16 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Tax year 2027 */}
+      <section className="seo-section">
+        <p className="kicker">TAX YEAR 2027</p>
+        <h2>2027 Tax Brackets and Standard Deduction</h2>
+        <div className="tool-links">
+          <a href="/2027-tax-brackets"><b>2027 Tax Brackets</b><span>10% to 37%, all four filing statuses, with a calculator →</span></a>
+          <a href="/2027-standard-deduction"><b>Standard Deduction 2027</b><span>Single, joint and 65+ amounts, with a calculator →</span></a>
+        </div>
+      </section>
+
       </main>
       <SiteFooter compact />
     </>
