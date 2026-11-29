@@ -9,6 +9,7 @@ const PERIODS: Record<Freq, number> = { weekly: 52, biweekly: 26, semimonthly: 2
 
 const YEAR = 2026;
 const DEFAULT_THROUGH = `${YEAR}-08-31`;
+const HOURS_PER_YEAR = 2080; // 40 hours × 52 weeks
 
 /** Parse YYYY-MM-DD without touching the local timezone. */
 function parseDate(v: string) {
@@ -46,10 +47,12 @@ function YtdCalculator() {
     const monthsElapsed = p.mo - 1 + day / dim;
     const income = Math.max(0, ytd);
     const monthly = income / monthsElapsed;
+    const annual = monthly * 12;
     return {
       monthly,
       daily: income / dayOfYear,
-      annual: monthly * 12,
+      annual,
+      hourly: annual / HOURS_PER_YEAR,
       monthsElapsed,
       dayOfYear,
       yearDays,
@@ -86,6 +89,7 @@ function YtdCalculator() {
       <Rows>
         <Row label="Average monthly income" value={fmt2(byDate.monthly)} />
         <Row label="Average daily income" value={fmt2(byDate.daily)} />
+        <Row label="Equivalent hourly rate (2,080 h/yr)" value={fmt2(byDate.hourly)} />
         <Row label="Projected annual income" value={fmt2(byDate.annual)} strong />
       </Rows>
 

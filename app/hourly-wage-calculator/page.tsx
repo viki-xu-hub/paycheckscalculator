@@ -276,6 +276,7 @@ export default function HourlyWageCalculatorPage() {
             <a href="/net-pay-calculator"><b>Net Pay Calculator</b><span>Gross to net, line by line →</span></a>
             <a href="/salary"><b>Salary After Tax</b><span>Net pay for every salary →</span></a>
             <a href="/what-is-annual-income"><b>What Is Annual Income?</b><span>Gross vs net, and how to figure it →</span></a>
+            <a href="/ytd-calculator"><b>YTD Calculator</b><span>Year-to-date pay to annual income →</span></a>
             <a href="/overtime-calculator"><b>Overtime Calculator</b><span>Time and a half →</span></a>
             <a href="/"><b>Paycheck Calculator</b><span>Take-home pay after tax →</span></a>
           </div>

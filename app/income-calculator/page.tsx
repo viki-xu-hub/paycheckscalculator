@@ -210,6 +210,17 @@ export default function IncomeCalculatorPage() {
         </section>
       </article>
 
+      <article className="long-seo">
+        <p className="kicker">RELATED TOOLS</p>
+        <h2>More Income Calculators</h2>
+        <section>
+          <div className="tool-links">
+            <a href="/ytd-calculator"><b>YTD Calculator</b><span>Year-to-date pay to annual income →</span></a>
+            <a href="/what-is-annual-income"><b>What Is Annual Income?</b><span>Gross vs net, and how to figure it →</span></a>
+          </div>
+        </section>
+      </article>
+
       <SiteFooter />
     </main>
   );

@@ -327,6 +327,7 @@ export default function NetPayCalculatorPage() {
             <a href="/salary"><b>Salary After Tax</b><span>Net pay for every salary →</span></a>
             <a href="/gross-up-calculator"><b>Gross-Up Calculator</b><span>Net to gross →</span></a>
             <a href="/pay-stub-calculator"><b>Pay Stub Calculator</b><span>Check your stub line by line →</span></a>
+            <a href="/ytd-calculator"><b>YTD Calculator</b><span>Year-to-date pay to annual income →</span></a>
           </div>
         </section>
       </article>

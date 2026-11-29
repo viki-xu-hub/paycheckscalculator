@@ -85,9 +85,10 @@ export default function YtdCalculatorPage() {
         <h2>How to Calculate YTD Income by Hand</h2>
         <section>
           <p>
-            This <strong>YTD calculator</strong> — a year to date calculator, YTD income calculator
-            or YTD pay calculator, whichever name you searched — runs two formulas. Both start from
-            YTD gross: the running total of pay since 1 January, printed on every pay stub.
+            This <strong>YTD calculator</strong> — a year to date calculator, YTD income
+            calculator, YTD salary calculator or YTD paycheck calculator, whichever name you
+            searched — runs two formulas. Both start from YTD gross: the running total of pay
+            since 1 January, printed on every pay stub.
           </p>
           <h3>The formulas</h3>
           <ul className="checklist">
