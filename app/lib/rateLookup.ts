@@ -8,6 +8,9 @@ const txRates = txRatesRaw as Record<string, number>;
 
 const CENSUS =
   "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress";
+const ARCGIS_GEOCODER =
+  "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates";
+const STATE_ABBR: Record<string, string> = { California: "CA", Texas: "TX" };
 const CA_LAYER =
   "https://services6.arcgis.com/snwvZ3EmaoXJiugR/arcgis/rest/services/California_Sales_and_Use_Tax_Rates/FeatureServer/0/query";
 const TX_LAYER =
@@ -49,32 +52,74 @@ const title = (s: string) =>
 
 type Point = { lat: number; lon: number };
 
+async function fetchJson(url: string, revalidate: number): Promise<unknown> {
+  const res = await fetch(url, { next: { revalidate } });
+  const contentType = res.headers.get("content-type") ?? "";
+  const text = await res.text();
+  if (!res.ok || !contentType.includes("json")) {
+    throw new Error(`Rate service returned ${res.status} ${contentType}`);
+  }
+  try {
+    return JSON.parse(text) as unknown;
+  } catch {
+    throw new Error("Rate service returned non-JSON data");
+  }
+}
+
 async function geocodeAddress(address: string): Promise<{ point: Point; matchedAddress: string; state?: string } | null> {
-  const url = `${CENSUS}?address=${encodeURIComponent(address)}&benchmark=Public_AR_Current&format=json`;
-  const res = await fetch(url, { next: { revalidate: 86400 } });
-  if (!res.ok) return null;
-  const json = (await res.json()) as {
-    result?: {
-      addressMatches?: {
-        matchedAddress: string;
-        coordinates: { x: number; y: number };
-        addressComponents?: { state?: string };
+  // Census first: free and precise for US street addresses. It can return an
+  // HTML error page from some datacenter IPs, so every layer falls through to
+  // the ArcGIS World Geocoder instead of failing the whole lookup.
+  try {
+    const url = `${CENSUS}?address=${encodeURIComponent(address)}&benchmark=Public_AR_Current&format=json`;
+    const json = (await fetchJson(url, 86400)) as {
+      result?: {
+        addressMatches?: {
+          matchedAddress: string;
+          coordinates: { x: number; y: number };
+          addressComponents?: { state?: string };
+        }[];
+      };
+    };
+    const match = json.result?.addressMatches?.[0];
+    if (match) {
+      return {
+        point: { lat: match.coordinates.y, lon: match.coordinates.x },
+        matchedAddress: match.matchedAddress,
+        state: match.addressComponents?.state,
+      };
+    }
+  } catch {
+    // Fall through to ArcGIS.
+  }
+
+  try {
+    const url = `${ARCGIS_GEOCODER}?SingleLine=${encodeURIComponent(address)}&f=json&maxLocations=1&outFields=RegionAbbr,Region,Match_addr`;
+    const json = (await fetchJson(url, 86400)) as {
+      candidates?: {
+        address?: string;
+        location?: { x: number; y: number };
+        attributes?: Record<string, string>;
       }[];
     };
-  };
-  const match = json.result?.addressMatches?.[0];
-  if (!match) return null;
-  return {
-    point: { lat: match.coordinates.y, lon: match.coordinates.x },
-    matchedAddress: match.matchedAddress,
-    state: match.addressComponents?.state,
-  };
+    const candidate = json.candidates?.[0];
+    if (candidate?.location) {
+      const attributes = candidate.attributes ?? {};
+      return {
+        point: { lat: candidate.location.y, lon: candidate.location.x },
+        matchedAddress: candidate.address ?? attributes.Match_addr ?? address,
+        state: attributes.RegionAbbr ?? STATE_ABBR[attributes.Region ?? ""],
+      };
+    }
+  } catch {
+    // No match.
+  }
+
+  return null;
 }
 
 async function queryJson(url: string) {
-  const res = await fetch(url, { next: { revalidate: 3600 } });
-  if (!res.ok) throw new Error(`Rate service returned ${res.status}`);
-  return res.json();
+  return fetchJson(url, 3600);
 }
 
 async function lookupCalifornia(point: Point, precision: "address" | "zip", matchedAddress: string): Promise<LookupResult> {
