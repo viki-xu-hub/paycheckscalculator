@@ -192,7 +192,8 @@ export default function YtdCalculatorPage() {
         <section>
           <p>
             <strong>Is your withholding on track?</strong> Project the year, work out the tax on
-            that income, and compare with YTD federal tax scaled up the same way. A large refund
+            that income (the <a href="/2027-tax-brackets">2027 tax brackets</a> are already published if
+            you are projecting into next year), and compare with YTD federal tax scaled up the same way. A large refund
             means you have lent the government money interest-free; a large balance due means a
             penalty risk. Either way a new W-4 fixes it, and doing it in summer spreads the
             correction over more remaining cheques than doing it in November.

@@ -420,6 +420,12 @@ export default function QualifiedDividendsPage() {
             <a className="text-link" href="/tax-computation-worksheet">{YEAR} Tax Computation Worksheet</a>, which
             turns the bracket schedule into one multiplication and one subtraction.
           </p>
+          <p>
+            Running the same lines for the return you will file next year? The IRS has already published the{" "}
+            <a className="text-link" href="/2027-tax-brackets">2027 tax brackets</a> and the{" "}
+            <a className="text-link" href="/2027-standard-deduction">2027 standard deduction</a>, so the worksheet
+            arithmetic is unchanged — only the bracket thresholds and the deduction you start from move.
+          </p>
         </section>
       </article>
 

@@ -151,7 +151,8 @@ export default function StandardDeductionPage() {
             Amounts come from {REV_PROC.label} §3.14, the IRS inflation adjustments for tax year {YEAR}. Your standard
             deduction is subtracted from adjusted gross income to get the taxable income your tax is figured on.
             Planning next year instead? The <a className="text-link" href="/2027-standard-deduction">2027 standard
-            deduction</a> is {money(STANDARD_DEDUCTION_2027.single)} single and {money(STANDARD_DEDUCTION_2027.married)} joint.
+            deduction</a> is {money(STANDARD_DEDUCTION_2027.single)} single and {money(STANDARD_DEDUCTION_2027.married)} joint,
+            with the matching <a className="text-link" href="/2027-tax-brackets">2027 tax brackets</a>.
           </p>
         </div>
         <div className="trust-row">

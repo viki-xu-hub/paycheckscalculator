@@ -310,6 +310,12 @@ export default function TaxComputationWorksheetPage() {
             married filing jointly and {money(statusByKey.head.standardDeduction)} head of household. A single filer
             needs AGI of about {money(100000 + single.standardDeduction)} before the worksheet applies at all.
           </p>
+          <p>
+            Next year&apos;s version is already out: the{" "}
+            <a className="text-link" href="/2027-tax-brackets">2027 federal income tax brackets</a> and the{" "}
+            <a className="text-link" href="/2027-standard-deduction">2027 standard deduction</a> come from IRS Revenue
+            Procedure 2026-35, and Sections A–D work exactly the same way against those numbers.
+          </p>
         </section>
       </article>
 
