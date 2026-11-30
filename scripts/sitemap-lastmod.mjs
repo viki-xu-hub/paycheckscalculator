@@ -36,6 +36,11 @@ const DATA_DEPS = [
   { test: p => p.startsWith("/biweekly"), files: ["app/data/biweekly-pay-editorial.json", "app/data/biweekly-pay-state-editorial.json"] },
   { test: p => p.startsWith("/salary"), files: ["app/data/salary.json"] },
   { test: p => p.startsWith("/hourly"), files: ["app/data/hourly-rates.json"] },
+  // State situation pages are rendered from two config files: CA/NY have their own,
+  // the other states share stateSituations.ts. Keep the dependency split so a CA-only
+  // edit does not bump Florida or Texas lastmod.
+  { test: p => /^\/(california|new-york)-paycheck-calculator-with-/.test(p), files: ["app/lib/stateSituationsCaNy.ts"] },
+  { test: p => /-paycheck-calculator-with-/.test(p), files: ["app/lib/stateSituations.ts"] },
   { test: p => /^\/[a-z-]+-paycheck-calculator$/.test(p) || /income-tax-calculator$/.test(p) || /-state-tax-calculator$/.test(p), files: ["app/data/states.json", "app/data/state-editorial.json"] },
   { test: p => p.startsWith("/blog"), files: ["app/lib/blogPosts.ts"] },
   { test: p => p.startsWith("/2027-"), files: ["app/lib/taxYear2027.ts"] },
