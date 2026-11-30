@@ -19,6 +19,7 @@ const salaries = salaryRaw as SalaryData[];
 const salaryBySlug = Object.fromEntries(salaries.map(s => [s.slug, s]));
 
 const fmt = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+const fmt2 = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 export function generateStaticParams() {
   return salaries.map(s => ({ amount: s.slug }));
@@ -206,6 +207,97 @@ export default async function SalaryCalculatorPage(
           </p>
         </section>
       </article>
+
+      {s.amount === 65000 && (
+        <article className="long-seo">
+          <p className="kicker">$65,000 IN 2026</p>
+          <h2>What $65,000 a Year Looks Like on a Paycheck</h2>
+          <section>
+            <p>
+              $65,000 a year is <strong>$31.25 an hour</strong> at 2,080 hours, <strong>$5,416.67 a month</strong>,{" "}
+              <strong>$2,500 biweekly</strong> and <strong>$1,250 a week</strong> before taxes. The hourly-rate view of
+              this salary sits one click away: <a href="/hourly/31-paycheck-calculator">$31 an hour after taxes</a> is
+              $64,480 a year at 40 hours, $520 less than $65,000, because $31 an hour is $31 × 2,080, not $65,000 ÷ 2,080.
+              Use this page when the offer is stated as a salary; use the $31 page when the offer is stated as an hourly
+              rate.
+            </p>
+            <div style={{ overflowX: "auto", marginTop: 16 }}>
+              <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14 }}>
+                <thead>
+                  <tr style={{ borderBottom: "2px solid #e0e7ef" }}>
+                    <th style={{ textAlign: "left", padding: "8px 10px", fontWeight: 600 }}>Pay period</th>
+                    <th style={{ textAlign: "right", padding: "8px 10px", fontWeight: 600 }}>Gross</th>
+                    <th style={{ textAlign: "right", padding: "8px 10px", fontWeight: 600 }}>Federal</th>
+                    <th style={{ textAlign: "right", padding: "8px 10px", fontWeight: 600 }}>Social Security</th>
+                    <th style={{ textAlign: "right", padding: "8px 10px", fontWeight: 600 }}>Medicare</th>
+                    <th style={{ textAlign: "right", padding: "8px 10px", fontWeight: 600 }}>Take-home (TX)</th>
+                    <th style={{ textAlign: "right", padding: "8px 10px", fontWeight: 600 }}>Checks/year</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {[
+                    { label: "Annual", gross: 65000, fed: 5620, ss: 4030, med: 942.5, net: 54407.5, checks: 1 },
+                    { label: "Monthly", gross: 65000 / 12, fed: 5620 / 12, ss: 4030 / 12, med: 942.5 / 12, net: 54407.5 / 12, checks: 12 },
+                    { label: "Semimonthly", gross: 65000 / 24, fed: 5620 / 24, ss: 4030 / 24, med: 942.5 / 24, net: 54407.5 / 24, checks: 24 },
+                    { label: "Biweekly", gross: 2500, fed: 216.15, ss: 155, med: 36.25, net: 2092.6, checks: 26 },
+                    { label: "Weekly", gross: 1250, fed: 108.08, ss: 77.5, med: 18.13, net: 1046.3, checks: 52 },
+                  ].map((row, i) => (
+                    <tr key={row.label} style={{ borderBottom: "1px solid #e0e7ef", background: i % 2 === 0 ? "transparent" : "rgba(0,0,0,0.02)" }}>
+                      <td style={{ padding: "8px 10px", fontWeight: 500 }}>{row.label}</td>
+                      <td style={{ textAlign: "right", padding: "8px 10px", fontVariantNumeric: "tabular-nums" }}>{fmt2.format(row.gross)}</td>
+                      <td style={{ textAlign: "right", padding: "8px 10px", fontVariantNumeric: "tabular-nums" }}>{fmt2.format(row.fed)}</td>
+                      <td style={{ textAlign: "right", padding: "8px 10px", fontVariantNumeric: "tabular-nums" }}>{fmt2.format(row.ss)}</td>
+                      <td style={{ textAlign: "right", padding: "8px 10px", fontVariantNumeric: "tabular-nums" }}>{fmt2.format(row.med)}</td>
+                      <td style={{ textAlign: "right", padding: "8px 10px", fontVariantNumeric: "tabular-nums", fontWeight: 600 }}>{fmt2.format(row.net)}</td>
+                      <td style={{ textAlign: "right", padding: "8px 10px", fontVariantNumeric: "tabular-nums" }}>{row.checks}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p style={{ color: "#667a8a", lineHeight: 1.7, fontSize: 13, marginTop: 12 }}>
+              Single filer, standard W-4, Texas, no pre-tax deductions, 2026 withholding tables. Per-check figures are
+              rounded; the annual row uses the unrounded withholding totals.
+            </p>
+          </section>
+          <section>
+            <h3>$65,000 after tax by state</h3>
+            <p>
+              The federal lines are the same everywhere, but the state line is not. At $65,000 single, Texas keeps{" "}
+              <strong>{fmt2.format(54407.5)}</strong> a year, California keeps {fmt2.format(51222.17)} after state income
+              tax and SDI, and New York keeps {fmt2.format(51180.9)} after state tax and PFL. That is a{" "}
+              {fmt2.format(54407.5 - 51222.17)} gap between Texas and California on the same salary, or{" "}
+              {fmt2.format((54407.5 - 51222.17) / 26)} per biweekly check.
+            </p>
+          </section>
+          <section>
+            <h3>What a 6% 401(k) does to $65,000</h3>
+            <p>
+              A 6% traditional 401(k) contribution is $3,900 a year, or $150 per biweekly check. It lowers federal
+              taxable wages, so federal withholding falls from $5,620 to about $5,152, a $468 tax saving. The net cost of
+              the contribution is therefore about {fmt2.format(3432)} a year, and Texas take-home falls from{" "}
+              {fmt2.format(54407.5)} to {fmt2.format(50975.5)}. The <a href="/401k-paycheck-impact-calculator">401(k)
+              paycheck impact calculator</a> runs the same math at any contribution rate.
+            </p>
+          </section>
+          <section>
+            <h3>$65,000 vs $60,000 and $70,000</h3>
+            <p>
+              Moving from $60,000 to $65,000 adds $5,000 gross but about <strong>{fmt2.format(4017.5)}</strong> after
+              federal tax, Social Security and Medicare in Texas, or {fmt2.format(4017.5 / 26)} per biweekly check.
+              Moving from $65,000 to $70,000 adds another $5,000 gross and about <strong>{fmt2.format(3667.5)}</strong>{" "}
+              net, because more of the raise falls in the 22% federal bracket. See{" "}
+              <a href="/salary/60000-after-tax-calculator">$60,000 a year after tax</a> and{" "}
+              <a href="/salary/70000-after-tax-calculator">$70,000 a year after tax</a> for the neighboring views.
+            </p>
+            <p>
+              Paid every two weeks? The <a href="/biweekly-pay">2026–27 biweekly pay chart</a> shows the $65,000 row and
+              every pay date, and the <a href="/biweekly-paycheck-calculator">biweekly paycheck calculator</a> applies
+              your state and filing status to the same $2,500 gross check.
+            </p>
+          </section>
+        </article>
+      )}
 
       {/* Jobs near this salary + where it sits */}
       <article className="long-seo">

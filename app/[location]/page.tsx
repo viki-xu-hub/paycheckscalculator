@@ -13,6 +13,7 @@ import { frequencyMeta } from "../lib/seo/meta";
 import editorialRaw from "../data/state-editorial.json";
 import { pct, salesTaxLocations } from "../lib/salesTax";
 import TakeHomeBreakdown from "../components/TakeHomeBreakdown";
+import NYCBoroughs from "../components/NYCBoroughs";
 import { TAKE_HOME_DETAIL_CODES } from "../lib/takeHomePay";
 
 // The income-conversion module only ships on the ten highest-traffic state pages (the six with
@@ -56,6 +57,9 @@ function stateTitle(short: string, fullName: string) {
   // Arkansas: "arkansas paycheck calculator" (~4,400/mo) is the target; the old "Salary" tail
   // pulled the page toward "salary calculator arkansas" (~390/mo) instead.
   if (short === "AR") return "Arkansas Paycheck Calculator 2026 – AR Take-Home Pay After Tax";
+  // NYC is a city page competing with the biweekly NYC page: lead with the
+  // city-vs-state tax question instead of the same "salary & net pay" tail.
+  if (short === "NYC") return "NYC Paycheck Calculator 2026 – New York City vs NY State Tax";
   const abbrevFirst = ABBREVIATION_FIRST.has(short);
   const lead = abbrevFirst ? short : fullName;
   const tail = abbrevFirst ? fullName : short;
@@ -70,6 +74,7 @@ function stateTitle(short: string, fullName: string) {
 function stateDescription(fullName: string, short: string, noTax: boolean) {
   // Kept inside 120-160 characters: the no-tax variant has to stay shorter because its
   // extra clause would otherwise push the longer state names past the truncation point.
+  if (short === "NYC") return "NYC paycheck calculator for 2026: compare New York City resident tax with New York State tax, see take-home at $65,000 and $90,000, and what changes by borough.";
   return noTax
     ? `${fullName} paycheck calculator for 2026: estimate take-home pay after federal tax and FICA. No ${short} income tax — free ${short} salary estimator.`
     : `${fullName} paycheck calculator for 2026: estimate take-home pay after federal tax, FICA and ${short} state income tax. Free ${short} salary and payroll estimator.`;
@@ -234,6 +239,7 @@ export default async function LocationPage({params}:{params:Promise<{location:st
 
     {/* Original SourceBackedGuide + StateEditorial */}
     <SourceBackedGuide place={p} editorial={ed}/>
+    {p.short === "NYC" && <NYCBoroughs />}
 
     {/* Gross Pay vs Net Pay + Why Results May Differ — covered by the per-state editorial when present */}
     {!ed&&<>

@@ -366,6 +366,8 @@ export default function BiweeklyPayHub() {
           <p>
             The same $60,000 salary gives very different checks depending on the schedule, while the annual total stays the same. Biweekly and
             semimonthly are the two that get mixed up most often: they sound alike, but a biweekly year has two more checks, each one smaller.
+            For the full comparison, including both 2026 pay calendars and a line-by-line $60,000 example, read{" "}
+            <a href="/blog/semimonthly-vs-biweekly">semimonthly vs biweekly pay: 24 vs 26 checks</a>.
           </p>
           <div className="bw-table-wrap">
             <table className="bw-table">

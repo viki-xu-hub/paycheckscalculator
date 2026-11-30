@@ -62,14 +62,14 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "semimonthly-vs-biweekly",
-    title: "Semimonthly vs Biweekly Pay: What Changes on Your Paycheck",
-    metaTitle: "Semimonthly vs Biweekly Pay: 24 vs 26 Paychecks Explained (2026)",
+    title: "Semimonthly vs Biweekly Pay: 24 vs 26 Checks on the Same Salary",
+    metaTitle: "Semimonthly vs Biweekly Pay 2026: 24 vs 26 Checks, Same Salary",
     description:
-      "Semimonthly vs biweekly: 24 paychecks vs 26, how each check size, overtime, budgeting and 2026 three-paycheck months differ, with take-home examples.",
+      "Semimonthly vs biweekly in 2026: 24 vs 26 paychecks, the 8.3% check-size gap on a $60,000 salary, both 2026 pay calendars, withholding and take-home pay.",
     keyword: "semimonthly vs biweekly",
     published: "2026-11-19",
-    updated: "2026-11-19",
-    readMinutes: 8,
+    updated: "2026-11-30",
+    readMinutes: 15,
     hero: "/images/blog/semimonthly-vs-biweekly-paycheck.svg",
     heroAlt: "Semimonthly vs biweekly paychecks on a $60,000 salary: 24 semimonthly checks of $2,500 gross versus 26 biweekly checks of $2,307.69 gross, same annual pay",
   },
@@ -319,6 +319,10 @@ export function checkFor(input: { grossAnnual: number; frequency: PayFrequency; 
     state: round2((p.stateIncomeTax + p.statePayrollPremiums) / n),
     net: round2(p.netAnnual / n),
     netAnnual: round2(p.netAnnual),
+    federalAnnual: round2(p.federal),
+    socialSecurityAnnual: round2(p.socialSecurity),
+    medicareAnnual: round2(p.medicare),
+    stateAnnual: round2(p.stateIncomeTax + p.statePayrollPremiums),
   };
 }
 
@@ -354,6 +358,101 @@ export const semiHourly = (() => {
   const rate = 25;
   const avgHours = round2((40 * 52) / 24);
   return { rate, avgHours, avgGross: round2(rate * avgHours), lowGross: rate * 80, highGross: rate * 96, biweeklyGross: rate * 80 };
+})();
+
+/* ---------------------------------------------- 2026 pay calendars */
+
+const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+const shortDate = (d: Date) => d.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+
+type CalendarCell = { nominal: string; nominalWeekday: string; paid: string; paidWeekday: string; shifted: boolean };
+
+/** Weekend paydays move to the preceding business day at most employers. */
+function calendarCell(date: Date): CalendarCell {
+  const weekday = date.getUTCDay();
+  const offset = weekday === 6 ? 1 : weekday === 0 ? 2 : 0;
+  const paid = new Date(date.getTime() - offset * 86400000);
+  return {
+    nominal: shortDate(date),
+    nominalWeekday: WEEKDAYS[weekday],
+    paid: shortDate(paid),
+    paidWeekday: WEEKDAYS[paid.getUTCDay()],
+    shifted: offset > 0,
+  };
+}
+
+/** 2026 semimonthly schedule on the common 15th / last-day anchor. */
+export const semimonthlyCalendar2026 = MONTH_NAMES.map((month, m) => ({
+  month,
+  fifteenth: calendarCell(new Date(Date.UTC(2026, m, 15))),
+  last: calendarCell(new Date(Date.UTC(2026, m + 1, 0))),
+}));
+
+/** The two Friday biweekly cohorts, with the months that carry a third check. */
+export const biweeklyCalendar2026 = ([2, 9] as const).map(firstDay => {
+  const { days, threeCheckMonths } = biweeklyPaydays2026(firstDay);
+  return {
+    firstDay,
+    threeCheckMonths: threeCheckMonths.map(m => MONTH_NAMES[m]),
+    days: days.map(d => ({
+      iso: d.toISOString().slice(0, 10),
+      label: shortDate(d),
+      weekday: WEEKDAYS[d.getUTCDay()],
+      month: MONTH_NAMES[d.getUTCMonth()],
+    })),
+  };
+});
+
+/* --------------------------------------- The $60,000 side-by-side */
+
+/** One $60,000 salary, split both ways, straight from the 2026 payroll engine. */
+export const semiVsBi60 = (() => {
+  const semi = checkFor({ grossAnnual: 60000, frequency: "semimonthly" });
+  const bi = checkFor({ grossAnnual: 60000, frequency: "biweekly" });
+  return {
+    semi,
+    bi,
+    grossGap: round2(semi.gross - bi.gross),
+    netGap: round2(semi.net - bi.net),
+    federalGap: round2(semi.federal - bi.federal),
+    annualGap: round2(semi.netAnnual - bi.netAnnual),
+  };
+})();
+
+/** Same $60,000 in California, where state income tax and SDI change the net but not the annual total. */
+export const semiVsBiCa60 = {
+  semi: checkFor({ grossAnnual: 60000, frequency: "semimonthly", state: "CA" }),
+  bi: checkFor({ grossAnnual: 60000, frequency: "biweekly", state: "CA" }),
+};
+
+/** January–December cash flow on both schedules, using the January 2 biweekly cohort. */
+export const semiVsBiMonthly = MONTH_NAMES.map(month => {
+  const biChecks = biweeklyCalendar2026[0].days.filter(d => d.month === month).length;
+  return {
+    month,
+    biChecks,
+    semiGross: round2(semiVsBi60.semi.gross * 2),
+    semiNet: round2(semiVsBi60.semi.net * 2),
+    biGross: round2(semiVsBi60.bi.gross * biChecks),
+    biNet: round2(semiVsBi60.bi.net * biChecks),
+  };
+});
+
+/** Per-check benefit deductions are the one place the annual total can really diverge. */
+export const semiVsBiDeductions = (() => {
+  const premium = 150;
+  const k401 = 100;
+  return {
+    premium,
+    premiumSemiAnnual: premium * 24,
+    premiumBiAnnual: premium * 26,
+    premiumGap: premium * 2,
+    k401,
+    k401SemiAnnual: k401 * 24,
+    k401BiAnnual: k401 * 26,
+    k401Gap: k401 * 2,
+  };
 })();
 
 /* ------------------------------------------------- Pay periods per year */

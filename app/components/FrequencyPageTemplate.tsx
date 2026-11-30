@@ -136,6 +136,13 @@ export default function FrequencyPageTemplate({ freq }: { freq: FrequencyData })
         <h2>What Is {freq.name} Pay?</h2>
         {copy.whatIs.map((p, i) => <p key={i} className="section-intro">{p}</p>)}
         <p className="section-intro">{copy.scheduleNote}</p>
+        {freq.shortLabel === "semimonthly" && (
+          <p className="section-intro">
+            Comparing the two most common twice-a-month schedules? Our guide to{" "}
+            <a href="/blog/semimonthly-vs-biweekly">semimonthly vs biweekly pay</a> has both 2026 pay calendars, the
+            8.3% per-check gap on a $60,000 salary, and the withholding math behind each check.
+          </p>
+        )}
         <p className="section-intro">Common industries using {freq.shortLabel} pay:</p>
         <ul className="factors-list">
           {copy.industries.map(ind => <li key={ind}>{ind}</li>)}

@@ -42,6 +42,13 @@ const CA_OTHER_SUPPLEMENTAL_RATE = 0.066;
 const CA_SDI_RATE = 0.013;
 const CA_SUPPORT_FEE = 1.5;
 
+// 2026 California amounts used in the dependents-page explainer.
+const CA_STD_SINGLE = 5706;
+const CA_STD_MARRIED = 11412;
+const CA_DEPENDENT_CREDIT = 491; // FTB 2026 indexing memo; a return credit, not the DE 4 allowance
+const ca75Married = calculatePaycheck({ grossAnnual: EXAMPLE_SALARY, frequency: "biweekly", status: "married", state: "CA", stateAllowances: 2 });
+const fl75Married = calculatePaycheck({ grossAnnual: EXAMPLE_SALARY, frequency: "biweekly", status: "married", state: "FL" });
+
 const CA_ALLOWANCE_YEAR = (stateTaxPerCheck("CA", "married", 2) - stateTaxPerCheck("CA", "married", 3)) * 26;
 const CA_ALLOWANCE_CHECK = CA_ALLOWANCE_YEAR / 26;
 const CA_FLAT_TOTAL = 0.22 + CA_BONUS_RATE + CA_SDI_RATE + 0.0765;
@@ -241,6 +248,32 @@ export const CALIFORNIA_SITUATIONS: SituationState = {
           "Method B subtracts a line 1b allowance from wages before the tax is figured, so its value follows your bracket. It also earns no tax credit, which is why one line 1b allowance is worth less than one line 1a allowance at every salary in this table.",
           "California's dependent exemption credit and Young Child Tax Credit are claimed on your state return, so they do not appear on this calculator or on your pay stub. The DE 4 penalty applies to allowances with no reasonable basis, so count only the dependents you will actually claim.",
         ],
+      },
+      {
+        kicker: "PIT, SDI, DEDUCTION AND EXEMPTION",
+        heading: "California Income Tax, SDI, Standard Deduction and the Dependent Exemption",
+        placement: "afterExamples",
+        intro:
+          "Four California numbers explain most of the difference between this page and the Florida or Texas version: the PIT brackets, the SDI rate, the standard deduction, and the dependent exemption. They are easy to mix up because three of them are credits or deductions rather than a flat percentage of pay.",
+        table: {
+          caption: "California 2026 withholding and return amounts used on this page.",
+          head: ["Item", "2026 amount", "How it affects a paycheck"],
+          rows: [
+            ["California PIT", "1% to 13.3%", "Graduated; at $75,000 single the last dollar is in the 8% bracket, while married filing jointly it is in the 4% bracket"],
+            ["Standard deduction", `${usd0(CA_STD_SINGLE)} single / ${usd0(CA_STD_MARRIED)} married`, "Subtracted before the PIT brackets; it is not a per-dependent amount"],
+            ["SDI", "1.3% of wages, no cap", `Separate from income tax; ${usd0(EXAMPLE_SALARY * CA_SDI_RATE)} a year at ${usd0(EXAMPLE_SALARY)}, or ${usd(EXAMPLE_SALARY * CA_SDI_RATE / 26)} per biweekly check`],
+            ["DE 4 regular allowance", `${usd(CA_ALLOWANCE_YEAR)} off the computed tax`, `One per dependent; about ${usd(CA_ALLOWANCE_CHECK)} per biweekly check`],
+            ["Dependent exemption credit", `${usd0(CA_DEPENDENT_CREDIT)} per dependent`, "Claimed on Form 540; a different number from the DE 4 withholding allowance"],
+            ["Low-income exemption", "$18,896 single / $37,791 married", "No California income tax below this wage level"],
+          ],
+        },
+        paragraphs: [
+          "The PIT is progressive, so the rate that matters on a paycheck is the marginal rate on the last dollar, not the top rate in the table. At $75,000 single, taxable income after the standard deduction is $69,294, which puts the last dollar in the 8% bracket. Married filing jointly, taxable income is $63,588 and the last dollar is in the 4% bracket. That is why two parents on the same salary can see different California withholding even before the DE 4 allowances are counted.",
+          "SDI is the line that surprises people moving from Florida or Texas. It is 1.3% of every dollar of wages, with no wage cap, and dependents do not reduce it. At $75,000 it is $975 a year, or $37.50 per biweekly check. It is not income tax, it is not refunded on Form 540, and it is withheld even when the California income tax line is zero.",
+          "The standard deduction is a deduction; the exemption is a credit. The DE 4 allowance is the paycheck version of the credit: each regular allowance subtracts $168.30 from the computed annual tax, about $6.47 per biweekly check, and it is worth the same at every salary as long as there is California tax left to reduce. The return claims a dependent exemption credit of $491 per dependent for 2026, which is a different number from the $168.30 withholding allowance. Do not add the two together on a paycheck estimate.",
+          `Compare the result with Florida and Texas. At ${usd0(EXAMPLE_SALARY)} married with two children and two DE 4 allowances, California withholding is ${usd0(ca75Married.stateIncomeTax)} a year plus ${usd0(ca75Married.statePayrollPremiums)} SDI, for a net of ${usd0(ca75Married.netAnnual)}. The same salary in Florida or Texas nets ${usd0(fl75Married.netAnnual)}, a difference of ${usd0(fl75Married.netAnnual - ca75Married.netAnnual)}. That gap is the state income tax plus SDI, and it is why this page carries four California-only sections the no-tax states do not need.`,
+        ],
+        note: "The calculator models the DE 4 withholding allowance, not the return credit. The exemption credit and the Young Child Tax Credit are claimed on Form 540.",
       },
     ],
   },

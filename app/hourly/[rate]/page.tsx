@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import PaycheckCalculator from "../../components/PaycheckCalculator";
+import Hourly27Page from "../../components/Hourly27Page";
 import { SiteFooter, SiteHeader } from "../../components/SiteChrome";
 import { hourlyMeta } from "../../lib/seo/meta";
 import { hourlyFaqs } from "../../lib/seo/faqSchema";
@@ -56,6 +57,11 @@ export default async function HourlyCalculatorPage(
   const { rate: slug } = await params;
   const h = rateBySlug[slug];
   if (!h) notFound();
+
+  // $27 is the one rate with its own hand-built deep dive: four conversions,
+  // the overtime and biweekly algorithms, and a $25/$27/$28 comparison table.
+  // The other 51 rates share the programmatic template.
+  if (h.rate === 27) return <Hourly27Page h={h} />;
 
   const meta = hourlyMeta(h);
   // Generic and wage-band FAQs can ask the same question (e.g. "Is $22 an hour a good wage?").
@@ -216,6 +222,19 @@ export default async function HourlyCalculatorPage(
             {lower && (<> Earning a little less? <a href={`/hourly/${lower.slug}`}>${lower.rate} an hour is how much a year</a> — {fmt.format((h.rate - lower.rate) * 2080)} less than {dollar}.</>)}
             {higher && (<> Expecting a raise? <a href={`/hourly/${higher.slug}`}>${higher.rate} an hour is how much a year</a> — {fmt.format((higher.rate - h.rate) * 2080)} more, or {fmt.format((higher.rate - h.rate) * 80)} per biweekly check.</>)}
           </p>
+          {(h.rate === 26 || h.rate === 28) && (
+            <p style={{ color: "#667a8a", lineHeight: 1.7, fontSize: 14, marginTop: 8 }}>
+              {h.rate === 26
+                ? <>Comparing the next dollar? <a href="/hourly/27-paycheck-calculator">$27 an hour after taxes</a> is $2,080 more a year gross — about $1,671 more after tax in Texas — with the four conversions and the overtime table on one page.</>
+                : <>Comparing the step down? <a href="/hourly/27-paycheck-calculator">$27 an hour after taxes</a> is $2,080 less a year gross — about $1,671 less after tax in Texas — with the four conversions and the overtime table on one page.</>}
+            </p>
+          )}
+          {h.rate === 31 && (
+            <p style={{ color: "#667a8a", lineHeight: 1.7, fontSize: 14, marginTop: 8 }}>
+              Looking at a $65,000 salary? <a href="/salary/65000-after-tax-calculator">$65,000 a year after tax</a> is the
+              salary view: $31.25 an hour, $520 more than $31 × 2,080, with the per-period table and the state net.
+            </p>
+          )}
         </section>
         <section>
           <h3>{dollar} an Hour, 40 Hours a Week: Weekly, Every Two Weeks and Yearly</h3>
