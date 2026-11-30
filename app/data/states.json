@@ -114,8 +114,8 @@
     "slug": "georgia-paycheck-calculator",
     "abbr": "GA",
     "hasStateTax": true,
-    "taxRate": 5.39,
-    "taxType": "flat income tax (5.39%)",
+    "taxRate": 4.99,
+    "taxType": "flat income tax (4.99%)",
     "taxNotes": "Georgia uses a flat individual income-tax structure. Payroll results can vary with allowances, deductions, and credits.",
     "taxAgency": "Georgia Department of Revenue",
     "region": "south"
@@ -268,8 +268,8 @@
     "slug": "mississippi-paycheck-calculator",
     "abbr": "MS",
     "hasStateTax": true,
-    "taxRate": 4.4,
-    "taxType": "flat income tax (4.4%)",
+    "taxRate": 4.0,
+    "taxType": "flat income tax (4.0% over $10,000)",
     "taxNotes": "Mississippi uses a flat income-tax rate. State withholding depends on your Form 89-350 elections.",
     "taxAgency": "Mississippi Department of Revenue",
     "region": "south"
@@ -290,8 +290,8 @@
     "slug": "montana-paycheck-calculator",
     "abbr": "MT",
     "hasStateTax": true,
-    "taxRate": 6.75,
-    "taxType": "graduated income tax (1%–6.75%)",
+    "taxRate": 5.65,
+    "taxType": "graduated income tax (4.7%–5.65%)",
     "taxNotes": "Montana uses graduated income-tax brackets. State withholding tables and Form MW-4 elections apply.",
     "taxAgency": "Montana Department of Revenue",
     "region": "west"
@@ -346,7 +346,7 @@
     "abbr": "NM",
     "hasStateTax": true,
     "taxRate": 5.9,
-    "taxType": "graduated income tax (1.7%–5.9%)",
+    "taxType": "graduated income tax (1.5%–5.9%)",
     "taxNotes": "New Mexico uses graduated income-tax brackets. State withholding is based on your income level and Form W-4 elections.",
     "taxAgency": "New Mexico Taxation and Revenue Department",
     "region": "west"
@@ -544,8 +544,8 @@
     "slug": "wv-paycheck-calculator",
     "abbr": "WV",
     "hasStateTax": true,
-    "taxRate": 5.12,
-    "taxType": "graduated income tax (2.36%–5.12%)",
+    "taxRate": 4.58,
+    "taxType": "graduated income tax (2.11%–4.58%)",
     "taxNotes": "West Virginia uses graduated income-tax brackets. State withholding is based on Form WV/IT-104 elections.",
     "taxAgency": "West Virginia State Tax Department",
     "region": "south"

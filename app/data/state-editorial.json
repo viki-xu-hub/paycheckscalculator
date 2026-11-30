@@ -362,7 +362,7 @@
   {
     "code": "GA",
     "intro": "Georgia's 2026 payroll calculation has a timing detail that matters: the withholding rate used by the calculator is effective May 11, 2026. This Georgia paycheck calculator applies that method while keeping federal and state withholding inputs distinct.",
-    "taxSummary": "Georgia uses a 5.39% flat income-tax structure administered by the Georgia Department of Revenue. Payroll withholding can also respond to allowances, deductions, and credits claimed through Form G-4. For 2026, the calculator identifies its method as the \"Georgia withholding rate effective May 11, 2026.\" That effective date matters when comparing calculations from different parts of the year. The examples use the same post-change method, biweekly payroll, no pre-tax benefits, and federal W-4 Step 2 unchecked.",
+    "taxSummary": "Georgia uses a 4.99% flat income-tax structure administered by the Georgia Department of Revenue. Payroll withholding can also respond to allowances, deductions, and credits claimed through Form G-4. For 2026, the calculator identifies its method as the \"Georgia withholding rate effective May 11, 2026.\" That effective date matters when comparing calculations from different parts of the year. The examples use the same post-change method, biweekly payroll, no pre-tax benefits, and federal W-4 Step 2 unchecked.",
     "sections": [
       {
         "h3": "Why May 11 matters for a Georgia 2026 paycheck",
@@ -374,11 +374,11 @@
       },
       {
         "h3": "Tracing a Georgia $65,000 salary through one biweekly check",
-        "p": "At $65,000 single, the calculator converts the salary to $2,500.00 of biweekly gross pay. Federal income tax is $216.15, Social Security is $155.00, and Medicare is $36.25. Georgia state income tax under the calculator's 2026 method is $95.96. After those deductions, net pay is $1,996.63 per paycheck, or $51,912.50/year. Compare that with $45,000 single: gross pay is $1,730.77, Georgia withholding is $57.58, and net pay is $1,416.94. The effective state rates shown by the calculator are 3.84% and 3.33%, illustrating why the paycheck line does not simply appear as 5.39% of gross wages."
+        "p": "At $65,000 single, the calculator converts the salary to $2,500.00 of biweekly gross pay. Federal income tax is $216.15, Social Security is $155.00, and Medicare is $36.25. Georgia state income tax under the calculator's 2026 method is $95.96. After those deductions, net pay is $1,996.63 per paycheck, or $51,912.50/year. Compare that with $45,000 single: gross pay is $1,730.77, Georgia withholding is $57.58, and net pay is $1,416.94. The effective state rates shown by the calculator are 3.84% and 3.33%, illustrating why the paycheck line does not simply appear as 4.99% of gross wages."
       },
       {
         "h3": "Why Georgia's flat tax does not produce one identical payroll percentage",
-        "p": "A flat state income-tax structure does not mean every employee's withholding line must equal the headline rate multiplied directly by gross pay. Georgia payroll results can reflect the withholding method and G-4 elections, including allowances, deductions, and credits. The married filing jointly examples demonstrate the difference. At $90,000, Georgia state income tax is $143.94 and the calculator reports a 4.16% effective state rate. At $130,000, the state line is $220.71 and the effective state rate is 4.41%. The underlying state structure remains flat at 5.39%, but the paycheck calculation is a withholding process rather than a simple statement of final annual tax liability."
+        "p": "A flat state income-tax structure does not mean every employee's withholding line must equal the headline rate multiplied directly by gross pay. Georgia payroll results can reflect the withholding method and G-4 elections, including allowances, deductions, and credits. The married filing jointly examples demonstrate the difference. At $90,000, Georgia state income tax is $143.94 and the calculator reports a 4.16% effective state rate. At $130,000, the state line is $220.71 and the effective state rate is 4.41%. The underlying state structure remains flat at 4.99%, but the paycheck calculation is a withholding process rather than a simple statement of final annual tax liability."
       },
       {
         "h3": "What can make your Georgia result differ from the examples",
@@ -391,8 +391,8 @@
         "a": "The calculator applies the Georgia withholding rate effective May 11, 2026, which is the method the Georgia Department of Revenue published for paychecks dated on or after that day. A paycheck issued earlier in 2026 was withheld under the previous method, so compare checks from the two periods separately instead of expecting identical Georgia lines."
       },
       {
-        "q": "Why is my Georgia withholding not exactly 5.39% of gross pay?",
-        "a": "Georgia has a 5.39% flat income-tax structure, but paycheck withholding is calculated through the state's payroll method and can reflect Form G-4 allowances, deductions, and credits. In the $65,000 example, the calculator calculates $95.96 of Georgia withholding from $2,500.00 of biweekly gross pay."
+        "q": "Why is my Georgia withholding not exactly 4.99% of gross pay?",
+        "a": "Georgia has a 4.99% flat income-tax structure, but paycheck withholding is calculated through the state's payroll method and can reflect Form G-4 allowances, deductions, and credits. In the $65,000 example, the calculator calculates $95.96 of Georgia withholding from $2,500.00 of biweekly gross pay."
       },
       {
         "q": "Does Georgia Form G-4 replace the federal W-4?",
