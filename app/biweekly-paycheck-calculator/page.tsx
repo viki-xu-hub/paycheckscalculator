@@ -353,6 +353,12 @@ export default function BiweeklyPaycheck() {
             <a href="/florida-paycheck-calculator">Florida</a>, <a href="/new-york-paycheck-calculator">New York</a> and{" "}
             <a href="/new-jersey-paycheck-calculator">New Jersey</a>, or <a href="/state-paycheck-calculators">all states</a>.
           </p>
+          <p>
+            To compare the same gross salary in two states side by side, open the{" "}
+            <a href="/take-home-pay-by-state">take-home pay by state comparison</a>. It ranks all 50 states on annual
+            and biweekly net pay, then opens each state&apos;s paycheck calculator so you can see the full check rather
+            than one line.
+          </p>
         </section>
       </article>
 

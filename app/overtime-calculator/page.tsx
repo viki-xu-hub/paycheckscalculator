@@ -5,9 +5,9 @@ import { standaloneMetadata, standaloneSchemas, type StandaloneSeo } from "../li
 
 const SEO: StandaloneSeo = {
   slug: "overtime-calculator",
-  title: "Overtime Calculator 2026 — Time and a Half Pay",
+  title: "Overtime Calculator — Time and a Half Pay",
   description:
-    "Free overtime calculator. Work out time and a half, double time and your total weekly gross from any hourly rate, plus how overtime is taxed in 2026.",
+    "Free overtime calculator. Work out time and a half, double time and your total weekly gross from any hourly rate, plus how overtime is taxed.",
   crumb: "Overtime Calculator",
   appName: "Overtime Calculator",
   faqs: [
@@ -21,7 +21,7 @@ const SEO: StandaloneSeo = {
     },
     {
       q: "Is overtime taxed at a higher rate?",
-      a: "No. Overtime is ordinary wages and is taxed at the same rates as the rest of your pay. What confuses people is withholding: many payroll systems annualise the larger paycheck, so a week with heavy overtime can have a bigger share withheld than usual. That evens out when you file. Separately, for tax years 2025 through 2028 a federal deduction lets eligible workers deduct the premium half of FLSA overtime, up to $12,500 ($25,000 joint).",
+      a: "No. Overtime is ordinary wages and is taxed at the same rates as the rest of your pay. What confuses people is withholding: many payroll systems annualise the larger paycheck, so a week with heavy overtime can have a bigger share withheld than usual. That evens out when you file.",
     },
     {
       q: "How many hours is overtime?",
@@ -37,7 +37,7 @@ const SEO: StandaloneSeo = {
     },
     {
       q: "Is overtime pay taxable?",
-      a: "Yes. Overtime pay is taxable as ordinary wages — federal income tax, Social Security and Medicare all apply, as does state income tax where you live. The only relief is the 2025–2028 federal deduction for the premium half of FLSA overtime, which reduces income tax on that portion but not payroll tax.",
+      a: "Yes. Overtime pay is taxable as ordinary wages — federal income tax, Social Security and Medicare all apply, as does state income tax where you live. A heavier overtime week can be withheld at a higher rate, but the actual tax is settled on the return.",
     },
     {
       q: "Is overtime always time and a half, and what is double time pay?",
@@ -77,14 +77,14 @@ export default function OvertimeCalculatorPage() {
       </nav>
 
       <section className="hero">
-        <div className="eyebrow">OVERTIME PAY · 2026</div>
+        <div className="eyebrow">OVERTIME PAY · TIME AND A HALF</div>
         <h1>Overtime Calculator — Time and a Half Pay</h1>
         <p className="hero-copy">
           Enter your hourly rate and overtime hours to see what the week actually pays. This{" "}
           <strong>overtime calculator</strong> handles time and a half, double time and the
-          overtime premium separately — the premium matters because it is the only part the new
-          federal overtime deduction applies to. It doubles as an overtime hours calculator, an
-          overtime rate calculator and a time and a half pay calculator.
+          overtime premium separately, so you can see both the total overtime pay and the half-rate
+          premium that sits inside it. It doubles as an overtime hours calculator, an overtime rate
+          calculator and a time and a half pay calculator.
         </p>
       </section>
 
@@ -104,8 +104,8 @@ export default function OvertimeCalculatorPage() {
           <p>
             The part people get wrong is the <strong>overtime premium</strong> — the extra half.
             When you work an overtime hour at time and a half, you are paid your normal rate for
-            the hour plus a premium of half that rate. Those are separate lines on a pay stub and,
-            since 2025, separate lines for tax purposes too. On $25 an hour, 5 overtime hours pay
+            the hour plus a premium of half that rate. Those are separate lines on a pay stub, which is
+            why the premium is worth tracking separately. On $25 an hour, 5 overtime hours pay
             $187.50 in total, of which $62.50 is premium.
           </p>
           <h3>Time and a half at common rates</h3>
@@ -180,14 +180,6 @@ export default function OvertimeCalculatorPage() {
             every check this year will be that size, so one big week is withheld as if you had
             suddenly moved up a bracket. You have not — you get the excess back when you file.
           </p>
-          <p>
-            Since tax year 2025 there is a genuine federal break: a deduction for{" "}
-            <strong>qualified overtime compensation</strong>, worth up to $12,500 ($25,000 filing
-            jointly), covering the premium half of FLSA-required overtime through 2028. It is a
-            deduction on your return, not a payroll exemption — FICA still comes out. Our{" "}
-            <a href="/no-tax-on-overtime">no tax on overtime guide</a> walks through the caps,
-            the income phase-out and who qualifies.
-          </p>
         </section>
       </article>
 
@@ -211,7 +203,6 @@ export default function OvertimeCalculatorPage() {
           <ul className="checklist">
             <li><a href="/blog/how-to-calculate-overtime-pay">How to Calculate Overtime Pay — regular rate, bonuses and daily overtime</a></li>
             <li><a href="/blog/exempt-vs-non-exempt-employee">Exempt vs Non-Exempt — who is owed overtime</a></li>
-            <li><a href="/no-tax-on-overtime">No Tax on Overtime — the 2025–2028 deduction explained</a></li>
             <li><a href="/">Paycheck Calculator — full take-home pay after all deductions</a></li>
             <li><a href="/hourly-paycheck-calculator">Hourly Paycheck Calculator</a></li>
             <li><a href="/gross-up-calculator">Gross-Up Calculator — work backwards from a target net</a></li>

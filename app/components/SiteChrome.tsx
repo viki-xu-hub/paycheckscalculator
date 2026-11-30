@@ -48,6 +48,7 @@ export function SiteHeader({ compact = false }: { compact?: boolean } = {}) {
             </div>
             <div>
               <div className="nav-group-label">State Income Tax</div>
+              <a href="/state-income-tax-calculator">All 50 States →</a>
               <a href="/illinois-income-tax-calculator">Illinois</a>
               <a href="/pennsylvania-income-tax-calculator">Pennsylvania</a>
               <a href="/georgia-income-tax-calculator">Georgia</a>
@@ -60,7 +61,9 @@ export function SiteHeader({ compact = false }: { compact?: boolean } = {}) {
             <div>
               <div className="nav-group-label">Pay & Tax Tools</div>
               <a href="/overtime-calculator">Overtime Calculator</a>
-              <a href="/no-tax-on-overtime">No Tax on Overtime</a>
+              <a href="/no-tax-on-overtime-calculator">No Tax on OT Calculator</a>
+              <a href="/no-tax-on-tips">No Tax on Tips</a>
+              <a href="/no-tax-on-overtime-by-state">Overtime &amp; Tips by State</a>
               <a href="/self-employment-tax-calculator">Self-Employment Tax</a>
               <a href="/gross-up-calculator">Gross-Up Calculator</a>
               <a href="/ytd-calculator">YTD Calculator</a>
@@ -189,6 +192,7 @@ export function SiteFooter({ showPartnerZone = false, compact = false }: { showP
         <div className="footer-blog-grid">
           <a href="/take-home-pay-calculator">Take-Home Pay Calculator</a>
           <a href="/take-home-pay-by-state">Take-Home Pay by State</a>
+          <a href="/state-income-tax-calculator">State Income Tax Calculator</a>
           <a href="/net-pay-calculator">What Is Net Pay?</a>
         </div>
       </div>

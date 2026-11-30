@@ -394,7 +394,23 @@ export default function HourlyPaycheck() {
             <b>South Dakota Paycheck Calculator</b>
             <span>$11.85 minimum wage, no state tax →</span>
           </a>
+          <a href="/state-paycheck-calculators">
+            <b>All State Paycheck Calculators</b>
+            <span>All 50 states plus DC, ranked →</span>
+          </a>
+          <a href="/take-home-pay-by-state">
+            <b>Take-Home Pay by State</b>
+            <span>All 50 states compared on the same salary →</span>
+          </a>
         </div>
+        <p className="section-intro" style={{ marginTop: 18 }}>
+          The state gap is easiest to see per hour. Forty hours a week at $25 an hour is $52,000 a year before
+          taxes, and those same 2,080 hours net different amounts in Texas, California and New York because state
+          income tax and payroll premiums differ. The{" "}
+          <a href="/take-home-pay-by-state" style={{ color: "var(--blue)" }}>take-home pay by state comparison</a>{" "}
+          ranks all 50 states on the same salary and links each state&apos;s calculator, so you can turn an hourly rate
+          into a state-specific net figure instead of a national average.
+        </p>
       </section>
 
       {/* Pay Frequency */}

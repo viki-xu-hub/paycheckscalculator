@@ -22,8 +22,8 @@ function OvertimeCalculator() {
     const otPay = otRate * Math.max(0, otHours);
     const dtPay = dtRate * Math.max(0, dtHours);
     const weekly = regularPay + otPay + dtPay;
-    // The premium is the part above straight time — the piece the OBBBA
-    // overtime deduction is based on.
+    // The premium is the part above straight time, shown separately from total
+    // overtime pay.
     const premium = otPay - rate * Math.max(0, otHours) + (dtPay - rate * Math.max(0, dtHours));
     return {
       otRate,
@@ -65,10 +65,9 @@ function OvertimeCalculator() {
 
       <Note>
         Time and a half on {fmt2(rate)} is <strong>{fmt2(r.otRate)}</strong> an hour. The premium
-        line — {fmt2(r.premium)} a week, about {fmt2(r.annualPremium)} a year — is the portion that
-        counts as qualified overtime compensation for the federal overtime deduction, not the whole
-        overtime payment. Overtime is taxed as ordinary wages; there is no separate overtime tax
-        rate.
+        line — {fmt2(r.premium)} a week, about {fmt2(r.annualPremium)} a year — is the extra half
+        above straight time, not extra pay on top of the overtime wage. Overtime is taxed as
+        ordinary wages; there is no separate overtime tax rate.
       </Note>
     </CalcShell>
   );

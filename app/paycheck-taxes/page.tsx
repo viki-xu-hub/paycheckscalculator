@@ -213,6 +213,28 @@ export default function PaycheckTaxesTexas() {
         </figure>
       </section>
 
+      {/* State + federal withholding */}
+      <section className="seo-section text-left">
+        <p className="kicker">STATE AND FEDERAL</p>
+        <h2>State and Federal Withholding: How the Two Levels Work</h2>
+        <p className="section-intro">
+          A paycheck in a state with an income tax runs two income-tax calculations, not one. The federal level
+          applies the IRS percentage method to federal taxable wages using the filing status and entries on your
+          Form W-4. The state level applies that state&apos;s own withholding formula to a state taxable wage
+          amount, which may subtract a different standard deduction, personal exemption, or dependent allowance.
+          FICA is a third calculation and is not an income tax at all.
+        </p>
+        <p>
+          Texas is the zero case: the state level is $0.00, so only the federal and FICA layers remain. In the 41
+          states that tax wages, the two levels can diverge. A pre-tax 401(k) contribution usually lowers federal
+          taxable wages and may also lower state taxable wages, but some states start from a different base or
+          allow a federal-tax subtraction. That is why a raise, a bonus, or a move across a state line can change
+          one withholding line without changing the other. To isolate the state layer for any state, use the{" "}
+          <a className="text-link" href="/state-income-tax-calculator">state income tax calculator</a>; for the full
+          check, use the <a className="text-link" href="/texas-paycheck-calculator">Texas paycheck calculator</a>.
+        </p>
+      </section>
+
       {/* By salary */}
       <section className="seo-section text-left">
         <p className="kicker">DOLLAR AMOUNTS</p>

@@ -32,6 +32,27 @@ const TABLE_STATES: { code: SupportedState; name: string; href: string }[] = [
 ];
 const salaryRows = SALARIES.map(s => ({ salary: s, cells: TABLE_STATES.map(st => net(s, st.code)) }));
 
+// Net pay by state at one salary: the table the "net pay calculator by state"
+// searcher needs, with the 50-state comparison one click away.
+const NET_STATE_ROWS = [
+  { code: "TX" as const, name: "Texas", href: "/texas-paycheck-calculator" },
+  { code: "FL" as const, name: "Florida", href: "/florida-paycheck-calculator" },
+  { code: "WA" as const, name: "Washington", href: "/washington-paycheck-calculator" },
+  { code: "CA" as const, name: "California", href: "/california-paycheck-calculator" },
+  { code: "NY" as const, name: "New York", href: "/new-york-paycheck-calculator" },
+  { code: "IL" as const, name: "Illinois", href: "/illinois-paycheck-calculator" },
+  { code: "NJ" as const, name: "New Jersey", href: "/new-jersey-paycheck-calculator" },
+  { code: "GA" as const, name: "Georgia", href: "/georgia-paycheck-calculator" },
+].map(state => {
+  const result = net(75000, state.code);
+  return {
+    ...state,
+    stateTax: result.stateIncomeTax,
+    netAnnual: result.netAnnual,
+    effective: ((result.grossAnnual - result.netAnnual) / result.grossAnnual) * 100,
+  };
+});
+
 // Worked example: $65,000 in Illinois, biweekly, 5% to a 401(k).
 const EX_GROSS = 65000;
 const ex = net(EX_GROSS, "IL", "biweekly", 5);
@@ -211,6 +232,49 @@ export default function NetPayDefinitionPage() {
             Taxes take {fmt.format(exTaxes)}, or {((exTaxes / ex.grossAnnual) * 100).toFixed(1)}% of gross pay, and net
             pay is {((ex.netAnnual / ex.grossAnnual) * 100).toFixed(1)}% of gross. The 401(k) contribution is not lost
             money, but it is not in the paycheck either, which is why net pay is lower than &quot;after-tax&quot; pay.
+          </p>
+        </section>
+      </article>
+
+      <article className="long-seo" id="by-state">
+        <p className="kicker">NET PAY BY STATE</p>
+        <h2>Net Pay by State: Why the Same Salary Pays Differently</h2>
+        <section>
+          <p>
+            Net pay is gross pay minus every withholding and deduction, and the state line is the biggest reason the
+            same salary nets differently across states. A single filer on $75,000 with no 401(k) or local tax keeps
+            the most in a state with no wage income tax, while the same salary in California or New York loses
+            thousands to state income tax.
+            State payroll premiums such as California SDI, New Jersey TDI/FLI, and Washington Paid Leave and WA Cares
+            are not income tax, but they also reduce net pay.
+          </p>
+          <div className="table-wrap">
+            <table aria-label="Net pay on $75,000 by state">
+              <thead>
+                <tr>
+                  <th>State</th>
+                  <th>State income tax on $75,000</th>
+                  <th>Net pay on $75,000</th>
+                  <th>Effective total tax rate</th>
+                </tr>
+              </thead>
+              <tbody>
+                {NET_STATE_ROWS.map(row => (
+                  <tr key={row.code}>
+                    <td><a className="text-link" href={row.href}>{row.name}</a></td>
+                    <td>{fmt.format(row.stateTax)}</td>
+                    <td>{fmt.format(row.netAnnual)}</td>
+                    <td>{row.effective.toFixed(2)}%</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p>
+            These rows use the same assumptions as the salary table below: single filer, no pre-tax deductions, no
+            local income tax. For the full ranking, open the{" "}
+            <a className="text-link" href="/take-home-pay-by-state">take-home pay by state comparison</a>, which
+            covers all 50 states on one salary and links every state calculator.
           </p>
         </section>
       </article>

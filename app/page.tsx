@@ -166,6 +166,16 @@ export default function Home() {
           <article><h3>Medicare Tax</h3><p>Medicare tax supports the federal healthcare program. Most employees contribute 1.45% of their wages through payroll withholding, with no wage cap.</p></article>
           <article><h3>State Income Tax</h3><p>State taxes vary significantly. Some states have income tax, while others do not. Your state of residence and employment location can impact your paycheck amount.</p></article>
         </div>
+        <h3>State and Federal Withholding: Two Levels, One Paycheck</h3>
+        <p>
+          State and federal income tax are two separate calculations, not two rates on the same number. Federal
+          withholding starts from federal taxable wages and the IRS brackets on your W-4. State withholding starts
+          from that state&apos;s own taxable wage definition, standard deduction or exemption, and rate schedule. FICA
+          (Social Security and Medicare) is a third, separate payroll tax. Nine states take no wage income tax, so
+          two employees on the same salary can have very different state lines and the same federal line. Use the{" "}
+          <a className="text-link" href="/state-income-tax-calculator">state income tax calculator</a> to isolate the
+          state layer, then compare the full paycheck in the take-home pay calculator.
+        </p>
       </section>
 
       {/* Factors That Affect Your Take-Home Pay */}
@@ -200,7 +210,6 @@ export default function Home() {
           <a href="/pennsylvania-paycheck-calculator"><b>Pennsylvania Paycheck Calculator</b><span>Flat rate with local tax options →</span></a>
           <a href="/georgia-paycheck-calculator"><b>Georgia Paycheck Calculator</b><span>Flat rate with allowances →</span></a>
           <a href="/ohio-paycheck-calculator"><b>Ohio Paycheck Calculator</b><span>State, city and school district tax →</span></a>
-          <a href="/state-paycheck-calculators"><b>All State Calculators</b><span>Browse all 52 location engines →</span></a>
         </div>
       </section>
 

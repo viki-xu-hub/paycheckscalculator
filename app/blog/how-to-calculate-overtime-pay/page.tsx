@@ -83,7 +83,8 @@ export default function Page() {
       ]}
       related={[
         { href: "/overtime-calculator", title: "Overtime Calculator", blurb: "Time and a half and double time for any rate" },
-        { href: "/no-tax-on-overtime", title: "No Tax on Overtime 2026", blurb: "Who qualifies and what the deduction is worth" },
+        { href: "/no-tax-on-overtime-calculator", title: "No Tax on Overtime Calculator", blurb: "Your pay, overtime hours and filing status" },
+        { href: "/no-tax-on-overtime", title: "No Tax on Overtime 2026–2028", blurb: "Who qualifies and what the deduction is worth" },
         { href: "/hourly-paycheck-calculator", title: "Hourly Paycheck Calculator", blurb: "Take-home with overtime hours" },
       ]}
     >
@@ -193,8 +194,9 @@ export default function Page() {
           The One Big Beautiful Bill Act lets eligible workers deduct the <em>premium</em> part of qualified FLSA overtime (the
           extra half, not the whole overtime wage) from federal taxable income, up to {usd0(OT_DEDUCTION_CAP.single)} a year, or{" "}
           {usd0(OT_DEDUCTION_CAP.married)} on a joint return, with the cap shrinking once modified AGI tops {usd0(OT_PHASEOUT_START.single)}
-          (or {usd0(OT_PHASEOUT_START.married)} for couples). It does not change withholding or FICA. Details are on our{" "}
-          <a href="/no-tax-on-overtime">no tax on overtime</a> page.
+          (or {usd0(OT_PHASEOUT_START.married)} for couples). It does not change withholding or FICA. Run your numbers in the{" "}
+          <a href="/no-tax-on-overtime-calculator">no tax on overtime calculator</a>, or read the{" "}
+          <a href="/no-tax-on-overtime">deduction rules</a>.
         </p>
       </Callout>
 

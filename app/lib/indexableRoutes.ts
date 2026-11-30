@@ -18,6 +18,7 @@ const CORE_INDEXABLE_PATHS = [
   "/income-calculator",
   "/take-home-pay-calculator",
   "/take-home-pay-by-state",
+  "/state-income-tax-calculator",
   "/net-pay-calculator",
   "/hourly-wage-calculator",
   "/salary",
@@ -66,6 +67,10 @@ const CORE_INDEXABLE_PATHS = [
   // Tier-2 pay & tax tools and guides
   "/overtime-calculator",
   "/no-tax-on-overtime",
+  "/no-tax-on-overtime-calculator",
+  "/no-tax-on-overtime-by-state",
+  "/no-tax-on-overtime-vs-tips",
+  "/no-tax-on-tips",
   "/self-employment-tax-calculator",
   "/gross-up-calculator",
   "/ytd-calculator",
