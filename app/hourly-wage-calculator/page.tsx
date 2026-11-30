@@ -232,7 +232,7 @@ export default function HourlyWageCalculatorPage() {
           <ul className="checklist">
             <li><strong>Overtime.</strong> Non-exempt hourly workers earn 1.5× for hours over 40 a week. Use the <a className="text-link" href="/overtime-calculator">overtime calculator</a> to add it, and see <a className="text-link" href="/no-tax-on-overtime">no tax on overtime</a> for the new deduction.</li>
             <li><strong>Unpaid time off.</strong> Hourly jobs often don&apos;t pay holidays. Ten unpaid days cut a 2,080-hour year to 2,000.</li>
-            <li><strong>Taxes.</strong> Federal income tax, 7.65% FICA and state tax typically take 15% to 30% of gross pay. See the <a className="text-link" href="/net-pay-calculator">net pay calculator</a> for the full gross-to-net breakdown.</li>
+            <li><strong>Taxes.</strong> Federal income tax, 7.65% FICA and state tax typically take 15% to 30% of gross pay. See the <a className="text-link" href="/take-home-pay-calculator">take-home pay calculator</a> for the full gross-to-net breakdown.</li>
             <li><strong>Benefits.</strong> Employer health insurance, a 401(k) match and paid leave are not in the hourly wage but are part of total compensation.</li>
             <li><strong>Self-employment.</strong> A 1099 contractor pays both halves of FICA (15.3%). To match a W-2 wage, the contract rate needs to be noticeably higher; see the <a className="text-link" href="/self-employment-tax-calculator">self-employment tax calculator</a>.</li>
           </ul>
@@ -273,7 +273,7 @@ export default function HourlyWageCalculatorPage() {
         <section>
           <div className="tool-links">
             <a href="/hourly-paycheck-calculator"><b>Hourly Paycheck Calculator</b><span>Take-home pay with overtime →</span></a>
-            <a href="/net-pay-calculator"><b>Net Pay Calculator</b><span>Gross to net, line by line →</span></a>
+            <a href="/take-home-pay-calculator"><b>Take-Home Pay Calculator</b><span>Gross to net, line by line →</span></a>
             <a href="/salary"><b>Salary After Tax</b><span>Net pay for every salary →</span></a>
             <a href="/what-is-annual-income"><b>What Is Annual Income?</b><span>Gross vs net, and how to figure it →</span></a>
             <a href="/ytd-calculator"><b>YTD Calculator</b><span>Year-to-date pay to annual income →</span></a>

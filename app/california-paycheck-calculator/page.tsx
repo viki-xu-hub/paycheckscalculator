@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PaycheckCalculator from "../components/PaycheckCalculator";
+import TakeHomeBreakdown from "../components/TakeHomeBreakdown";
 import { SiteFooter, SiteHeader } from "../components/SiteChrome";
 import { StateSituationLinks } from "../components/StateSituationPages";
 import StateIncomeModule from "../components/StateIncomeModule";
@@ -23,12 +24,12 @@ const featuredCASalesTax = FEATURED_CA_SALES_TAX.map(slug => salesTaxBySlug[slug
 const californiaSalesTax = salesTaxLocations.filter(l => l.stateAbbr === "CA");
 
 export const metadata: Metadata = {
-  title: "California Paycheck Calculator 2026 – CA Salary & Net Pay",
+  title: "California Paycheck Calculator 2026 – CA Take-Home Pay & Net Pay",
   description:
     "California paycheck calculator for 2026: estimate take-home pay after federal tax, FICA, CA state income tax and SDI. Free CA salary estimator.",
   alternates: { canonical: "/california-paycheck-calculator" },
   openGraph: {
-    title: "California Paycheck Calculator 2026 – CA Salary & Net Pay",
+    title: "California Paycheck Calculator 2026 – CA Take-Home Pay & Net Pay",
     description:
       "Estimate your California take-home pay with federal taxes, California state income tax, SDI, Social Security, Medicare, and payroll deductions.",
     url: "https://www.paycheckscalculator.org/california-paycheck-calculator",
@@ -226,6 +227,8 @@ export default function California() {
         </p>
       </section>
 
+      <TakeHomeBreakdown state="CA" />
+
       {/* H2: How We Calculate Your California Paycheck */}
       <section className="seo-section text-left">
         <p className="kicker">CALCULATION METHOD</p>
@@ -356,7 +359,7 @@ export default function California() {
       <section className="seo-section">
         <p className="kicker">STATE PAYCHECK CALCULATORS</p>
         <h2>Related State Calculators</h2>
-        <p>Compare your California paycheck with take-home pay in other states.</p>
+        <p>Compare your California paycheck with take-home pay in other states, or see <a className="text-link" href="/take-home-pay-by-state">take-home pay in all 50 states</a> on one page.</p>
         <div className="tool-links">
           <a href="/texas-paycheck-calculator">
             <b>Texas Paycheck Calculator</b>

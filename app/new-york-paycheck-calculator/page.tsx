@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
 import PaycheckCalculator from "../components/PaycheckCalculator";
+import TakeHomeBreakdown from "../components/TakeHomeBreakdown";
+import NYCIncomeTaxComparison from "../components/NYCIncomeTaxComparison";
 import { SiteFooter, SiteHeader } from "../components/SiteChrome";
 import { StateSituationLinks } from "../components/StateSituationPages";
 import StateIncomeModule from "../components/StateIncomeModule";
 
 export const metadata: Metadata = {
-  title: "New York Paycheck Calculator 2026 – NY Salary & Net Pay",
+  title: "New York Paycheck Calculator 2026 – NY Take-Home Pay & Net Pay",
   description:
     "New York paycheck calculator for 2026: estimate take-home pay after federal tax, FICA and NY state income tax, with an NYC resident option.",
   alternates: { canonical: "/new-york-paycheck-calculator" },
   openGraph: {
-    title: "New York Paycheck Calculator 2026 – NY Salary & Net Pay",
+    title: "New York Paycheck Calculator 2026 – NY Take-Home Pay & Net Pay",
     description:
       "Estimate your New York take-home pay with federal taxes, New York state income tax, Social Security, Medicare, and payroll deductions. NYC resident option available.",
     url: "https://www.paycheckscalculator.org/new-york-paycheck-calculator",
@@ -208,6 +210,10 @@ export default function NewYork() {
         </p>
       </section>
 
+      <TakeHomeBreakdown state="NY" />
+
+      <NYCIncomeTaxComparison />
+
       {/* H2: How We Calculate Your New York Paycheck */}
       <section className="seo-section text-left">
         <p className="kicker">CALCULATION METHOD</p>
@@ -334,7 +340,7 @@ export default function NewYork() {
       <section className="seo-section">
         <p className="kicker">STATE PAYCHECK CALCULATORS</p>
         <h2>Related State Calculators</h2>
-        <p>Compare your New York paycheck with take-home pay in other states.</p>
+        <p>Compare your New York paycheck with take-home pay in other states, or see <a className="text-link" href="/take-home-pay-by-state">take-home pay in all 50 states</a> on one page.</p>
         <div className="tool-links">
           <a href="/california-paycheck-calculator">
             <b>California Paycheck Calculator</b>

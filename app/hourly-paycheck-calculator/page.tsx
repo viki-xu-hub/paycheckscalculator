@@ -249,7 +249,7 @@ export default function HourlyPaycheck() {
           wage calculation. This happens because gross pay is calculated before taxes and deductions.
           To convert an hourly rate to a yearly salary first, use the{" "}
           <a className="text-link" href="/hourly-wage-calculator">hourly wage calculator</a>; for every line
-          from gross to net, see the <a className="text-link" href="/net-pay-calculator">net pay calculator</a>.
+          from gross to net, see the <a className="text-link" href="/take-home-pay-calculator">take-home pay calculator</a>.
         </p>
 
         <div className="breakdown-grid">

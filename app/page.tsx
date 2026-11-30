@@ -4,14 +4,14 @@ import { SiteFooter, SiteHeader } from "./components/SiteChrome";
 import { homepageSalesTaxCities, newSalesTaxPages, pct } from "./lib/salesTax";
 
 export const metadata: Metadata = {
-  title: "Paycheck Calculator - Calculate Your Take-Home Pay After Taxes",
+  title: "Paycheck Calculator 2026 – Free After-Tax Pay Estimator",
   description:
-    "Use our free paycheck calculator to estimate your take-home pay after federal taxes, state taxes, Social Security, Medicare, and payroll deductions. Calculate your net pay quickly and easily.",
+    "Free paycheck calculator for 2026: estimate after-tax pay after federal and state taxes, Social Security, Medicare, and payroll deductions in all 50 states.",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Paycheck Calculator - Calculate Your Take-Home Pay After Taxes",
+    title: "Paycheck Calculator 2026 – Free After-Tax Pay Estimator",
     description:
-      "Use our free paycheck calculator to estimate your take-home pay after federal taxes, state taxes, Social Security, Medicare, and payroll deductions.",
+      "Free paycheck calculator for 2026: estimate after-tax pay after federal and state taxes, Social Security, Medicare, and payroll deductions in all 50 states.",
     url: "https://www.paycheckscalculator.org",
     type: "website",
     images: [{ url: "/og.png", width: 1200, height: 630, alt: "Paycheck Calculator" }],
@@ -65,8 +65,8 @@ export default function Home() {
 
       {/* Hero */}
       <section className="hero">
-        <div className="eyebrow">FREE 2026 TAKE-HOME PAY TOOL</div>
-        <h1>Paycheck Calculator: Calculate Your Take-Home Pay After Taxes</h1>
+        <div className="eyebrow">FREE 2026 PAYCHECK CALCULATOR</div>
+        <h1>Paycheck Calculator 2026</h1>
         <div className="hero-intro">
           <p>Use our free paycheck calculator to estimate your take-home pay after taxes and payroll deductions.</p>
       </div>
@@ -210,7 +210,6 @@ export default function Home() {
         <h2>$X a Year Is How Much an Hour?</h2>
         <p>Paid a salary? Pick your income to see what it works out to per hour, per paycheck and per month — before and after taxes in all 52 supported states.</p>
         <div className="tool-links">
-          <a href="/salary/40000-after-tax-calculator"><b>$40,000 a Year Is How Much an Hour?</b><span>$19.23 an hour at 40 hrs/week →</span></a>
           <a href="/salary/75000-after-tax-calculator"><b>$75,000 a Year Is How Much an Hour?</b><span>$36.06 an hour at 40 hrs/week →</span></a>
           <a href="/salary"><b>All Salaries ($25k–$300k)</b><span>Browse every salary-to-hourly page →</span></a>
         </div>
@@ -222,7 +221,6 @@ export default function Home() {
         <h2>$X an Hour Is How Much a Year?</h2>
         <p>Paid by the hour? Pick your rate to see what it adds up to per year, per month and per paycheck — before and after taxes in all 52 supported states.</p>
         <div className="tool-links">
-          <a href="/hourly/15-paycheck-calculator"><b>$15 an Hour Is How Much a Year?</b><span>$31,200 a year at 40 hrs/week →</span></a>
           <a href="/hourly/25-paycheck-calculator"><b>$25 an Hour Is How Much a Year?</b><span>$52,000 a year at 40 hrs/week →</span></a>
           <a href="/hourly-paycheck-calculator"><b>All Hourly Rates ($10–$150)</b><span>Browse every hourly-to-yearly page →</span></a>
         </div>

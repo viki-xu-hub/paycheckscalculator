@@ -12,6 +12,8 @@ import type { Metadata } from "next";
 import { frequencyMeta } from "../lib/seo/meta";
 import editorialRaw from "../data/state-editorial.json";
 import { pct, salesTaxLocations } from "../lib/salesTax";
+import TakeHomeBreakdown from "../components/TakeHomeBreakdown";
+import { TAKE_HOME_DETAIL_CODES } from "../lib/takeHomePay";
 
 // The income-conversion module only ships on the ten highest-traffic state pages (the six with
 // dedicated pages — TX, CA, NY, FL, IL, NJ — plus the four below). Adding a code here publishes
@@ -48,6 +50,8 @@ const ALT_PHRASING: Record<string, string> = {
 
 // "{Place} Paycheck Calculator" has to survive as one unbroken phrase — it is the head term
 // on every one of these pages — so the salary and abbreviation variants go after the dash.
+const TAKE_HOME_TITLE_STATES = new Set(["NC", "GA", "WA", "OH"]);
+
 function stateTitle(short: string, fullName: string) {
   // Arkansas: "arkansas paycheck calculator" (~4,400/mo) is the target; the old "Salary" tail
   // pulled the page toward "salary calculator arkansas" (~390/mo) instead.
@@ -55,6 +59,11 @@ function stateTitle(short: string, fullName: string) {
   const abbrevFirst = ABBREVIATION_FIRST.has(short);
   const lead = abbrevFirst ? short : fullName;
   const tail = abbrevFirst ? fullName : short;
+  // The ten-state take-home push keeps the head term intact and adds the phrase the
+  // worked $80,000 example now answers. Other states keep the older salary/net-pay tail.
+  if (TAKE_HOME_TITLE_STATES.has(short)) {
+    return `${lead} Paycheck Calculator 2026 – ${tail} Take-Home Pay & Net Pay`;
+  }
   return `${lead} Paycheck Calculator 2026 – ${tail} Salary & Net Pay`;
 }
 
@@ -219,6 +228,10 @@ export default async function LocationPage({params}:{params:Promise<{location:st
       </section>
     </article>
 
+    {TAKE_HOME_DETAIL_CODES.has(p.short) && (
+      <TakeHomeBreakdown state={p.short as SupportedState} name={p.name} />
+    )}
+
     {/* Original SourceBackedGuide + StateEditorial */}
     <SourceBackedGuide place={p} editorial={ed}/>
 
@@ -284,6 +297,7 @@ export default async function LocationPage({params}:{params:Promise<{location:st
       <p className="kicker">EXPLORE OTHER STATES</p>
       <h2>Paycheck Calculators by State</h2>
       <section>
+        <p>Compare this result with every other state on the <a className="text-link" href="/take-home-pay-by-state">take-home pay by state</a> page, or open the <a className="text-link" href="/take-home-pay-calculator">take-home pay calculator</a> to change salary, filing status, and 401(k).</p>
         <div className="tool-links">
           {RelatedStates.map((s,i)=><a key={s.slug} href={`/${s.slug}`}><b>{s.name} {i%3===1?"Salary Calculator":i%3===2?"Pay Calculator":"Paycheck Calculator"}</b><span>Estimate your {s.name} take-home pay →</span></a>)}
         </div>
@@ -323,7 +337,7 @@ const stateTaxInfo:Record<string,{type:string;detail:string;agency:string}>={
   AR:{type:"graduated income tax (2%–3.7%)",detail:"Arkansas uses graduated individual income-tax brackets with a top rate of 3.7% for 2026. The withholding amount depends on your income level and the AR4EC credits you claim.",agency:"Arkansas Department of Finance and Administration"},
   CO:{type:"a flat income tax (4.4%)",detail:"Colorado uses a flat individual income-tax rate. Paid family and medical leave (FAMLI) contributions may also appear separately on your paycheck.",agency:"Colorado Department of Revenue"},
   CT:{type:"graduated income tax (3%–6.99%)",detail:"Connecticut uses graduated income-tax brackets. Employees must select a CT-W4 withholding code, and paid-leave contributions may appear as a separate payroll line.",agency:"Connecticut Department of Revenue Services"},
-  GA:{type:"a flat income tax (5.39%)",detail:"Georgia uses a flat individual income-tax structure. Payroll results can vary with allowances, deductions, and credits claimed on Form G-4.",agency:"Georgia Department of Revenue"},
+  GA:{type:"a flat income tax (4.99% from May 11, 2026)",detail:"Georgia moved to a 4.99% flat withholding rate for pay dates on or after May 11, 2026; earlier 2026 pay dates used 5.19%. The standard deduction is $15,000 for single filers, and G-4 allowances reduce taxable wages.",agency:"Georgia Department of Revenue"},
   HI:{type:"graduated income tax (1.4%–11%)",detail:"Hawaii uses graduated income-tax brackets with rates that increase with income. State-specific withholding tables apply.",agency:"Hawaii Department of Taxation"},
   ID:{type:"a flat income tax (5.8%)",detail:"Idaho uses a flat individual income-tax rate. Withholding is affected by your Idaho Form ID W-4 elections and allowances.",agency:"Idaho State Tax Commission"},
   IN:{type:"a flat state income tax (3.05%) plus county tax",detail:"Indiana uses a flat state income tax, and most counties impose an additional county income tax based on your residence or work location.",agency:"Indiana Department of Revenue"},

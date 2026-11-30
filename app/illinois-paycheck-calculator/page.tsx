@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
 import PaycheckCalculator from "../components/PaycheckCalculator";
+import TakeHomeBreakdown from "../components/TakeHomeBreakdown";
 import { SiteFooter, SiteHeader } from "../components/SiteChrome";
 import StateIncomeModule from "../components/StateIncomeModule";
 import { StateSituationLinks } from "../components/StateSituationPages";
 
 export const metadata: Metadata = {
-  title: "Illinois Paycheck Calculator 2026 – IL Salary & Net Pay",
+  title: "Illinois Paycheck Calculator 2026 – IL Take-Home Pay & Net Pay",
   description:
     "Illinois paycheck calculator for 2026: estimate take-home pay after federal tax, FICA and the 4.95% IL flat income tax. Free IL salary estimator.",
   alternates: { canonical: "/illinois-paycheck-calculator" },
   openGraph: {
-    title: "Illinois Paycheck Calculator 2026 – IL Salary & Net Pay",
+    title: "Illinois Paycheck Calculator 2026 – IL Take-Home Pay & Net Pay",
     description:
       "Estimate your Illinois take-home pay with federal taxes, Illinois 4.95% flat income tax, Social Security, Medicare, and payroll deductions.",
     url: "https://www.paycheckscalculator.org/illinois-paycheck-calculator",
@@ -206,6 +207,8 @@ export default function Illinois() {
         </p>
       </section>
 
+      <TakeHomeBreakdown state="IL" />
+
       {/* H2: How We Calculate Your Illinois Paycheck */}
       <section className="seo-section text-left">
         <p className="kicker">CALCULATION METHOD</p>
@@ -331,7 +334,7 @@ export default function Illinois() {
       <section className="seo-section">
         <p className="kicker">STATE PAYCHECK CALCULATORS</p>
         <h2>Related State Calculators</h2>
-        <p>Compare your Illinois paycheck with take-home pay in other states.</p>
+        <p>Compare your Illinois paycheck with take-home pay in other states, or see <a className="text-link" href="/take-home-pay-by-state">take-home pay in all 50 states</a> on one page.</p>
         <div className="tool-links">
           <a href="/california-paycheck-calculator">
             <b>California Paycheck Calculator</b>

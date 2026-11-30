@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import PaycheckCalculator from "../components/PaycheckCalculator";
+import TakeHomeBreakdown from "../components/TakeHomeBreakdown";
 import { SiteFooter, SiteHeader } from "../components/SiteChrome";
 import StateIncomeModule from "../components/StateIncomeModule";
 
 export const metadata: Metadata = {
-  title: "New Jersey Paycheck Calculator 2026 – NJ Salary & Net Pay",
+  title: "New Jersey Paycheck Calculator 2026 – NJ Take-Home Pay & Net Pay",
   description:
     "New Jersey paycheck calculator for 2026: estimate take-home pay after federal tax, FICA, NJ income tax and TDI/FLI. Free NJ salary estimator.",
   alternates: { canonical: "/new-jersey-paycheck-calculator" },
   openGraph: {
-    title: "New Jersey Paycheck Calculator 2026 – NJ Salary & Net Pay",
+    title: "New Jersey Paycheck Calculator 2026 – NJ Take-Home Pay & Net Pay",
     description:
       "Estimate your New Jersey take-home pay with federal taxes, New Jersey state income tax, Social Security, Medicare, TDI, FLI, and payroll deductions.",
     url: "https://www.paycheckscalculator.org/new-jersey-paycheck-calculator",
@@ -257,6 +258,8 @@ export default function NewJersey() {
         </p>
       </section>
 
+      <TakeHomeBreakdown state="NJ" />
+
       {/* H2: How We Calculate Your New Jersey Paycheck */}
       <section className="seo-section text-left">
         <p className="kicker">CALCULATION METHOD</p>
@@ -383,7 +386,7 @@ export default function NewJersey() {
       <section className="seo-section">
         <p className="kicker">STATE PAYCHECK CALCULATORS</p>
         <h2>Related State Calculators</h2>
-        <p>Compare your New Jersey paycheck with take-home pay in other states.</p>
+        <p>Compare your New Jersey paycheck with take-home pay in other states, or see <a className="text-link" href="/take-home-pay-by-state">take-home pay in all 50 states</a> on one page.</p>
         <div className="tool-links">
           <a href="/new-york-paycheck-calculator">
             <b>New York Paycheck Calculator</b>

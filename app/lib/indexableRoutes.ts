@@ -16,6 +16,8 @@ const CORE_INDEXABLE_PATHS = [
   "/monthly-paycheck-calculator",
   "/hourly-paycheck-calculator",
   "/income-calculator",
+  "/take-home-pay-calculator",
+  "/take-home-pay-by-state",
   "/net-pay-calculator",
   "/hourly-wage-calculator",
   "/salary",

@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
 import PaycheckCalculator from "../components/PaycheckCalculator";
+import TakeHomeBreakdown from "../components/TakeHomeBreakdown";
 import { SiteFooter, SiteHeader } from "../components/SiteChrome";
 import StateIncomeModule from "../components/StateIncomeModule";
 import { StateSituationLinks } from "../components/StateSituationPages";
 
 export const metadata: Metadata = {
-  title: "Florida Paycheck Calculator 2026 – FL Salary & Net Pay",
+  title: "Florida Paycheck Calculator 2026 – FL Take-Home Pay & Net Pay",
   description:
     "Florida paycheck calculator for 2026: estimate take-home pay after federal tax and FICA. No FL state income tax — free FL salary estimator.",
   alternates: { canonical: "/florida-paycheck-calculator" },
   openGraph: {
-    title: "Florida Paycheck Calculator 2026 – FL Salary & Net Pay",
+    title: "Florida Paycheck Calculator 2026 – FL Take-Home Pay & Net Pay",
     description:
       "Estimate your Florida take-home pay with federal taxes, Social Security, Medicare, and payroll deductions. No Florida state income tax on wages.",
     url: "https://www.paycheckscalculator.org/florida-paycheck-calculator",
@@ -204,6 +205,8 @@ export default function Florida() {
         </p>
       </section>
 
+      <TakeHomeBreakdown state="FL" />
+
       {/* H2: How We Calculate Your Florida Paycheck */}
       <section className="seo-section text-left">
         <p className="kicker">CALCULATION METHOD</p>
@@ -328,7 +331,7 @@ export default function Florida() {
       <section className="seo-section">
         <p className="kicker">STATE PAYCHECK CALCULATORS</p>
         <h2>Related State Calculators</h2>
-        <p>Compare your Florida paycheck with take-home pay in other states.</p>
+        <p>Compare your Florida paycheck with take-home pay in other states, or see <a className="text-link" href="/take-home-pay-by-state">take-home pay in all 50 states</a> on one page.</p>
         <div className="tool-links">
           <a href="/california-paycheck-calculator">
             <b>California Paycheck Calculator</b>

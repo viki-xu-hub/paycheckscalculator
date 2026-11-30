@@ -35,6 +35,7 @@ export function SiteHeader({ compact = false }: { compact?: boolean } = {}) {
           <div className="nav-panel nav-panel-cols3">
             <div>
               <div className="nav-group-label">By Amount</div>
+              <a href="/take-home-pay-calculator">Take-Home Pay</a>
               <a href="/salary">Salary After Tax</a>
               <a href="/income-calculator">Income Calculator</a>
               <a href="/hourly-paycheck-calculator">Hourly Pay</a>
@@ -88,6 +89,7 @@ export function SiteHeader({ compact = false }: { compact?: boolean } = {}) {
             <div>
               <div className="nav-group-label">State Calculators</div>
               <a href="/state-paycheck-calculators">All 50 States + DC →</a>
+              <a href="/take-home-pay-by-state">Take-Home Pay by State →</a>
               <a href="/texas-paycheck-calculator">Texas</a>
               <a href="/california-paycheck-calculator">California</a>
               <a href="/new-york-paycheck-calculator">New York</a>
@@ -180,6 +182,14 @@ export function SiteFooter({ showPartnerZone = false, compact = false }: { showP
           <a href="/sales-tax">All sales tax calculators →</a>
           <a href="/sales-tax/reverse">Reverse Sales Tax Calculator</a>
           <a href="/ohio-sales-tax-calculator">Ohio Sales Tax Calculator</a>
+        </div>
+      </div>
+      <div className="footer-blog">
+        <p className="footer-blog-title">Take-Home Pay</p>
+        <div className="footer-blog-grid">
+          <a href="/take-home-pay-calculator">Take-Home Pay Calculator</a>
+          <a href="/take-home-pay-by-state">Take-Home Pay by State</a>
+          <a href="/net-pay-calculator">What Is Net Pay?</a>
         </div>
       </div>
       <div className="footer-blog">

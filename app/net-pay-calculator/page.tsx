@@ -1,20 +1,19 @@
 import type { Metadata } from "next";
-import PaycheckCalculator from "../components/PaycheckCalculator";
 import { SiteFooter, SiteHeader } from "../components/SiteChrome";
 import { calculatePaycheck, PAY_PERIODS, type PayFrequency, type SupportedState } from "../lib/payroll";
 
 const YEAR = "2026";
 const PATH = "/net-pay-calculator";
 const CANONICAL = `https://www.paycheckscalculator.org${PATH}`;
-const TITLE = `Net Pay Calculator ${YEAR}: Gross to Net Pay After Taxes`;
-const DESCRIPTION = `Free ${YEAR} net pay calculator: turn gross salary into net pay per paycheck after federal tax, FICA, state tax and pre-tax deductions in all 50 states.`;
+const TITLE = `Net Pay: Definition, Formula, and Gross-to-Net Example (${YEAR})`;
+const DESCRIPTION = `Net pay is gross pay minus taxes and deductions. Learn the net pay formula, see a worked gross-to-net example, and compare net pay with gross pay.`;
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: PATH },
   robots: { index: true, follow: true },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: CANONICAL, type: "website" },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: CANONICAL, type: "article" },
 };
 
 const fmt = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
@@ -23,7 +22,7 @@ const fmt2 = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD"
 const net = (gross: number, state: SupportedState, frequency: PayFrequency = "biweekly", retirementPercent = 0) =>
   calculatePaycheck({ grossAnnual: gross, frequency, status: "single", state, retirementPercent });
 
-// Net pay by salary, single filer, no pre-tax deductions — same engine as the calculator above.
+// Reference table only — the interactive calculator lives on /take-home-pay-calculator.
 const SALARIES = [30000, 40000, 50000, 60000, 75000, 100000, 125000, 150000];
 const TABLE_STATES: { code: SupportedState; name: string; href: string }[] = [
   { code: "TX", name: "Texas", href: "/texas-paycheck-calculator" },
@@ -41,13 +40,6 @@ const exTaxes = ex.federal + ex.socialSecurity + ex.medicare + ex.stateIncomeTax
 
 const FREQS: PayFrequency[] = ["weekly", "biweekly", "semimonthly", "monthly"];
 const FREQ_LABEL: Record<PayFrequency, string> = { weekly: "Weekly", biweekly: "Biweekly", semimonthly: "Semimonthly", monthly: "Monthly" };
-const FREQ_HREF: Record<PayFrequency, string> = {
-  weekly: "/weekly-paycheck-calculator",
-  biweekly: "/biweekly-paycheck-calculator",
-  semimonthly: "/semimonthly-paycheck-calculator",
-  monthly: "/monthly-paycheck-calculator",
-};
-const tx60 = net(60000, "TX");
 
 const faqs = [
   {
@@ -55,45 +47,52 @@ const faqs = [
     a: "Net pay is the amount you actually receive after everything is taken out of your gross pay: federal income tax, Social Security, Medicare, state and local income tax, and deductions such as 401(k) contributions and health insurance premiums. It is the figure on the \"net pay\" line of your pay stub and the amount deposited in your bank account.",
   },
   {
-    q: "How do I calculate net pay from gross pay?",
+    q: "How do you calculate net pay from gross pay?",
     a: "Start with gross pay for the period. Subtract pre-tax deductions (traditional 401(k), health insurance, HSA), then federal income tax withholding, Social Security at 6.2%, Medicare at 1.45%, and state and local income tax. Finally subtract after-tax deductions such as Roth 401(k) contributions or union dues. What is left is net pay.",
   },
   {
+    q: "Is net pay the same as take-home pay?",
+    a: "In everyday use, yes. Net pay, take-home pay, and after-tax pay all describe the amount that reaches your bank account. Strictly, \"after-tax pay\" sometimes leaves out non-tax deductions such as insurance premiums, while net pay includes every deduction on the stub. For a paycheck, net pay and take-home pay are the same number.",
+  },
+  {
     q: "What is the difference between gross pay and net pay?",
-    a: `Gross pay is what you earn before anything is taken out: your salary divided by the number of paychecks, or your hourly rate times hours worked. Net pay is what is left after taxes and deductions. A single filer earning ${fmt.format(60000)} in Texas grosses ${fmt2.format(60000 / 26)} every two weeks and nets about ${fmt2.format(tx60.netAnnual / 26)}.`,
+    a: `Gross pay is what you earn before anything is taken out: your salary divided by the number of paychecks, or your hourly rate times hours worked. Net pay is what is left after taxes and deductions. A single filer earning ${fmt.format(60000)} in Texas grosses ${fmt2.format(60000 / 26)} every two weeks and nets about ${fmt2.format(net(60000, "TX").netAnnual / 26)}.`,
   },
   {
     q: "What percentage of gross pay is net pay?",
     a: `For most people, 70% to 85%. Without retirement contributions, a single filer on ${fmt.format(50000)} keeps about ${((salaryRows[2].cells[0].netAnnual / 50000) * 100).toFixed(0)}% in Texas and ${((salaryRows[2].cells[1].netAnnual / 50000) * 100).toFixed(0)}% in California. The share falls as income rises, because more of each dollar lands in higher federal and state brackets.`,
   },
   {
-    q: "Is net pay the same as take-home pay?",
-    a: "Yes. Net pay, take-home pay and after-tax pay all mean the amount you receive after taxes and deductions. Strictly, \"after-tax pay\" sometimes leaves out non-tax deductions like insurance premiums, but on a pay stub net pay and take-home pay are the same number.",
-  },
-  {
-    q: "Why is my net pay different from this calculator?",
-    a: "The calculator uses the 2026 IRS percentage method and each state's published withholding formula, with the deductions you enter. Differences usually come from items it can't see: health, dental and vision premiums, extra withholding or credits on your W-4, local taxes, wage garnishments, or a supplemental rate applied to a bonus in that paycheck.",
-  },
-  {
     q: "Does net pay include 401(k) contributions?",
     a: "No. Contributions are taken out of gross pay before you are paid, so they lower net pay. A traditional 401(k) contribution also lowers your federal and most state income tax, so net pay drops by less than the amount you save. It does not lower Social Security or Medicare.",
   },
   {
+    q: "Is net pay the same as taxable income?",
+    a: "No. Net pay is a cash-flow figure: what is left after withholding and deductions. Taxable income is the amount the IRS and your state actually tax after adjustments, the standard or itemized deduction, and other subtractions. A 401(k) contribution lowers taxable income and net pay at the same time, but health-insurance premiums may lower net pay without changing federal taxable income.",
+  },
+  {
+    q: "Why is my net pay different from a calculator?",
+    a: "The usual causes are items the calculator cannot see: health, dental, and vision premiums, extra withholding or credits on your W-4, local taxes, wage garnishments, or a supplemental rate applied to a bonus in that paycheck. Year-to-date Social Security wage caps can also make a late-year check larger.",
+  },
+  {
     q: "How much is net pay on a $60,000 salary?",
-    a: `For a single filer with no pre-tax deductions, about ${fmt.format(salaryRows[3].cells[0].netAnnual)} a year in Texas, ${fmt.format(salaryRows[3].cells[1].netAnnual)} in California and ${fmt.format(salaryRows[3].cells[2].netAnnual)} in New York. Paid biweekly, that is ${fmt2.format(salaryRows[3].cells[0].netAnnual / 26)}, ${fmt2.format(salaryRows[3].cells[1].netAnnual / 26)} and ${fmt2.format(salaryRows[3].cells[2].netAnnual / 26)} per paycheck.`,
+    a: `For a single filer with no pre-tax deductions, about ${fmt.format(salaryRows[3].cells[0].netAnnual)} a year in Texas, ${fmt.format(salaryRows[3].cells[1].netAnnual)} in California, and ${fmt.format(salaryRows[3].cells[2].netAnnual)} in New York. Paid biweekly, that is ${fmt2.format(salaryRows[3].cells[0].netAnnual / 26)}, ${fmt2.format(salaryRows[3].cells[1].netAnnual / 26)}, and ${fmt2.format(salaryRows[3].cells[2].netAnnual / 26)} per paycheck.`,
+  },
+  {
+    q: "Where can I calculate my own net pay?",
+    a: "Use the take-home pay calculator. It starts from annual salary or hourly rate, lets you pick a state, filing status, and 401(k) percentage, and shows net pay per year, month, biweekly check, and week. This page explains the definition and the formula; the calculator does the arithmetic.",
   },
 ];
 
-export default function NetPayCalculatorPage() {
-  const appSchema = {
+export default function NetPayDefinitionPage() {
+  const webPageSchema = {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: "Net Pay Calculator",
+    "@type": "WebPage",
+    name: TITLE,
     url: CANONICAL,
-    applicationCategory: "FinanceApplication",
-    operatingSystem: "Any",
-    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     description: DESCRIPTION,
+    about: { "@type": "DefinedTerm", name: "Net pay", description: "The amount of pay remaining after taxes and deductions are withheld from gross pay." },
+    isPartOf: { "@type": "WebSite", name: "Paycheck Atlas", url: "https://www.paycheckscalculator.org" },
   };
   const faqSchema = {
     "@context": "https://schema.org",
@@ -105,59 +104,74 @@ export default function NetPayCalculatorPage() {
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: "https://www.paycheckscalculator.org" },
-      { "@type": "ListItem", position: 2, name: "Net Pay Calculator", item: CANONICAL },
+      { "@type": "ListItem", position: 2, name: "Net Pay Definition", item: CANONICAL },
     ],
   };
 
   return (
     <main>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <SiteHeader />
 
       <section className="hero">
-        <div className="eyebrow">{YEAR} GROSS TO NET</div>
-        <h1>Net Pay Calculator <em>{YEAR}</em></h1>
+        <div className="eyebrow">{YEAR} PAYROLL DEFINITION</div>
+        <h1>What Is Net Pay?</h1>
         <div className="hero-intro">
           <p>
-            This net pay calculator turns your gross salary into net pay: what lands in your account after federal
-            income tax, Social Security, Medicare, state tax and pre-tax deductions. Enter your salary, pay frequency
-            and state, and every line of the gross-to-net calculation is shown per paycheck.
+            <strong>Net pay is gross pay minus every tax and deduction withheld from a paycheck.</strong> It is the
+            amount on the &quot;net pay&quot; line of a pay stub and the amount that reaches your bank account. This
+            page explains the definition, the formula, and a worked gross-to-net example. To run your own numbers,
+            use the <a className="text-link" href="/take-home-pay-calculator">take-home pay calculator</a>.
           </p>
         </div>
-        <PaycheckCalculator defaultSalary={60000} defaultRetirement={0} defaultPreTax={0} />
-        <div className="hero-more">
+        <div className="calc-note" style={{ maxWidth: 760, margin: "22px auto 0" }}>
+          <p><strong>Net pay formula:</strong> gross pay − pre-tax deductions − income taxes − FICA − after-tax deductions = net pay.</p>
           <p>
-            Federal withholding follows the {YEAR} IRS percentage method in Publication 15-T, and state tax uses each
-            state&apos;s own {YEAR} withholding formula. Add your 401(k) percentage and other pre-tax deductions to
-            match your pay stub. Paid by the hour? Use the{" "}
-            <a className="text-link" href="/hourly-paycheck-calculator">hourly paycheck calculator</a>.
+            Net pay is also called take-home pay. Gross pay is the amount before deductions; taxable income is the
+            amount a tax return actually taxes. The three numbers answer different questions.
           </p>
         </div>
-        <div className="trust-row">
-          <span>IRS Pub. 15-T ({YEAR})</span>
-          <span>All 50 states + DC</span>
-          <span>Free to Use</span>
+        <div className="tool-links" style={{ maxWidth: 760, margin: "24px auto 0" }}>
+          <a href="/take-home-pay-calculator">
+            <b>Take-Home Pay Calculator</b>
+            <span>Salary or hourly, state, filing status, 401(k) →</span>
+          </a>
+          <a href="/take-home-pay-by-state">
+            <b>Take-Home Pay by State</b>
+            <span>Compare all 50 states on the same salary →</span>
+          </a>
         </div>
       </section>
 
       <article className="long-seo">
-        <p className="kicker">THE FORMULA</p>
-        <h2>How to Calculate Net Pay</h2>
+        <p className="kicker">THE DEFINITION</p>
+        <h2>Net Pay, Gross Pay, and Take-Home Pay</h2>
         <section>
           <p>
-            <strong>Net pay = gross pay − pre-tax deductions − taxes − after-tax deductions.</strong> Payroll works it
-            out in this order, because pre-tax deductions change how much income tax is owed:
+            <strong>Gross pay</strong> is the money you earn before anything is withheld. For a salaried employee it is
+            annual salary divided by the number of pay periods; for an hourly employee it is hours worked times the
+            hourly rate, plus overtime and other premium pay.
+          </p>
+          <p>
+            <strong>Net pay</strong> is what remains after the employer removes mandatory taxes and the deductions you
+            elected. The payroll system calculates it in a specific order, because pre-tax deductions change how much
+            income tax is owed:
           </p>
           <ol>
-            <li><strong>Gross pay</strong> for the period: annual salary ÷ number of paychecks, or hours × hourly rate plus overtime.</li>
-            <li><strong>Pre-tax deductions</strong>: traditional 401(k) or 403(b), health, dental and vision premiums, HSA and FSA contributions.</li>
+            <li><strong>Gross pay</strong> for the period.</li>
+            <li><strong>Pre-tax deductions</strong>: traditional 401(k) or 403(b), health, dental, and vision premiums, HSA and FSA contributions.</li>
             <li><strong>Federal income tax</strong>, from your W-4 and the IRS withholding tables.</li>
             <li><strong>FICA</strong>: Social Security at 6.2% up to the {fmt.format(184500)} wage base, and Medicare at 1.45%, plus 0.9% on wages over {fmt.format(200000)}.</li>
             <li><strong>State and local income tax</strong>, where it applies. Nine states have no wage income tax.</li>
             <li><strong>After-tax deductions</strong>: Roth 401(k), union dues, garnishments, charitable payroll gifts.</li>
           </ol>
+          <p>
+            <strong>Take-home pay</strong> is the everyday name for net pay. Some payroll guides use &quot;after-tax
+            pay&quot; for gross pay minus taxes only, leaving out insurance and retirement contributions. On a pay stub,
+            net pay is the final line and includes every deduction, so it is the number to use for budgeting.
+          </p>
         </section>
       </article>
 
@@ -171,7 +185,7 @@ export default function NetPayCalculatorPage() {
           <figure className="bracket-figure">
             <img
               src="/images/pay-tools/net-pay-gross-to-net.svg"
-              alt={`Net pay calculator example: ${fmt2.format(exPer(ex.grossAnnual))} gross biweekly pay in Illinois becomes ${fmt2.format(exPer(ex.netAnnual))} net pay after federal tax, FICA, Illinois tax and a 5% 401(k)`}
+              alt={`Net pay definition example: ${fmt2.format(exPer(ex.grossAnnual))} gross biweekly pay in Illinois becomes ${fmt2.format(exPer(ex.netAnnual))} net pay after federal tax, FICA, Illinois tax and a 5% 401(k)`}
               width={880}
               height={350}
               loading="lazy"
@@ -207,7 +221,10 @@ export default function NetPayCalculatorPage() {
         <section>
           <p>
             Annual net pay for a single filer with no pre-tax deductions, and the biweekly paycheck in brackets.
-            Texas has no state income tax; the other three show how much state tax changes the answer.
+            Texas has no state income tax; the other three show how much state tax changes the answer. These are
+            reference figures, not a calculator — use the{" "}
+            <a className="text-link" href="/take-home-pay-calculator">take-home pay calculator</a> for your own state,
+            filing status, and 401(k).
           </p>
           <div className="table-wrap">
             <table>
@@ -229,10 +246,6 @@ export default function NetPayCalculatorPage() {
               </tbody>
             </table>
           </div>
-          <p>
-            Other states are on the <a className="text-link" href="/state-paycheck-calculators">state paycheck calculators</a>{" "}
-            page, and every salary links to its own after-tax breakdown.
-          </p>
         </section>
       </article>
 
@@ -252,7 +265,7 @@ export default function NetPayCalculatorPage() {
                   const r = net(60000, "TX", f);
                   return (
                     <tr key={f}>
-                      <td><a className="text-link" href={FREQ_HREF[f]}>{FREQ_LABEL[f]}</a></td>
+                      <td>{FREQ_LABEL[f]}</td>
                       <td>{PAY_PERIODS[f]}</td>
                       <td>{fmt2.format(60000 / PAY_PERIODS[f])}</td>
                       <td>{fmt2.format(r.netAnnual / PAY_PERIODS[f])}</td>
@@ -266,8 +279,8 @@ export default function NetPayCalculatorPage() {
       </article>
 
       <article className="long-seo">
-        <p className="kicker">RAISE YOUR NET PAY</p>
-        <h2>What Changes Your Net Pay</h2>
+        <p className="kicker">WHAT CHANGES NET PAY</p>
+        <h2>Why Your Net Pay Changes</h2>
         <section>
           <ul className="checklist">
             <li><strong>Your W-4.</strong> Claiming dependents in Step 3 lowers withholding; extra withholding in Step 4(c) raises it. A big refund means net pay was lower than it needed to be.</li>
@@ -281,7 +294,7 @@ export default function NetPayCalculatorPage() {
 
       <div className="faq" id="faq">
         <p className="kicker" style={{ textAlign: "center" }}>FREQUENTLY ASKED QUESTIONS</p>
-        <h2>Net Pay Calculator FAQ</h2>
+        <h2>Net Pay Definition FAQ</h2>
         {faqs.map((f, i) => (
           <details key={i}>
             <summary>{f.q}<span>+</span></summary>
@@ -321,13 +334,14 @@ export default function NetPayCalculatorPage() {
         <h3>More pay calculators</h3>
         <section>
           <div className="tool-links">
-            <a href="/"><b>Paycheck Calculator</b><span>Take-home pay after tax →</span></a>
+            <a href="/take-home-pay-calculator"><b>Take-Home Pay Calculator</b><span>Salary or hourly, by state →</span></a>
+            <a href="/take-home-pay-by-state"><b>Take-Home Pay by State</b><span>All 50 states compared →</span></a>
+            <a href="/"><b>Paycheck Calculator</b><span>National after-tax estimator →</span></a>
             <a href="/hourly-wage-calculator"><b>Hourly Wage Calculator</b><span>Hourly to salary and back →</span></a>
-            <a href="/hourly-paycheck-calculator"><b>Hourly Paycheck Calculator</b><span>Net pay with overtime →</span></a>
             <a href="/salary"><b>Salary After Tax</b><span>Net pay for every salary →</span></a>
             <a href="/gross-up-calculator"><b>Gross-Up Calculator</b><span>Net to gross →</span></a>
             <a href="/pay-stub-calculator"><b>Pay Stub Calculator</b><span>Check your stub line by line →</span></a>
-            <a href="/ytd-calculator"><b>YTD Calculator</b><span>Year-to-date pay to annual income →</span></a>
+            <a href="/methodology"><b>Methodology</b><span>Sources and assumptions →</span></a>
           </div>
         </section>
       </article>

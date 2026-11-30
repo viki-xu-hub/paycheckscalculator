@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
 import PaycheckCalculator from "../components/PaycheckCalculator";
+import TakeHomeBreakdown from "../components/TakeHomeBreakdown";
 import { SiteFooter, SiteHeader } from "../components/SiteChrome";
 import StateIncomeModule from "../components/StateIncomeModule";
 import { pct, salesTaxBySlug } from "../lib/salesTax";
 
 export const metadata: Metadata = {
-  title: "Texas Paycheck Calculator 2026 – TX Salary & Net Pay",
+  title: "Texas Paycheck Calculator 2026 – TX Take-Home Pay & Net Pay",
   description:
     "Texas paycheck calculator for 2026: estimate take-home pay after federal tax and FICA. No TX state income tax — free TX salary estimator.",
   alternates: { canonical: "/texas-paycheck-calculator" },
   openGraph: {
-    title: "Texas Paycheck Calculator 2026 – TX Salary & Net Pay",
+    title: "Texas Paycheck Calculator 2026 – TX Take-Home Pay & Net Pay",
     description:
       "Estimate your Texas take-home pay with federal taxes, Social Security, Medicare, and payroll deductions. No Texas state income tax on wages.",
     url: "https://www.paycheckscalculator.org/texas-paycheck-calculator",
@@ -249,6 +250,8 @@ export default function Texas() {
         </p>
       </section>
 
+      <TakeHomeBreakdown state="TX" />
+
       {/* H2: How We Calculate Your Texas Paycheck */}
       <section className="seo-section text-left">
         <p className="kicker">CALCULATION METHOD</p>
@@ -381,7 +384,7 @@ export default function Texas() {
       <section className="seo-section">
         <p className="kicker">STATE PAYCHECK CALCULATORS</p>
         <h2>Related State Calculators</h2>
-        <p>Compare your Texas paycheck with take-home pay in other states.</p>
+        <p>Compare your Texas paycheck with take-home pay in other states, or see <a className="text-link" href="/take-home-pay-by-state">take-home pay in all 50 states</a> on one page.</p>
         <div className="tool-links">
           <a href="/california-paycheck-calculator">
             <b>California Paycheck Calculator</b>
